@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.Blocks;
 import zver.nohonor.NOHONOR;
 import zver.nohonor.block.ModBlocks;
 import zver.nohonor.datagen.recipe.ArcCrucibleRecipeBuilder;
-import zver.nohonor.entity.boat.ModBoats;
+import zver.nohonor.datagen.recipe.ArcPhantamatRecipeBuilder;
 import zver.nohonor.item.ModItems;
 import zver.nohonor.tag.ModTags;
 
@@ -810,7 +810,10 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .save(output);
 
 //========================================================СТАНКИ===========================================================
+                //==========
                 //Арк Горнило
+                //==========
+                /**
                 ArcCrucibleRecipeBuilder.arcProcessRecipe(RecipeCategory.MISC, Ingredient.of(ModItems.BAUXITE), ModItems.RAW_TITANIUM, 2)
                         .unlockedBy(getHasName(ModItems.BAUXITE), has(ModItems.BAUXITE))
                         .save(output, "nohonor:bauxite_item_melting_from_arc_process");
@@ -855,8 +858,150 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ModBlocks.END_STONE_CROCOITE_ORE), has(ModBlocks.END_STONE_CROCOITE_ORE))
                         .save(output, "nohonor:crocoite_block_melting_from_arc_process");
 
-            }
+**/
+                ArcCrucibleRecipeBuilder.arcProcessRecipe(RecipeCategory.MISC, Ingredient.of(ModItems.STAR_KEY), ModItems.STAR_IRON_NUGGET, 3)
+                        .withIngredientCount(1)
+                        .andOutput(ModItems.SYMBOL_OF_THE_UNIVERSE, 1)
+                        .andOutput(ModItems.STAR_IRON_INGOT, 1)
+                        .unlockedBy(getHasName(ModItems.STAR_KEY), has(ModItems.STAR_KEY))
+                        .save(output, "nohonor:star_key_melting_from_arc_process");
 
+                ArcCrucibleRecipeBuilder.arcProcessRecipe(RecipeCategory.MISC, Ingredient.of(ModItems.BLACK_RESIN_CLUMP), ModItems.PEOV, 4)
+                        .withIngredientCount(12)
+                        .unlockedBy(getHasName(ModItems.BLACK_RESIN_CLUMP), has(ModItems.BLACK_RESIN_CLUMP))
+                        .save(output, "nohonor:black_resin_clump_melting_from_arc_process");
+
+                //Боксит
+                ArcCrucibleRecipeBuilder.arcProcessRecipe(RecipeCategory.MISC, Ingredient.of(ModItems.BAUXITE), ModItems.RAW_GLINIY, 2)
+                        .withIngredientCount(8)
+                        .andOutput(ModItems.RAW_TITANIUM, 1)
+                        .unlockedBy(getHasName(ModItems.BAUXITE), has(ModItems.BAUXITE))
+                        .save(output, "nohonor:bauxite_item_melting_from_arc_process");
+
+                ArcCrucibleRecipeBuilder.arcProcessRecipe(RecipeCategory.MISC, Ingredient.of(ModBlocks.BAUXITE_ORE), ModItems.RAW_GLINIY, 2)
+                        .withIngredientCount(8)
+                        .andOutput(ModItems.RAW_TITANIUM, 1)
+                        .unlockedBy(getHasName(ModBlocks.BAUXITE_ORE), has(ModBlocks.BAUXITE_ORE))
+                        .save(output, "nohonor:bauxite_block_melting_from_arc_process");
+
+                ArcCrucibleRecipeBuilder.arcProcessRecipe(RecipeCategory.MISC, Ingredient.of(ModBlocks.DEEPSLATE_BAUXITE_ORE), ModItems.RAW_GLINIY, 2)
+                        .withIngredientCount(8)
+                        .andOutput(ModItems.RAW_TITANIUM, 1)
+                        .unlockedBy(getHasName(ModBlocks.DEEPSLATE_BAUXITE_ORE), has(ModBlocks.DEEPSLATE_BAUXITE_ORE))
+                        .save(output, "nohonor:bauxite_deepslate_block_melting_from_arc_process");
+                //Галена
+                ArcCrucibleRecipeBuilder.arcProcessRecipe(RecipeCategory.MISC, Ingredient.of(ModItems.GALENA), ModItems.RAW_PLYMBLUM, 2)
+                        .withIngredientCount(12)
+                        .andOutput(ModItems.RAW_PEARL_SILVER, 1)
+                        .andOutput(ModItems.RAW_ZUBETS, 1)
+                        .unlockedBy(getHasName(ModItems.GALENA), has(ModItems.GALENA))
+                        .save(output, "nohonor:galena_item_melting_from_arc_process");
+
+                ArcCrucibleRecipeBuilder.arcProcessRecipe(RecipeCategory.MISC, Ingredient.of(ModBlocks.GALENA_ORE), ModItems.RAW_PLYMBLUM, 2)
+                        .withIngredientCount(12)
+                        .andOutput(ModItems.RAW_PEARL_SILVER, 1)
+                        .andOutput(ModItems.RAW_ZUBETS, 1)
+                        .unlockedBy(getHasName(ModBlocks.GALENA_ORE), has(ModBlocks.GALENA_ORE))
+                        .save(output, "nohonor:galena_block_melting_from_arc_process");
+
+                ArcCrucibleRecipeBuilder.arcProcessRecipe(RecipeCategory.MISC, Ingredient.of(ModBlocks.DEEPSLATE_GALENA_ORE), ModItems.RAW_PLYMBLUM, 2)
+                        .withIngredientCount(12)
+                        .andOutput(ModItems.RAW_PEARL_SILVER, 1)
+                        .andOutput(ModItems.RAW_ZUBETS, 1)
+                        .unlockedBy(getHasName(ModBlocks.DEEPSLATE_GALENA_ORE), has(ModBlocks.DEEPSLATE_GALENA_ORE))
+                        .save(output, "nohonor:galena_deepslate_block_item_melting_from_arc_process");
+                //Сподумен
+                ArcCrucibleRecipeBuilder.arcProcessRecipe(RecipeCategory.MISC, Ingredient.of(ModItems.SPODUMENE), ModItems.RAW_GLINIY, 2)
+                        .withIngredientCount(8)
+                        .andOutput(ModItems.RAW_LYUTYY, 1)
+                        .unlockedBy(getHasName(ModItems.SPODUMENE), has(ModItems.SPODUMENE))
+                        .save(output, "nohonor:spodumene_item_melting_from_arc_process");
+
+                ArcCrucibleRecipeBuilder.arcProcessRecipe(RecipeCategory.MISC, Ingredient.of(ModBlocks.SPODUMENE_ORE), ModItems.RAW_GLINIY, 2)
+                        .withIngredientCount(8)
+                        .andOutput(ModItems.RAW_LYUTYY, 1)
+                        .unlockedBy(getHasName(ModBlocks.SPODUMENE_ORE), has(ModBlocks.SPODUMENE_ORE))
+                        .save(output, "nohonor:spodumene_block_melting_from_arc_process");
+
+                ArcCrucibleRecipeBuilder.arcProcessRecipe(RecipeCategory.MISC, Ingredient.of(ModBlocks.DEEPSLATE_SPODUMENE_ORE), ModItems.RAW_GLINIY, 2)
+                        .withIngredientCount(8)
+                        .andOutput(ModItems.RAW_LYUTYY, 1)
+                        .unlockedBy(getHasName(ModBlocks.DEEPSLATE_SPODUMENE_ORE), has(ModBlocks.DEEPSLATE_SPODUMENE_ORE))
+                        .save(output, "nohonor:spodumene_deepslate_block_item_melting_from_arc_process");
+                //Крокоит
+                ArcCrucibleRecipeBuilder.arcProcessRecipe(RecipeCategory.MISC, Ingredient.of(ModItems.CROCOITE), ModItems.RAW_PLYMBLUM, 3)
+                        .withIngredientCount(16)
+                        .andOutput(ModItems.RAW_CHROMIUM, 2)
+                        .unlockedBy(getHasName(ModItems.CROCOITE), has(ModItems.CROCOITE))
+                        .save(output, "nohonor:crocoite_item_melting_from_arc_process");
+
+                ArcCrucibleRecipeBuilder.arcProcessRecipe(RecipeCategory.MISC, Ingredient.of(ModBlocks.END_STONE_CROCOITE_ORE), ModItems.RAW_PLYMBLUM, 3)
+                        .withIngredientCount(16)
+                        .andOutput(ModItems.RAW_CHROMIUM, 2)
+                        .unlockedBy(getHasName(ModBlocks.END_STONE_CROCOITE_ORE), has(ModBlocks.END_STONE_CROCOITE_ORE))
+                        .save(output, "nohonor:crocoite_block_melting_from_arc_process");
+
+                //==========
+                //Арк Горнило
+                //==========
+                ArcPhantamatRecipeBuilder.arcFuseRecipe(RecipeCategory.MISC,
+                                Ingredient.of(ModItems.RICE), ModItems.ALCOHOL)
+                        .withIngredientCount(8)
+                        .unlockedBy(getHasName(ModItems.RICE), has(ModItems.RICE))
+                        .save(output, "nohonor:alcohol_from_arc_phantamat");
+
+                ArcPhantamatRecipeBuilder.arcFuseRecipe(RecipeCategory.MISC,
+                                Ingredient.of(Items.POTATO), ModItems.ALCOHOL)
+                        .withIngredientCount(50)
+                        .unlockedBy(getHasName(Items.POTATO), has(Items.POTATO))
+                        .save(output, "nohonor:alcohol_from_potato_arc_phantamat");
+
+                ArcPhantamatRecipeBuilder.arcFuseRecipe(RecipeCategory.MISC,
+                                Ingredient.of(Items.POISONOUS_POTATO), ModItems.ALCOHOL)
+                        .withIngredientCount(16)
+                        .unlockedBy(getHasName(Items.POISONOUS_POTATO), has(Items.POISONOUS_POTATO))
+                        .save(output, "nohonor:alcohol_from_poisonous_potato_arc_phantamat");
+
+                ArcPhantamatRecipeBuilder.arcFuseRecipe(RecipeCategory.MISC,
+                                Ingredient.of(ModItems.ALCOHOL), ModItems.KERASENE)
+                        .withIngredientCount(6)
+                        .andIngredient(Ingredient.of(ModItems.YELLOW_ARKADY_THORN), 32)
+                        .andIngredient(Ingredient.of(ModItems.CHARRED_STONE), 2)
+                        .andIngredient(Ingredient.of(ModItems.FRUM_FRUM), 7)
+                        .unlockedBy(getHasName(ModItems.ALCOHOL), has(ModItems.ALCOHOL))
+                        .save(output, "nohonor:kerasene_from_arc_phantamat");
+
+                ArcPhantamatRecipeBuilder.arcFuseRecipe(RecipeCategory.MISC,
+                                Ingredient.of(Items.ECHO_SHARD), ModItems.DISENTGILIL)
+                        .withIngredientCount(2)
+                        .andIngredient(Ingredient.of(Items.GHAST_TEAR), 2)
+                        .andIngredient(Ingredient.of(Items.PRISMARINE_CRYSTALS), 6)
+                        .andIngredient(Ingredient.of(Items.POPPED_CHORUS_FRUIT), 16)
+                        .andIngredient(Ingredient.of(Items.AMETHYST_SHARD), 16)
+                        .unlockedBy(getHasName(Items.ECHO_SHARD), has(Items.ECHO_SHARD))
+                        .save(output, "nohonor:disentgilil_from_arc_phantamat");
+
+                ArcPhantamatRecipeBuilder.arcFuseRecipe(RecipeCategory.MISC,
+                                Ingredient.of(ModItems.DISENTGILIL), ModItems.FAZAMISANTROL)
+                        .withIngredientCount(4)
+                        .andIngredient(Ingredient.of(ModItems.FRUM_FRUM), 16)
+                        .andIngredient(Ingredient.of(Items.ECHO_SHARD), 2)
+                        .andIngredient(Ingredient.of(ModItems.SHCHERBARUNE), 4)
+                        .andIngredient(Ingredient.of(Items.AMETHYST_SHARD), 16)
+                        .unlockedBy(getHasName(ModItems.DISENTGILIL), has(ModItems.DISENTGILIL))
+                        .save(output, "nohonor:fazamisantrol_from_arc_phantamat");
+
+                ArcPhantamatRecipeBuilder.arcFuseRecipe(RecipeCategory.MISC,
+                                Ingredient.of(ModItems.FAZAMISANTROL), ModItems.AUERIENNE)
+                        .withIngredientCount(4)
+                        .andIngredient(Ingredient.of(ModItems.FRUM_FRUM), 64)
+                        .andIngredient(Ingredient.of(ModItems.KERASENE), 40)
+                        .andIngredient(Ingredient.of(ModItems.SHCHERBARUNE), 16)
+                        .andIngredient(Ingredient.of(Items.NETHER_STAR), 1)
+                        .unlockedBy(getHasName(ModItems.FAZAMISANTROL), has(ModItems.FAZAMISANTROL))
+                        .save(output, "nohonor:auerienne_from_arc_phantamat");
+
+            }
         };
     }
 

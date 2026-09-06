@@ -7,7 +7,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import zver.nohonor.NOHONOR;
 import zver.nohonor.block.ModBlocks;
-import zver.nohonor.block.entity.custom.ark.ArcCrucibleBlockEntity;
+import zver.nohonor.block.entity.custom.arc.ArcCrucibleBlockEntity;
+import zver.nohonor.block.entity.custom.arc.ArcPhantamatBlockEntity;
 import zver.nohonor.block.entity.custom.pedestal.PedestalBlockEntity;
 
 public class ModBlockEntities {
@@ -19,6 +20,10 @@ public class ModBlockEntities {
     public static final BlockEntityType<ArcCrucibleBlockEntity> ARC_CRUCIBLE_BE =
             Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, "arc_crucible_be"),
                     FabricBlockEntityTypeBuilder.create(ArcCrucibleBlockEntity::new, ModBlocks.ARC_CRUCIBLE).build());
+
+    public static final BlockEntityType<ArcPhantamatBlockEntity> ARC_PHANTAMAT_BE =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, "ark_phantamat_be"),
+                    FabricBlockEntityTypeBuilder.create(ArcPhantamatBlockEntity::new, ModBlocks.ARC_PHANTAMAT).build());
 
     public static void initialize() {
         NOHONOR.LOGGER.info("Registering ModBlockEntities for " + NOHONOR.MOD_ID);

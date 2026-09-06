@@ -147,6 +147,33 @@ public class ModLootTableModifiers {
             builder.pool(poolBuilder.build());
         }
 
+        if (key.equals(ModLootTables.GOLDEN_VAULT_REWARD)) {
+            LootPool.Builder mainPool = LootPool.lootPool()
+                    .setRolls(ConstantValue.exactly(12))
+                    .add(LootItem.lootTableItem(ModItems.PEARL_GARANT)
+                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 4))).setWeight(5).setQuality(1))
+                    .add(LootItem.lootTableItem(ModItems.KARELITE_INGOT)
+                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 2))).setWeight(3).setQuality(2))
+                    .add(LootItem.lootTableItem(Items.DIAMOND)
+                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 3))).setWeight(2).setQuality(1))
+                    .add(LootItem.lootTableItem(Items.GOLD_INGOT)
+                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 3))).setWeight(2).setQuality(1))
+                    .add(LootItem.lootTableItem(Items.RAW_GOLD)
+                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 3))).setWeight(2).setQuality(1))
+                    .add(LootItem.lootTableItem(Items.GOLD_BLOCK)
+                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 3))).setWeight(2).setQuality(1))
+                    .add(LootItem.lootTableItem(Items.RAW_GOLD_BLOCK)
+                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 3))).setWeight(2).setQuality(1));
+
+            LootPool.Builder rarePool = LootPool.lootPool()
+                    .setRolls(ConstantValue.exactly(1))
+                    .add(LootItem.lootTableItem(ModItems.PEARL_TITAN)
+                            .when(LootItemRandomChanceCondition.randomChance(0.04f)));
+
+            builder.pool(mainPool.build());
+            builder.pool(rarePool.build());
+        }
+
 //===============================================МОБЫ=====================================================
         //ВИЗЕР СКЕЛЕТ
         if (key.equals(WITHER_SKELETON)) {

@@ -26,6 +26,7 @@ import zver.nohonor.client.avatar_layers.reflection.ReflectionModelLayers;
 import zver.nohonor.client.avatar_layers.reflection.model.ReflectionModel;
 import zver.nohonor.client.keymapping.ModKeyMappings;
 import zver.nohonor.client.menu.custom.arc_crucible.ArcCrucibleScreen;
+import zver.nohonor.client.menu.custom.arc_phantamat.ArcPhantamatScreen;
 import zver.nohonor.menu.ModMenuTypes;
 import zver.nohonor.entity.ModEntityTypes;
 import zver.nohonor.networking.packet.ModPayloadC2S;
@@ -62,6 +63,7 @@ public class NOHONORClient implements ClientModInitializer {
 
 		ModMenuTypes.initialize();
 		MenuScreens.register(ModMenuTypes.ARC_CRUCIBLE_MENU, ArcCrucibleScreen::new);
+		MenuScreens.register(ModMenuTypes.ARC_PHANTAMAT_MENU, ArcPhantamatScreen::new);
 
 		ClientTickEvents.END_CLIENT_TICK.register(NOHONORClient::onEndTick);
 

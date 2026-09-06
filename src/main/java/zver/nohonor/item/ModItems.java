@@ -99,6 +99,36 @@ public class ModItems {
     public static final Item PEOV = registerItem(
             "peov", Item::new, new Item.Properties());
 
+    public static final Item COPPER_WIRE = registerItem(
+            "copper_wire", Item::new, new Item.Properties());
+
+    public static final Item INSULATED_WIRE = registerItem(
+            "insulated_wire", Item::new, new Item.Properties());
+
+    public static final Item DIAMOND_GLASS = registerItem(
+            "diamond_glass", Item::new, new Item.Properties());
+
+    public static final Item PR_POWDER = registerItem(
+            "pr_powder", Item::new, new Item.Properties());
+
+    public static final Item PR_GUNPOWDER = registerItem(
+            "pr_gunpowder", Item::new, new Item.Properties());
+
+    public static final Item PCB = registerItem(
+            "pcb", Item::new, new Item.Properties());
+
+    public static final Item SCHEME = registerItem(
+            "scheme", Item::new, new Item.Properties());
+
+    public static final Item PR_SCHEME = registerItem(
+            "pr_scheme", Item::new, new Item.Properties());
+
+    public static final Item INERT_CRYSTAL = registerItem(
+            "inert_crystal", Item::new, new Item.Properties());
+
+    public static final Item RESONATING_CRYSTAL = registerItem(
+            "resonating_crystal", Item::new, new Item.Properties());
+
     public static final Item ION_SPHERE = registerItem(
             "ion_sphere",
             properties -> new ModTooltipItems("item.nohonor.ion_sphere.desc", 2, properties),
@@ -106,17 +136,17 @@ public class ModItems {
                     .stacksTo(1)
     );
 
+    public static final Item LOTUS = registerItem(
+            "lotus",
+            properties -> new BlockItem(ModBlocks.LOTUS_STEM, properties),
+            new Item.Properties()
+    );
+
     public static final Item FRUM_FRUM = registerItem(
             "frum_frum",
             properties -> new MercuryItem("item.nohonor.frum_frum.desc", properties),
             new Item.Properties()
                     .food(ModFoods.FRUM_FRUM, ModFoods.FRUM_FRUM_CONSUMABLE)
-    );
-
-    public static final Item LOTUS = registerItem(
-            "lotus",
-            properties -> new BlockItem(ModBlocks.LOTUS_STEM, properties),
-            new Item.Properties()
     );
 
     public static final Item ALCOHOL = registerItem(
