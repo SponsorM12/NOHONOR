@@ -1,13 +1,17 @@
 package zver.nohonor.loot;
 
-public class ModLootTables {
-    // Своя таблица для кастомного сундука мода
-    //public static final ResourceKey<LootTable> HESPERIDES_CHEST =
-    //        ResourceKey.create(
-    //                Registries.LOOT_TABLE,
-    //                Identifier.of("nohonor", "chests/hesperides_chest") // <------ жалуется на .of
-    //        );не работает,
-    //искать для актуальной версии
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.storage.loot.LootTable;
 
-    //private ModLootTables() {}
+public class ModLootTables {
+    public static final ResourceKey<LootTable> GOLDEN_VAULT_REWARD =
+            ResourceKey.create(
+                    Registries.LOOT_TABLE,
+                    Identifier.fromNamespaceAndPath("nohonor", "chests/golden_vault")
+            );
+
+    private ModLootTables() {}
+
 }

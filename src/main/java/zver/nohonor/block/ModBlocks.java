@@ -25,6 +25,8 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import zver.nohonor.block.custom.*;
+import zver.nohonor.block.custom.arc.ArcPhantamatBlock;
+import zver.nohonor.block.custom.golden_vault.GoldenVaultBlock;
 import zver.nohonor.block.custom.hellesteroy_block.HellesteroyBlock;
 import zver.nohonor.block.custom.lumel_block.LumelBlock;
 import zver.nohonor.block.custom.pedestal.PedestalBlock;
@@ -1072,6 +1074,14 @@ public class ModBlocks {
               true
     );
 
+//============================================ВАУЛТ================================================
+public static final Block GOLDEN_VAULT = register(
+        "golden_vault",
+        GoldenVaultBlock::new,
+        BlockBehaviour.Properties.ofFullCopy(Blocks.VAULT),
+        true
+);
+
 //==============================================================================================================
 //========================================КАСТОМНЫЕ СТАНКИ======================================================
 //=============================================================================================================
@@ -1082,6 +1092,15 @@ public class ModBlocks {
                 .sound(SoundType.STONE)
                 .strength(3.0f, 5.0f),
     true
+    );
+
+    public static final Block ARC_PHANTAMAT = register(
+            "arc_phantamat",
+            properties -> new ArcPhantamatBlock(properties),
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.STONE)
+                    .strength(3.0f, 5.0f),
+            true
     );
 
 
@@ -1390,6 +1409,7 @@ public class ModBlocks {
         BlockEntityTypes.HANGING_SIGN.addValidBlock(HESPERIDES_HANGING_SIGN);
         BlockEntityTypes.HANGING_SIGN.addValidBlock(HESPERIDES_WALL_HANGING_SIGN);
         BlockEntityTypes.SHELF.addValidBlock(HESPERIDES_SHELF);
+        BlockEntityTypes.VAULT.addValidBlock(GOLDEN_VAULT);
 
         //ПОДЖИГ
         FlammableBlockRegistry registry = FlammableBlockRegistry.getDefaultInstance();

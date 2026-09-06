@@ -1,19 +1,27 @@
 package zver.nohonor.datagen;
 
+import com.mojang.math.Quadrant;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.renderer.block.dispatch.Variant;
+import net.minecraft.client.renderer.block.dispatch.VariantMutator;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.properties.conditional.Broken;
 import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.VaultBlock;
+import net.minecraft.world.level.block.entity.vault.VaultState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.jspecify.annotations.NonNull;
 import zver.nohonor.NOHONOR;
 import zver.nohonor.block.ModBlocks;
@@ -31,6 +39,42 @@ import static net.minecraft.client.data.models.BlockModelGenerators.plainVariant
 public class ModModelProvider extends FabricModelProvider {
     public ModModelProvider(FabricPackOutput output) {
         super(output);
+    }
+
+    private static final VariantMutator NOP = (v) -> v;
+    private static final VariantMutator Y_ROT_90  = VariantMutator.Y_ROT.withValue(Quadrant.R90);
+    private static final VariantMutator Y_ROT_180 = VariantMutator.Y_ROT.withValue(Quadrant.R180);
+    private static final VariantMutator Y_ROT_270 = VariantMutator.Y_ROT.withValue(Quadrant.R270);
+
+    private static final PropertyDispatch<VariantMutator> ROTATION_HORIZONTAL_FACING =
+            PropertyDispatch.modify(BlockStateProperties.HORIZONTAL_FACING)
+                    .select(Direction.EAST, Y_ROT_90)
+                    .select(Direction.SOUTH, Y_ROT_180)
+                    .select(Direction.WEST, Y_ROT_270)
+                    .select(Direction.NORTH, NOP);
+
+    private static void createGoldenVault(BlockModelGenerators generators, Block block) {
+        TextureMapping inactiveTextures = TextureMapping.vault(block, "_front_off", "_side_off", "_top", "_bottom");
+        TextureMapping activeTextures = TextureMapping.vault(block, "_front_on", "_side_on", "_top", "_bottom");
+        TextureMapping unlockingTextures = TextureMapping.vault(block, "_front_ejecting", "_side_on", "_top", "_bottom");
+        TextureMapping ejectingTextures = TextureMapping.vault(block, "_front_ejecting", "_side_on", "_top_ejecting", "_bottom");
+
+        Identifier inactiveModel = ModelTemplates.VAULT.create(block, inactiveTextures, generators.modelOutput);
+        MultiVariant inactive = BlockModelGenerators.plainVariant(inactiveModel);
+        MultiVariant active = BlockModelGenerators.plainVariant(ModelTemplates.VAULT.createWithSuffix(block, "_active", activeTextures, generators.modelOutput));
+        MultiVariant unlocking = BlockModelGenerators.plainVariant(ModelTemplates.VAULT.createWithSuffix(block, "_unlocking", unlockingTextures, generators.modelOutput));
+        MultiVariant ejecting = BlockModelGenerators.plainVariant(ModelTemplates.VAULT.createWithSuffix(block, "_ejecting_reward", ejectingTextures, generators.modelOutput));
+
+        generators.registerSimpleItemModel(block, inactiveModel);
+
+        generators.blockStateOutput.accept(MultiVariantGenerator.dispatch(block).with(
+                PropertyDispatch.initial(VaultBlock.STATE, VaultBlock.OMINOUS).generate((state, ominous) -> switch (state) {
+                    case INACTIVE -> inactive;
+                    case ACTIVE -> active;
+                    case UNLOCKING -> unlocking;
+                    case EJECTING -> ejecting;
+                })
+        ).with(ROTATION_HORIZONTAL_FACING));
     }
 
     @Override
@@ -69,9 +113,12 @@ public class ModModelProvider extends FabricModelProvider {
         //ПЪЕДЕСТАЛ
         blockModelGenerators.createNonTemplateModelBlock(ModBlocks.PEDESTAL);
 
+        //ВАУЛТ
+        createGoldenVault(blockModelGenerators, ModBlocks.GOLDEN_VAULT);
+
         //АРК
-        //blockModelGenerators.createHorizontallyRotatedBlock(ModBlocks.ARC_CRUCIBLE, TexturedModel.ORIENTABLE);
         blockModelGenerators.createFurnace(ModBlocks.ARC_CRUCIBLE, TexturedModel.ORIENTABLE);
+        blockModelGenerators.createFurnace(ModBlocks.ARC_PHANTAMAT, TexturedModel.ORIENTABLE);
 
 //================================================РУДЫ=============================================
         blockModelGenerators.createTrivialCube(ModBlocks.PYRITE_ORE);
@@ -205,6 +252,16 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.CROCOITE, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.BLACK_RESIN_CLUMP, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.PEOV, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.COPPER_WIRE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.INSULATED_WIRE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.DIAMOND_GLASS, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.PR_POWDER, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.PR_GUNPOWDER, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.PCB, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.SCHEME, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.PR_SCHEME, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.INERT_CRYSTAL, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.RESONATING_CRYSTAL, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.declareCustomModelItem(ModItems.ION_SPHERE);
         //itemModelGenerators.generateFlatItem(ModItems.LOTUS, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.FRUM_FRUM, ModelTemplates.FLAT_ITEM);
@@ -369,7 +426,7 @@ public class ModModelProvider extends FabricModelProvider {
 //====================================================================================================================
     }
 
-//====================================КАСТОМНЫЙ ГЕНЕРАТОР=================================================================
+//==========================================КАСТОМНЫЙ ГЕНЕРАТОР============================================================
     //я ниче не понимаю, оставлю пока так
     public static class CustomItemModelGenerator {
         //:::custom-item-model:::
@@ -399,6 +456,8 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateBooleanDispatch(item, new Broken(), broken, normal);
     }
 
+
+
         //:::custom-item-datagen-method
         @SuppressWarnings("SameParameterValue")
         //:::custom-item-model:::
@@ -406,7 +465,8 @@ public class ModModelProvider extends FabricModelProvider {
             return new ModelTemplate(Optional.of(Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, "item/" + parent)), Optional.empty(), requiredTextureKeys);
         }
 
-        //:::custom-item-model:::
+
+
     }
 
     @Override

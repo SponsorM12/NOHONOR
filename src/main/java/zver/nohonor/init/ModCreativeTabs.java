@@ -34,6 +34,16 @@ public class ModCreativeTabs {
                 output.accept(ModItems.PYRITE);
                 output.accept(ModItems.BLACK_RESIN_CLUMP);
                 output.accept(ModItems.PEOV);
+                output.accept(ModItems.COPPER_WIRE);
+                output.accept(ModItems.INSULATED_WIRE);
+                output.accept(ModItems.DIAMOND_GLASS);
+                output.accept(ModItems.PR_POWDER);
+                output.accept(ModItems.PR_GUNPOWDER);
+                output.accept(ModItems.PCB);
+                output.accept(ModItems.SCHEME);
+                output.accept(ModItems.PR_SCHEME);
+                output.accept(ModItems.INERT_CRYSTAL);
+                output.accept(ModItems.RESONATING_CRYSTAL);
                 output.accept(ModItems.ION_SPHERE);
                 output.accept(ModItems.GALENA);
                 output.accept(ModItems.BAUXITE);
@@ -212,8 +222,11 @@ public class ModCreativeTabs {
 
                 output.accept(ModBlocks.PEDESTAL.asItem());
 
+                output.accept(ModBlocks.GOLDEN_VAULT.asItem());
+
                 //==================СТАНКИ=========================
                 output.accept(ModBlocks.ARC_CRUCIBLE.asItem());
+                output.accept(ModBlocks.ARC_PHANTAMAT.asItem());
 
                 //====================РУДЫ===========================
                 output.accept(ModBlocks.PYRITE_ORE.asItem());

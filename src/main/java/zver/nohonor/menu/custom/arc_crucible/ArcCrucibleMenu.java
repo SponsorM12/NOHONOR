@@ -10,7 +10,7 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.inventory.Slot;
-import zver.nohonor.block.entity.custom.ark.ArcCrucibleBlockEntity;
+import zver.nohonor.block.entity.custom.arc.ArcCrucibleBlockEntity;
 import zver.nohonor.menu.ModMenuTypes;
 
 public class ArcCrucibleMenu extends AbstractContainerMenu {
@@ -31,14 +31,14 @@ public class ArcCrucibleMenu extends AbstractContainerMenu {
         addPlayerInventory(inv);
         addPlayerHotbar(inv);
 
-        this.addSlot(new Slot(inventory,0, 54, 34));
-        // Output
-        this.addSlot(new Slot(inventory,1, 104, 34) {
-            @Override
-            public boolean mayPlace(ItemStack itemStack) {
-                return false;
-            }
-        });
+        // Input
+        this.addSlot(new Slot(inventory, 0, 54, 34));
+
+        // Output x3 — расположение под макет: 2 слота сверху справа, 1 снизу по центру между ними.
+        // Координаты — прикидка по скрину GUI, подгони под реальную текстуру, когда она будет готова.
+        this.addSlot(new OutputSlot(inventory, 1, 90, 16));
+        this.addSlot(new OutputSlot(inventory, 2, 126, 16));
+        this.addSlot(new OutputSlot(inventory, 3, 108, 52));
 
         addDataSlots(data);
     }
@@ -50,7 +50,7 @@ public class ArcCrucibleMenu extends AbstractContainerMenu {
     public int getScaledArrowProgress() {
         int progress = this.data.get(0);
         int maxProgress = this.data.get(1);
-        int arrowPixelSize = 24;
+        int arrowPixelSize = 65;
 
         return maxProgress != 0 && progress != 0 ? progress * arrowPixelSize / maxProgress : 0;
     }
@@ -67,9 +67,9 @@ public class ArcCrucibleMenu extends AbstractContainerMenu {
     // must assign a slot number to each of the slots used by the GUI.
     // For this container, we can see both the tile inventory's slots as well as the player inventory slots and the hotbar.
     // Each time we add a Slot to the container, it automatically increases the slotIndex, which means
-    //  0 - 8 = hotbar slots (which will map to the InventoryPlayer slot numbers 0 - 8)
-    //  9 - 35 = player inventory slots (which map to the InventoryPlayer slot numbers 9 - 35)
-    //  36 - 44 = TileInventory slots, which map to our TileEntity slot numbers 0 - 8)
+    //  0 - 26 = player inventory slots (addPlayerInventory идёт первым)
+    //  27 - 35 = hotbar slots (addPlayerHotbar идёт вторым)
+    //  36 - 39 = TileInventory slots: 0 = input, 1-3 = output
     private static final int HOTBAR_SLOT_COUNT = 9;
     private static final int PLAYER_INVENTORY_ROW_COUNT = 3;
     private static final int PLAYER_INVENTORY_COLUMN_COUNT = 9;
@@ -78,8 +78,9 @@ public class ArcCrucibleMenu extends AbstractContainerMenu {
     private static final int VANILLA_FIRST_SLOT_INDEX = 0;
     private static final int TE_INVENTORY_FIRST_SLOT_INDEX = VANILLA_FIRST_SLOT_INDEX + VANILLA_SLOT_COUNT;
 
-    // THIS YOU HAVE TO DEFINE!
-    private static final int TE_INVENTORY_SLOT_COUNT = 2;  // must be the number of slots you have!
+    // 1 вход + 3 выхода
+    private static final int TE_INVENTORY_SLOT_COUNT = 4;
+
     @Override
     public ItemStack quickMoveStack(Player playerIn, int pIndex) {
         Slot sourceSlot = slots.get(pIndex);
@@ -89,7 +90,8 @@ public class ArcCrucibleMenu extends AbstractContainerMenu {
 
         // Check if the slot clicked is one of the vanilla container slots
         if (pIndex < VANILLA_FIRST_SLOT_INDEX + VANILLA_SLOT_COUNT) {
-            // This is a vanilla container slot so merge the stack into the tile inventory
+            // Это слот игрока — пробуем закинуть в TE-инвентарь.
+            // moveItemStackTo сам пропустит выходные слоты (mayPlace = false) и положит только во вход.
             if (!moveItemStackTo(sourceStack, TE_INVENTORY_FIRST_SLOT_INDEX, TE_INVENTORY_FIRST_SLOT_INDEX
                     + TE_INVENTORY_SLOT_COUNT, false)) {
                 return ItemStack.EMPTY;  // EMPTY_ITEM
@@ -131,4 +133,17 @@ public class ArcCrucibleMenu extends AbstractContainerMenu {
             this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142));
         }
     }
+
+    // Выходной слот — предметы в него можно только забирать, но не класть руками.
+    private static class OutputSlot extends Slot {
+        public OutputSlot(Container container, int slot, int x, int y) {
+            super(container, slot, x, y);
+        }
+
+        @Override
+        public boolean mayPlace(ItemStack itemStack) {
+            return false;
+        }
+    }
+
 }

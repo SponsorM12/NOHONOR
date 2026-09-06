@@ -26,7 +26,10 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 import zver.nohonor.block.entity.ModBlockEntities;
-import zver.nohonor.block.entity.custom.ark.ArcCrucibleBlockEntity;
+import zver.nohonor.block.entity.custom.arc.ArcCrucibleBlockEntity;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class ArcCrucibleBlock extends BaseEntityBlock {
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -115,9 +118,20 @@ public class ArcCrucibleBlock extends BaseEntityBlock {
 
         level.addParticle(ParticleTypes.SMOKE, xPos + xOffsets, yPos + yOffset, zPos + zOffset, 0.0, 0.0, 0.0);
 
-        if(level.getBlockEntity(pos) instanceof ArcCrucibleBlockEntity crystallizerBlockEntity && !crystallizerBlockEntity.inventory.get(1).isEmpty()) {
-            level.addParticle(new ItemParticleOption(ParticleTypes.ITEM, crystallizerBlockEntity.inventory.get(1).getItem()),
-                    xPos + xOffsets, yPos + yOffset, zPos + zOffset, 0.0, 0.0, 0.0);
+        if (level.getBlockEntity(pos) instanceof ArcCrucibleBlockEntity crystallizerBlockEntity) {
+            // индексы 1-3 — все три выходных слота (0 — вход); показываем случайный непустой
+            List<ItemStack> shownOutputs = new ArrayList<>();
+            for (int slot = 1; slot <= 3; slot++) {
+                ItemStack stack = crystallizerBlockEntity.inventory.get(slot);
+                if (!stack.isEmpty()) {
+                    shownOutputs.add(stack);
+                }
+            }
+            if (!shownOutputs.isEmpty()) {
+                ItemStack shown = shownOutputs.get(random.nextInt(shownOutputs.size()));
+                level.addParticle(new ItemParticleOption(ParticleTypes.ITEM, shown.getItem()),
+                        xPos + xOffsets, yPos + yOffset, zPos + zOffset, 0.0, 0.0, 0.0);
+            }
         }
     }
 
