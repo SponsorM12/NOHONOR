@@ -14,6 +14,12 @@ public class ModKeyMappings {
                     GLFW.GLFW_KEY_H, KeyMapping.Category.MISC
             ));
 
+    public static final KeyMapping QUICK_STACK_KEYMAPPING = KeyMappingHelper.registerKeyMapping(
+            new KeyMapping("key.nohonor.quick_stack",
+                    InputConstants.Type.KEYSYM,
+                    GLFW.GLFW_KEY_G, KeyMapping.Category.MISC
+            ));
+
     public static void initialize() {
         NOHONOR.LOGGER.info("Registering KeyMappings for " + NOHONOR.MOD_ID);
     }

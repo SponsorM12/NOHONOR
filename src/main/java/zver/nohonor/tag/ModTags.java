@@ -14,6 +14,8 @@ public class ModTags {
 
     public static class Blocks {
 
+        public static final TagKey<Block> QUICK_STACK_CONTAINERS = createTag("quick_stack_containers");
+
         public static final TagKey<Block> NEEDS_PEARL_SILVER_TOOL = createTag("needs_pearl_silver_tool");
         public static final TagKey<Block> INCORRECT_FOR_PEARL_SILVER_TOOL = createTag("incorrect_for_pearl_silver_tool");
 

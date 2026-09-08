@@ -16,6 +16,7 @@ import zver.nohonor.block.entity.ModBlockEntities;
 import zver.nohonor.client.block.entity.custom.renderer.PedestalBlockEntityRenderer;
 import zver.nohonor.client.entity.ModEntityModelLayers;
 import zver.nohonor.client.entity.boat.ModBoatRenderer;
+import zver.nohonor.client.entity.custom.flying_loot.FlyingLootRenderer;
 import zver.nohonor.client.entity.custom.gnome.GnomeEntityRenderer;
 import zver.nohonor.client.avatar_layers.hanahaki.HanahakiModelLayers;
 import zver.nohonor.client.avatar_layers.hanahaki.model.HanahakiModel;
@@ -30,6 +31,7 @@ import zver.nohonor.client.menu.custom.arc_phantamat.ArcPhantamatScreen;
 import zver.nohonor.menu.ModMenuTypes;
 import zver.nohonor.entity.ModEntityTypes;
 import zver.nohonor.networking.packet.ModPayloadC2S;
+import zver.nohonor.networking.packet.QuickStackRequestC2S;
 import zver.nohonor.particle.ModParticleFactories;
 
 public class NOHONORClient implements ClientModInitializer {
@@ -55,6 +57,8 @@ public class NOHONORClient implements ClientModInitializer {
 				registrationHelper.register(new ReflectionArmorLayer<>(playerRenderer, context));
 			}
 		});
+		EntityRendererRegistry.register(ModEntityTypes.FLYING_LOOT, FlyingLootRenderer::new);
+
 		ModFluidRendering.initialize();
 
 		ModHudElements.initialize();
@@ -73,6 +77,9 @@ public class NOHONORClient implements ClientModInitializer {
 		while(ModKeyMappings.KEYMAPPING.consumeClick()) {
 			client.player.sendSystemMessage(Component.literal("TEST TEST Protocol"));
 			ClientPlayNetworking.send(new ModPayloadC2S("TEST NETWORK", 13));
+		}
+		while (ModKeyMappings.QUICK_STACK_KEYMAPPING.consumeClick()) {
+			ClientPlayNetworking.send(QuickStackRequestC2S.INSTANCE);
 		}
 	}
 

@@ -3,10 +3,12 @@ package zver.nohonor.datagen;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Blocks;
 import zver.nohonor.block.ModBlocks;
 import zver.nohonor.tag.ModTags;
 
@@ -19,6 +21,16 @@ public class ModBlocksTagsProvider extends FabricTagsProvider.BlockTagsProvider 
 
     @Override
     protected void addTags(HolderLookup.Provider registeries) {
+//===========================БЫСТРАЯ СТОПКА=========================
+        tag(ModTags.Blocks.QUICK_STACK_CONTAINERS)
+                .add(ModBlocks.getRK(Blocks.CHEST))
+                .add(ModBlocks.getRK(Blocks.TRAPPED_CHEST))
+                .add(ModBlocks.getRK(Blocks.BARREL))
+                .addOptionalTag(BlockTags.SHULKER_BOXES)
+                .addOptionalTag(BlockTags.COPPER_CHESTS)
+                .add(ModBlocks.getRK(Blocks.ENDER_CHEST));
+                //.addTag(BlockTags.SHULKER_BOXES);
+
 
 //==========================С ТОПОРА======================================
         tag(BlockTags.MINEABLE_WITH_AXE)
