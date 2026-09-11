@@ -1,4 +1,4 @@
-package zver.nohonor.datagen;
+package zver.nohonor.datagen.recipe;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
@@ -16,8 +16,8 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import zver.nohonor.NOHONOR;
 import zver.nohonor.block.ModBlocks;
-import zver.nohonor.datagen.recipe.ArcCrucibleRecipeBuilder;
-import zver.nohonor.datagen.recipe.ArcPhantamatRecipeBuilder;
+import zver.nohonor.datagen.recipe.custom.ArcCrucibleRecipeBuilder;
+import zver.nohonor.datagen.recipe.custom.ArcPhantamatRecipeBuilder;
 import zver.nohonor.item.ModItems;
 import zver.nohonor.tag.ModTags;
 

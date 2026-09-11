@@ -30,7 +30,7 @@ public class FlyingLootRenderer extends EntityRenderer<FlyingLootEntity, FlyingL
     @Override
     public void extractRenderState(FlyingLootEntity entity, FlyingLootRenderState state, float partialTicks) {
         super.extractRenderState(entity, state, partialTicks);
-        state.age = entity.getAge();
+        state.age = entity.tickCount;
         this.itemModelResolver.updateForTopItem(state.itemStackRenderState,
                 entity.getItem(), ItemDisplayContext.GROUND, entity.level(), null, 0);
     }

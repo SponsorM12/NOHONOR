@@ -1,15 +1,13 @@
-package zver.nohonor.datagen;
+package zver.nohonor.datagen.tag;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.tags.TagsProvider;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.PaintingVariantTags;
 import net.minecraft.tags.TagEntry;
 import net.minecraft.world.entity.decoration.painting.PaintingVariant;
+import zver.nohonor.datagen.ModPaintings;
 
 import java.util.concurrent.CompletableFuture;
 

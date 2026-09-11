@@ -1,13 +1,11 @@
-package zver.nohonor.datagen;
+package zver.nohonor.datagen.tag;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.world.item.Item;
 import zver.nohonor.block.ModBlocks;
-import zver.nohonor.entity.boat.ModBoats;
 import zver.nohonor.item.ModItems;
 import zver.nohonor.tag.ModTags;
 

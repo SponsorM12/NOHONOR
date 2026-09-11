@@ -1,12 +1,9 @@
-package zver.nohonor.datagen;
+package zver.nohonor.datagen.tag;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.level.material.Fluid;
-import zver.nohonor.fluid.ModFluid;
 import zver.nohonor.fluid.ModFluids;
 import zver.nohonor.tag.ModTags;
 

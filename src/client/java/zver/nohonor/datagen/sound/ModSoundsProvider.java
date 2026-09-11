@@ -1,4 +1,4 @@
-package zver.nohonor.datagen;
+package zver.nohonor.datagen.sound;
 
 import net.fabricmc.fabric.api.client.datagen.v1.builder.SoundTypeBuilder;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricSoundsProvider;

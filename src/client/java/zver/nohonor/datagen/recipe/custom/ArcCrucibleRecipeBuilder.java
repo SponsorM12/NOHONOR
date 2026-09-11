@@ -1,4 +1,4 @@
-package zver.nohonor.datagen.recipe;
+package zver.nohonor.datagen.recipe.custom;
 
 import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.data.recipes.RecipeBuilder;

@@ -23,6 +23,7 @@ import zver.nohonor.potion.ModPotions;
 import zver.nohonor.recipe.ModRecipes;
 import zver.nohonor.sound.ModSounds;
 import zver.nohonor.stat.ModStats;
+import zver.nohonor.worldgen.gen.ModWorldGeneration;
 
 public class NOHONOR implements ModInitializer {
 	public static final String MOD_ID = "nohonor";
@@ -79,6 +80,8 @@ public class NOHONOR implements ModInitializer {
 		ModBlockEntities.initialize();
 
 		ModRecipes.initialize();
+
+		ModWorldGeneration.initialize();
 
 		//Класс попадает в onInitialize() явным вызовом,
 		// если у него есть либо: 1. собственные static-поля с регистрацией,

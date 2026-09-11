@@ -5,12 +5,17 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import zver.nohonor.damage_type.ModDamageTypes;
+import zver.nohonor.datagen.model.ModModelProvider;
+import zver.nohonor.datagen.recipe.ModRecipeProvider;
+import zver.nohonor.datagen.sound.ModSoundsProvider;
+import zver.nohonor.datagen.tag.*;
 import zver.nohonor.entity.villager.ModPOITags;
 import zver.nohonor.entity.villager.ModTradeSets;
 import zver.nohonor.entity.villager.ModVillagerTradeTags;
 import zver.nohonor.entity.villager.ModVillagerTrades;
 import zver.nohonor.sound.ModJukeboxSongs;
-import zver.nohonor.world.feature.ModConfiguredFeatures;
+import zver.nohonor.worldgen.ModConfiguredFeatures;
+import zver.nohonor.worldgen.ModPlacedFeatures;
 
 public class NOHONORDataGenerator implements DataGeneratorEntrypoint {
     @Override
@@ -39,6 +44,7 @@ public class NOHONORDataGenerator implements DataGeneratorEntrypoint {
         registryBuilder.add(Registries.JUKEBOX_SONG, ModJukeboxSongs::bootstrap);
         registryBuilder.add(Registries.PAINTING_VARIANT, ModPaintings::bootstrap);
         registryBuilder.add(Registries.CONFIGURED_FEATURE, ModConfiguredFeatures::bootstrap);
+        registryBuilder.add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap);
         registryBuilder.add(Registries.DAMAGE_TYPE, ModDamageTypes::bootstrap);
         registryBuilder.add(Registries.VILLAGER_TRADE, ModVillagerTrades::bootstrap);
         registryBuilder.add(Registries.TRADE_SET, ModTradeSets::bootstrap);

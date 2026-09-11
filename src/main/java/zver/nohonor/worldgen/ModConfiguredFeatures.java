@@ -1,32 +1,97 @@
-package zver.nohonor.world.feature;
+package zver.nohonor.worldgen;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
-import net.minecraft.world.level.levelgen.feature.featuresize.ThreeLayersFeatureSize;
 import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.*;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.*;
+import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
+import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
+import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 import zver.nohonor.NOHONOR;
 import zver.nohonor.block.ModBlocks;
 
+import java.util.List;
+
 public class ModConfiguredFeatures {
 
-    public static final ResourceKey<ConfiguredFeature<?, ?>> HESPERIDES_TREE = key("hesperides_tree");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> ELM_TREE = key("elm_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> OVERWORLD_PYRITE_ORE_KEY = key("overworld_pyrite_ore_key");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> OVERWORLD_GALENA_ORE_KEY = key("overworld_galena_ore_key");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> OVERWORLD_BAUXITE_ORE_KEY = key("overworld_bauxite_ore_key");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> OVERWORLD_SPODUMENE_ORE_KEY = key("overworld_spodumene_ore_key");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> END_CROCOITE_ORE_KEY = key("end_crocoite_ore_key");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> NETHER_LUMEL_ORE_KEY = key("nether_lumel_ore_key");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> NETHER_SHCHERBARUNE_ORE_KEY = key("nether_shcherbarune_ore_key");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> END_BISMUTH_ORE_KEY = key("end_bismuth_ore_key");
+
+    public static final ResourceKey<ConfiguredFeature<?, ?>> HESPERIDES_TREE_KEY = key("hesperides_tree_key");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ELM_TREE_KEY = key("elm_tree_key");
 
     public static void bootstrap(BootstrapContext<ConfiguredFeature<?, ?>> context) {
+
+        RuleTest stoneReplacebles = new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES);
+        RuleTest deepslateReplacebles = new TagMatchTest(BlockTags.DEEPSLATE_ORE_REPLACEABLES);
+        RuleTest netherReplacebles = new TagMatchTest(BlockTags.BASE_STONE_NETHER);
+        RuleTest endReplacebles = new BlockMatchTest(Blocks.END_STONE);
+
+        register(context, OVERWORLD_PYRITE_ORE_KEY, Feature.ORE, new OreConfiguration(
+                List.of(
+                        OreConfiguration.target(stoneReplacebles, ModBlocks.PYRITE_ORE.defaultBlockState()),
+                        OreConfiguration.target(deepslateReplacebles, ModBlocks.DEEPSLATE_PYRITE_ORE.defaultBlockState())),
+                12));
+
+        register(context, OVERWORLD_GALENA_ORE_KEY, Feature.ORE, new OreConfiguration(
+                List.of(
+                        OreConfiguration.target(stoneReplacebles, ModBlocks.GALENA_ORE.defaultBlockState()),
+                        OreConfiguration.target(deepslateReplacebles, ModBlocks.DEEPSLATE_GALENA_ORE.defaultBlockState())),
+                9));
+
+        register(context, OVERWORLD_BAUXITE_ORE_KEY, Feature.ORE, new OreConfiguration(
+                List.of(
+                        OreConfiguration.target(stoneReplacebles, ModBlocks.BAUXITE_ORE.defaultBlockState()),
+                        OreConfiguration.target(deepslateReplacebles, ModBlocks.DEEPSLATE_BAUXITE_ORE.defaultBlockState())),
+                13));
+
+        register(context, OVERWORLD_SPODUMENE_ORE_KEY, Feature.ORE, new OreConfiguration(
+                List.of(
+                        OreConfiguration.target(stoneReplacebles, ModBlocks.SPODUMENE_ORE.defaultBlockState()),
+                        OreConfiguration.target(deepslateReplacebles, ModBlocks.DEEPSLATE_SPODUMENE_ORE.defaultBlockState())),
+                6));
+
+        register(context, END_CROCOITE_ORE_KEY, Feature.ORE, new OreConfiguration(
+                List.of(
+                        OreConfiguration.target(endReplacebles, ModBlocks.END_STONE_CROCOITE_ORE.defaultBlockState())),
+                8));
+
+        register(context, NETHER_LUMEL_ORE_KEY, Feature.ORE, new OreConfiguration(
+                List.of(
+                        OreConfiguration.target(netherReplacebles, ModBlocks.NETHER_LUMEL_ORE.defaultBlockState())),
+                2));
+
+        register(context, NETHER_SHCHERBARUNE_ORE_KEY, Feature.ORE, new OreConfiguration(
+                List.of(
+                        OreConfiguration.target(netherReplacebles, ModBlocks.NETHER_SHCHERBARUNE_ORE.defaultBlockState())),
+                3));
+
+        register(context, END_BISMUTH_ORE_KEY, Feature.ORE, new OreConfiguration(
+                List.of(
+                        OreConfiguration.target(endReplacebles, ModBlocks.END_STONE_BISMUTH_ORE.defaultBlockState())),
+                4));
+
         // Регистрация дерева Hesperides
-        register(context, HESPERIDES_TREE, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+        register(context, HESPERIDES_TREE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(ModBlocks.HESPERIDES_LOG),
                 new CherryTrunkPlacer(
                         5, 1, 1,
@@ -205,6 +270,8 @@ public class ModConfiguredFeatures {
     //        Optional.of(ModConfiguredFeatures.HESPERIDES_TREE),      // обычное
     //        Optional.empty()
     //);
+
+
 
     private static ResourceKey<ConfiguredFeature<?, ?>> key(String name) {
         return ResourceKey.create(Registries.CONFIGURED_FEATURE,

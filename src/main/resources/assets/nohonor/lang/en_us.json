@@ -759,6 +759,7 @@
   "advancement.nohonor.galvanized_metall.title": "Galvanized Metall",
   "advancement.nohonor.galvanized_metall.description": "§7Get Zubets",
 
-  "key.nohonor.keymapping": "Key Mapping"
+  "key.nohonor.keymapping": "Key Mapping",
+  "key.nohonor.quick_stack": "Quick Stack"
 
 }

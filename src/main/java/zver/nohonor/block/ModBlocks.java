@@ -36,7 +36,7 @@ import zver.nohonor.block.custom.arc.ArcCrucibleBlock;
 import zver.nohonor.fluid.ModFluids;
 import zver.nohonor.item.ModItems;
 import zver.nohonor.tag.ModTags;
-import zver.nohonor.world.tree.ModTreeGrowers;
+import zver.nohonor.worldgen.tree.ModTreeGrowers;
 
 import java.util.Optional;
 import java.util.function.Function;
