@@ -14,6 +14,7 @@ import zver.nohonor.entity.boat.ModBoats;
 import zver.nohonor.entity.villager.ModVillagers;
 import zver.nohonor.fluid.ModFluids;
 import zver.nohonor.init.*;
+import zver.nohonor.item.ModDataComponents;
 import zver.nohonor.item.ModItems;
 import zver.nohonor.loot.ModLootTableModifiers;
 import zver.nohonor.menu.ModMenuTypes;
@@ -57,6 +58,8 @@ public class NOHONOR implements ModInitializer {
 		ModParticles.initialize();
 		ModWoodTypes.initialize();
 		ModSounds.initialize();
+
+		ModDataComponents.initialize();
 
 		ModEntityTypes.registerModEntityTypes();
 		ModEntityTypes.registerAttributes();

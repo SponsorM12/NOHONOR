@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.phys.Vec3;
 import zver.nohonor.entity.custom.flying_loot.FlyingLootEntity;
+import zver.nohonor.item.ModDataComponents;
 import zver.nohonor.tag.ModTags;
 
 import java.util.*;
@@ -24,6 +25,8 @@ public final class QuickStackHandler {
     private static final long COOLDOWN_TICKS = 15;
     private static final int INVENTORY_SLOT_START = 9;
     private static final int INVENTORY_SLOT_END = 36;
+
+    private static final boolean DEBUG_CHAT = true; //временно, для отладки - потом выключить/убрать
 
     private static final Map<ServerPlayer, Long> LAST_USE = new WeakHashMap<>();
 
@@ -40,9 +43,6 @@ public final class QuickStackHandler {
         LAST_USE.put(player, now);
 
         List<Target> targets = collectTargets(player, level);
-        if (targets.isEmpty()) {
-            return;
-        }
 
         Inventory inventory = player.getInventory();
         Vec3 launchFrom = player.position().add(0.0, player.getEyeHeight() * 0.5, 0.0);
@@ -53,28 +53,39 @@ public final class QuickStackHandler {
                 continue;
             }
 
+            if (source.has(ModDataComponents.LOCKED)) {
+                debugChat(player, source, 0, "залочен");
+                continue;
+            }
+
+            ItemStack reportStack = source.copy();
+            int totalMoved = 0;
+
             for (Target target : targets) {
                 if (source.isEmpty()) {
                     break;
                 }
-
-                // Копируем исходный предмет ДО того, как distributeInto изменит или опустошит source
-                ItemStack originalCopy = source.copy();
 
                 int before = source.getCount();
                 distributeInto(source, target.container());
                 int moved = before - source.getCount();
 
                 if (moved > 0) {
+                    totalMoved += moved;
                     inventory.setItem(slot, source);
                     target.container().setChanged();
-
-                    // Создаем визуальный стак из неповрежденной копии
-                    ItemStack visual = originalCopy.copyWithCount(moved);
+                    ItemStack visual = reportStack.copyWithCount(moved);
                     FlyingLootEntity.launch(level, launchFrom, target.visualPos(), visual);
                 }
             }
+
+            if (totalMoved > 0) {
+                debugChat(player, reportStack, totalMoved, null);
+            } else {
+                debugChat(player, reportStack, 0, "нет подходящей цели рядом");
+            }
         }
+
     }
 
     private static void distributeInto(ItemStack source, Container container) {
@@ -188,5 +199,14 @@ public final class QuickStackHandler {
     }
 
     private record Target(Container container, BlockPos visualPos, double distSqr) {}
+
+    private static void debugChat(ServerPlayer player, ItemStack stack, int moved, String failReason) {
+        if (!DEBUG_CHAT) return;
+        String name = stack.getHoverName().getString();
+        String line = failReason != null
+                ? "§7[QuickStack] §c✗ " + name + " x" + stack.getCount() + " — " + failReason
+                : "§7[QuickStack] §a✓ " + name + " x" + moved + " перенесено";
+        player.sendSystemMessage(net.minecraft.network.chat.Component.literal(line));
+    }
 
 }

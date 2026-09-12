@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import zver.nohonor.networking.packet.ModPayloadC2S;
 import zver.nohonor.networking.packet.QuickStackRequestC2S;
+import zver.nohonor.networking.packet.ToggleItemLockC2S;
 
 public class ModPackets {
 
@@ -18,6 +19,10 @@ public class ModPackets {
 
         registry.register(QuickStackRequestC2S.TYPE, QuickStackRequestC2S.STREAM_CODEC);
         ServerPlayNetworking.registerGlobalReceiver(QuickStackRequestC2S.TYPE, ServerboundPackets::handleQuickStack);
+
+        registry.register(ToggleItemLockC2S.TYPE, ToggleItemLockC2S.STREAM_CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(ToggleItemLockC2S.TYPE, ServerboundPackets::handleToggleItemLock);
+
     }
 
     //Если игрок делает что-то на клиенте (нажал клавишу, кликнул GUI-кнопку),

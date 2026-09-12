@@ -5,6 +5,8 @@
 	"client": [
 		"ExampleClientMixin",
 
+		"custom_mechanics.item_lock.AbstractContainerScreenLockToggleMixin",
+
 		"effect.disarm.MinecraftDisarmMixin",
 
 		"title_screen.TitleScreenLayoutMixin",
