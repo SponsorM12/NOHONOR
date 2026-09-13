@@ -2,7 +2,7 @@ package zver.nohonor.custom_mechanics.item_lock;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Unit;
-import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import zver.nohonor.item.ModDataComponents;
 
@@ -14,26 +14,44 @@ public final class ItemLockHandler {
         return !stack.isEmpty() && stack.has(ModDataComponents.LOCKED);
     }
 
-    //Клиент присылает только ИНДЕКС слота - какой предмет там реально лежит,
-    //сервер решает сам (тот же принцип, что и у QuickStackRequestC2S - не доверяем контенту от клиента)
     public static void toggle(ServerPlayer player, int slotIndex) {
-        Inventory inventory = player.getInventory();
-        if (slotIndex < 0 || slotIndex >= inventory.getContainerSize()) {
+        if (slotIndex < 0) {
             return;
         }
 
-        ItemStack stack = inventory.getItem(slotIndex);
-        if (stack.isEmpty()) {
+        Slot targetSlot = null;
+
+        // 1. Проверяем по прямому индексу меню (выживание, сундуки, верстаки)
+        if (slotIndex < player.containerMenu.slots.size()) {
+            Slot candidate = player.containerMenu.slots.get(slotIndex);
+            if (candidate.container == player.getInventory()) {
+                targetSlot = candidate;
+            }
+        }
+
+        // 2. Фолбэк для Креатива: ищем слот в меню по локальному индексу инвентаря (getContainerSlot)
+        if (targetSlot == null) {
+            for (Slot s : player.containerMenu.slots) {
+                if (s.container == player.getInventory() && s.getContainerSlot() == slotIndex) {
+                    targetSlot = s;
+                    break;
+                }
+            }
+        }
+
+        if (targetSlot == null || !targetSlot.hasItem()) {
             return;
         }
 
+        ItemStack stack = targetSlot.getItem();
         if (stack.has(ModDataComponents.LOCKED)) {
             stack.remove(ModDataComponents.LOCKED);
         } else {
             stack.set(ModDataComponents.LOCKED, Unit.INSTANCE);
         }
 
-        inventory.setChanged();
+        targetSlot.setChanged();
+        player.containerMenu.broadcastChanges();
     }
 
 }

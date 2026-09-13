@@ -10,10 +10,9 @@
 		"vanilla_mechanics.vault.VaultBlockEntityMixin",
 		"vanilla_mechanics.vault.VaultBlockServerMixin",
 
-		"custom_mechanics.item_lock.AbstractContainerMenuLockedTransferMixin",
-		"custom_mechanics.item_lock.AbstractContainerMenuLockMergeMixin",
 		"custom_mechanics.item_lock.AbstractContainerMenuMoveStackLockMixin",
-		"custom_mechanics.item_lock.ServerGamePacketListenerImplDropLockedMixin",
+		"custom_mechanics.item_lock.ItemLockMenuMixin",
+		"custom_mechanics.item_lock.PlayerDropUnlockMixin",
 
 		"tenacity.LivingEntityTenacityMixin",
 		"tenacity.PlayerTenacityMixin",

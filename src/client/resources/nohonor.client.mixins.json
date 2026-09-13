@@ -6,6 +6,7 @@
 		"ExampleClientMixin",
 
 		"custom_mechanics.item_lock.AbstractContainerScreenLockToggleMixin",
+		"custom_mechanics.item_lock.GuiGraphicsItemLockBackgroundMixin",
 
 		"effect.disarm.MinecraftDisarmMixin",
 

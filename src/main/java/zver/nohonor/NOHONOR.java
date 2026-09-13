@@ -17,7 +17,6 @@ import zver.nohonor.init.*;
 import zver.nohonor.item.ModDataComponents;
 import zver.nohonor.item.ModItems;
 import zver.nohonor.loot.ModLootTableModifiers;
-import zver.nohonor.menu.ModMenuTypes;
 import zver.nohonor.networking.ModPackets;
 import zver.nohonor.particle.ModParticles;
 import zver.nohonor.potion.ModPotions;

@@ -1,8 +1,9 @@
 package zver.nohonor.mixin.custom_mechanics.item_lock;
 
 import net.minecraft.util.Unit;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -11,44 +12,71 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import zver.nohonor.item.ModDataComponents;
 
-//ЛОК ПРЕДМЕТОВ - доминантный лок при слиянии через shift-клик (moveItemStackTo).
-//Разбирать нужно ТОЛЬКО направление "источник был залочен" - если получатель УЖЕ
-//залочен, он и так им остаётся: доливка растит count на существующем объекте,
-//а не создаёт новый (см. комментарий в AbstractContainerMenuLockMergeMixin)
+//Сами добираем всё, что можем слить в стаки с ДРУГИМ статусом лока (тут ваниль
+//бессильна из-за разницы компонентов), после чего отдаём остаток ванильному
+//методу - он корректно доберёт его по пустым слотам/стакам с ТЕМ ЖЕ статусом лока.
+//instanceof Inventory вместо сравнения с player.getInventory() - у moveItemStackTo
+//нет параметра Player, а слоты самого игрока в ЛЮБОМ меню всегда идут именно через
+//Inventory, чужие контейнеры - никогда
 @Mixin(AbstractContainerMenu.class)
 public abstract class AbstractContainerMenuMoveStackLockMixin {
 
-    @Unique private boolean nohonor$sourceWasLocked;
-    @Unique private int[] nohonor$countsBefore;
-
-    @Inject(method = "moveItemStackTo", at = @At("HEAD"))
-    private void nohonor$captureBeforeMove(ItemStack itemStack, int startSlot, int endSlot, boolean backwards, CallbackInfoReturnable<Boolean> cir) {
-        this.nohonor$sourceWasLocked = itemStack.has(ModDataComponents.LOCKED);
-
-        AbstractContainerMenu self = (AbstractContainerMenu) (Object) this;
-        this.nohonor$countsBefore = new int[endSlot - startSlot];
-        for (int i = startSlot; i < endSlot; i++) {
-            this.nohonor$countsBefore[i - startSlot] = self.slots.get(i).getItem().getCount();
-        }
-    }
-
-    @Inject(method = "moveItemStackTo", at = @At("TAIL"))
-    private void nohonor$fixLockAfterMove(ItemStack itemStack, int startSlot, int endSlot, boolean backwards, CallbackInfoReturnable<Boolean> cir) {
-        if (!this.nohonor$sourceWasLocked) {
+    @Inject(method = "moveItemStackTo", at = @At("HEAD"), cancellable = true)
+    private void nohonor$forceLockedMergeOnMove(ItemStack itemStack, int startSlot, int endSlot, boolean backwards, CallbackInfoReturnable<Boolean> cir) {
+        if (itemStack.isEmpty() || !itemStack.isStackable()) {
             return;
         }
 
         AbstractContainerMenu self = (AbstractContainerMenu) (Object) this;
-        Item sourceItem = itemStack.getItem();
+        boolean sourceLocked = itemStack.has(ModDataComponents.LOCKED);
 
-        for (int i = startSlot; i < endSlot; i++) {
-            ItemStack current = self.slots.get(i).getItem();
-            int before = this.nohonor$countsBefore[i - startSlot];
-            //Слот "подрос" именно за счёт нашего itemStack и это всё ещё тот же предмет - слияние
-            if (current.getCount() > before && current.is(sourceItem) && !current.has(ModDataComponents.LOCKED)) {
-                current.set(ModDataComponents.LOCKED, Unit.INSTANCE);
+        int start = backwards ? endSlot - 1 : startSlot;
+        int end = backwards ? startSlot - 1 : endSlot;
+        int step = backwards ? -1 : 1;
+
+        for (int i = start; i != end && !itemStack.isEmpty(); i += step) {
+            Slot slot = self.slots.get(i);
+            if (!(slot.container instanceof Inventory)) {
+                continue; //чужой контейнер - не трогаем
             }
+
+            ItemStack target = slot.getItem();
+            if (target.isEmpty()) {
+                continue;
+            }
+
+            boolean targetLocked = target.has(ModDataComponents.LOCKED);
+            if (targetLocked == sourceLocked || !nohonor$sameIgnoringLock(itemStack, target) || !slot.mayPlace(itemStack)) {
+                continue;
+            }
+
+            int room = slot.getMaxStackSize(target) - target.getCount();
+            if (room <= 0) {
+                continue;
+            }
+
+            int moved = Math.min(room, itemStack.getCount());
+            target.grow(moved);
+            itemStack.shrink(moved);
+            if (!target.has(ModDataComponents.LOCKED)) {
+                target.set(ModDataComponents.LOCKED, Unit.INSTANCE);
+            }
+            slot.setChanged();
         }
+
+        if (itemStack.isEmpty()) {
+            cir.setReturnValue(true);
+            cir.cancel();
+        }
+    }
+
+    @Unique
+    private static boolean nohonor$sameIgnoringLock(ItemStack a, ItemStack b) {
+        ItemStack strippedA = a.copy();
+        strippedA.remove(ModDataComponents.LOCKED);
+        ItemStack strippedB = b.copy();
+        strippedB.remove(ModDataComponents.LOCKED);
+        return ItemStack.isSameItemSameComponents(strippedA, strippedB);
     }
 
 }
