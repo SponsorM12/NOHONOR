@@ -422,6 +422,22 @@ public class ModModelProvider extends FabricModelProvider {
 //======================================================БАКЕТ================================================
         itemModelGenerators.generateFlatItem(ModItems.ACID_BUCKET, ModelTemplates.FLAT_ITEM);
 
+//=========================================ПРОТОКОЛЫ===========================================
+        itemModelGenerators.generateFlatItem(ModItems.PROTOCOL_FORM, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.PROTOCOL_NEUTRAL, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.PROTOCOL_FURY, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.PROTOCOL_CALM, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.PROTOCOL_FREEDOM, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.PROTOCOL_VOICE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.PROTOCOL_SILENCE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.CORE_PROTOCOL_FORM, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.CORE_PROTOCOL_NEUTRAL, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.CORE_PROTOCOL_FURY, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.CORE_PROTOCOL_CALM, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.CORE_PROTOCOL_FREEDOM, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.CORE_PROTOCOL_VOICE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.CORE_PROTOCOL_SILENCE, ModelTemplates.FLAT_ITEM);
+
 //====================================================================================================================
     }
 

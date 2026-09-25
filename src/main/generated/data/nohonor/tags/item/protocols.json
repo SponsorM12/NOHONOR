@@ -1,5 +1,18 @@
 {
   "values": [
-    "nohonor:blessing"
+    "nohonor:protocol_form",
+    "nohonor:protocol_neutral",
+    "nohonor:protocol_fury",
+    "nohonor:protocol_calm",
+    "nohonor:protocol_freedom",
+    "nohonor:protocol_voice",
+    "nohonor:protocol_silence",
+    "nohonor:core_protocol_form",
+    "nohonor:core_protocol_neutral",
+    "nohonor:core_protocol_fury",
+    "nohonor:core_protocol_calm",
+    "nohonor:core_protocol_freedom",
+    "nohonor:core_protocol_voice",
+    "nohonor:core_protocol_silence"
   ]
 }

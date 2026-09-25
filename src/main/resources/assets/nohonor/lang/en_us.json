@@ -319,6 +319,26 @@
   "item.nohonor.pearl_silver_wolf_armor": "Pearl Silver Wolf Armor",
   "item.nohonor.pearl_silver_nautilus_armor": "Pearl Silver Nautilus Armor",
 
+  "item.nohonor.protocol_form": "Form for Protocol",
+  "item.nohonor.protocol_neutral": "Protocol",
+  "item.nohonor.protocol_fury": "Protocol of Fury",
+  "item.nohonor.protocol_calm": "Protocol of Calm",
+  "item.nohonor.protocol_freedom": "Protocol of Freedom",
+  "item.nohonor.protocol_voice": "Protocol of Voice",
+  "item.nohonor.protocol_silence": "Protocol of Silence",
+  "item.nohonor.core_protocol_form": "CORE Form for Protocol",
+  "item.nohonor.core_protocol_neutral": "CORE Protocol",
+  "item.nohonor.core_protocol_fury": "CORE Protocol of Fury",
+  "item.nohonor.core_protocol_calm": "CORE Protocol of Calm",
+  "item.nohonor.core_protocol_freedom": "CORE Protocol of Freedom",
+  "item.nohonor.core_protocol_voice": "CORE Protocol of Voice",
+  "item.nohonor.core_protocol_silence": "CORE Protocol of Silence",
+
+  "protocol.nohonor.damage_boost.name": "Protocol: Damage Boost",
+  "protocol.nohonor.damage_boost.desc": "§7+Damage boost in close combat",
+  "protocol.nohonor.undead.name": "Protocol: Undead",
+  "protocol.nohonor.undead.desc": "§7The game treats you as undead",
+
   "block.nohonor.acid": "Acid",
   "item.nohonor.acid_bucket": "Acid Bucket",
 

@@ -24,7 +24,45 @@ public class ModItemsTagsProvider extends FabricTagsProvider.ItemTagsProvider {
 
 //========================================ПРОТОКОЛЫ===============================
         tag(ModTags.Items.PROTOCOLS)
-                .add(ModItems.getRK(ModItems.BLESSING));
+                .add(ModItems.getRK(ModItems.PROTOCOL_FORM))
+                .add(ModItems.getRK(ModItems.PROTOCOL_NEUTRAL))
+                .add(ModItems.getRK(ModItems.PROTOCOL_FURY))
+                .add(ModItems.getRK(ModItems.PROTOCOL_CALM))
+                .add(ModItems.getRK(ModItems.PROTOCOL_FREEDOM))
+                .add(ModItems.getRK(ModItems.PROTOCOL_VOICE))
+                .add(ModItems.getRK(ModItems.PROTOCOL_SILENCE))
+                .add(ModItems.getRK(ModItems.CORE_PROTOCOL_FORM))
+                .add(ModItems.getRK(ModItems.CORE_PROTOCOL_NEUTRAL))
+                .add(ModItems.getRK(ModItems.CORE_PROTOCOL_FURY))
+                .add(ModItems.getRK(ModItems.CORE_PROTOCOL_CALM))
+                .add(ModItems.getRK(ModItems.CORE_PROTOCOL_FREEDOM))
+                .add(ModItems.getRK(ModItems.CORE_PROTOCOL_VOICE))
+                .add(ModItems.getRK(ModItems.CORE_PROTOCOL_SILENCE));
+
+        tag(ModTags.Items.CORE_PROTOCOLS)
+                .add(ModItems.getRK(ModItems.CORE_PROTOCOL_FORM))
+                .add(ModItems.getRK(ModItems.CORE_PROTOCOL_NEUTRAL))
+                .add(ModItems.getRK(ModItems.CORE_PROTOCOL_FURY))
+                .add(ModItems.getRK(ModItems.CORE_PROTOCOL_CALM))
+                .add(ModItems.getRK(ModItems.CORE_PROTOCOL_FREEDOM))
+                .add(ModItems.getRK(ModItems.CORE_PROTOCOL_VOICE))
+                .add(ModItems.getRK(ModItems.CORE_PROTOCOL_SILENCE));
+
+        tag(ModTags.Items.PROTOCOLS_NEUTRAL)
+                .add(ModItems.getRK(ModItems.PROTOCOL_NEUTRAL))
+                .add(ModItems.getRK(ModItems.CORE_PROTOCOL_NEUTRAL));
+
+        tag(ModTags.Items.PROTOCOLS_ELEMENTAL)
+                .add(ModItems.getRK(ModItems.PROTOCOL_FURY))
+                .add(ModItems.getRK(ModItems.PROTOCOL_CALM))
+                .add(ModItems.getRK(ModItems.PROTOCOL_FREEDOM))
+                .add(ModItems.getRK(ModItems.PROTOCOL_VOICE))
+                .add(ModItems.getRK(ModItems.PROTOCOL_SILENCE))
+                .add(ModItems.getRK(ModItems.CORE_PROTOCOL_FURY))
+                .add(ModItems.getRK(ModItems.CORE_PROTOCOL_CALM))
+                .add(ModItems.getRK(ModItems.CORE_PROTOCOL_FREEDOM))
+                .add(ModItems.getRK(ModItems.CORE_PROTOCOL_VOICE))
+                .add(ModItems.getRK(ModItems.CORE_PROTOCOL_SILENCE));
 
 //======================================ТАГИ СЕРЕБРО==================================
 //==========================================ОРУЖИЕ====================================

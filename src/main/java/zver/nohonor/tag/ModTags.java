@@ -42,6 +42,9 @@ public class ModTags {
         public static final TagKey<Item> ABBOT = createTag("abbot");
 
         public static final TagKey<Item> PROTOCOLS = createTag("protocols");
+        public static final TagKey<Item> CORE_PROTOCOLS = createTag("core_protocols");
+        public static final TagKey<Item> PROTOCOLS_NEUTRAL = createTag("protocols_neutral");
+        public static final TagKey<Item> PROTOCOLS_ELEMENTAL = createTag("protocols_elemental");
 
         public static final TagKey<Item> PEARL_SILVER_REPAIR = createTag("pearl_silver_repair");
         public static final TagKey<Item> PEARL_SILVER_ARMOR = createTag("pearl_silver_armor");

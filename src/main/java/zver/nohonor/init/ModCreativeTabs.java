@@ -301,6 +301,22 @@ public class ModCreativeTabs {
                 //==========================БАКЕТ================================
                 output.accept(ModItems.ACID_BUCKET);
 
+                //=======================ПРОТОКОЛЫ===============================
+                output.accept(ModItems.PROTOCOL_FORM);
+                output.accept(ModItems.PROTOCOL_NEUTRAL);
+                output.accept(ModItems.PROTOCOL_FURY);
+                output.accept(ModItems.PROTOCOL_CALM);
+                output.accept(ModItems.PROTOCOL_FREEDOM);
+                output.accept(ModItems.PROTOCOL_VOICE);
+                output.accept(ModItems.PROTOCOL_SILENCE);
+                output.accept(ModItems.CORE_PROTOCOL_FORM);
+                output.accept(ModItems.CORE_PROTOCOL_NEUTRAL);
+                output.accept(ModItems.CORE_PROTOCOL_FURY);
+                output.accept(ModItems.CORE_PROTOCOL_CALM);
+                output.accept(ModItems.CORE_PROTOCOL_FREEDOM);
+                output.accept(ModItems.CORE_PROTOCOL_VOICE);
+                output.accept(ModItems.CORE_PROTOCOL_SILENCE);
+
                 //сюдааааааааааааа
             })
             .build();

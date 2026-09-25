@@ -20,6 +20,7 @@ import zver.nohonor.loot.ModLootTableModifiers;
 import zver.nohonor.networking.ModPackets;
 import zver.nohonor.particle.ModParticles;
 import zver.nohonor.potion.ModPotions;
+import zver.nohonor.protocol.ModProtocols;
 import zver.nohonor.recipe.ModRecipes;
 import zver.nohonor.sound.ModSounds;
 import zver.nohonor.stat.ModStats;
@@ -78,6 +79,8 @@ public class NOHONOR implements ModInitializer {
 		ModLootTableModifiers.initialize();
 
 		ModPackets.initialize();
+
+		ModProtocols.initialize();
 
 		ModBlockEntities.initialize();
 

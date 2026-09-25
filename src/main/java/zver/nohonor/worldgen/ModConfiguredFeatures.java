@@ -93,17 +93,17 @@ public class ModConfiguredFeatures {
         // Регистрация дерева Hesperides
         register(context, HESPERIDES_TREE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(ModBlocks.HESPERIDES_LOG),
-                new CherryTrunkPlacer(
-                        5, 1, 1,
-                        ConstantInt.of(3),
-                        ConstantInt.of(2),
-                        UniformInt.of(-2, 0),
-                        ConstantInt.of(1)
-                ),
+                new StraightTrunkPlacer(4, 2, 0),
                 BlockStateProvider.simple(ModBlocks.HESPERIDES_LEAVES),
-                new CherryFoliagePlacer(ConstantInt.of(4), ConstantInt.of(0), ConstantInt.of(4), 0.25f, 0.25f, 0.16666667f, 0.33333334f),
-                new TwoLayersFeatureSize(1, 0, 2),
-                BlockStateProvider.simple(Blocks.DIRT) // ← новый обязательный belowTrunkProvider
+                new CherryFoliagePlacer(ConstantInt.of(4),
+                        ConstantInt.of(0),
+                        ConstantInt.of(6),
+                        0.25f,
+                        0.25f,
+                        0.16666667f,
+                        0.33333334f),
+                new TwoLayersFeatureSize(1, 0, 4),
+                BlockStateProvider.simple(Blocks.DIRT)
         ).ignoreVines().build());
 
         // Регистрация дерева Elm

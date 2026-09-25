@@ -22,6 +22,7 @@ import zver.nohonor.item.custom.pearl_silver.PearlSilverSwordItem;
 import zver.nohonor.item.custom.TenacityFoodItem;
 import zver.nohonor.item.custom.pearl_silver.PearlSilverMaceItem;
 import zver.nohonor.item.special.custom.*;
+import zver.nohonor.protocol.ProtocolItem;
 import zver.nohonor.sound.ModJukeboxSongs;
 import static zver.nohonor.utilit.TooltipHelper.*;
 
@@ -943,6 +944,49 @@ public class ModItems {
      //       SpawnEggItem::new,
     //        new Item.Properties().spawnEgg(ModEntityTypes.GNOME)
     //);
+
+//=========================================ПРОТОКОЛЫ===========================================
+    public static final Item PROTOCOL_FORM = registerItem(
+            "protocol_form", Item::new, new Item.Properties());
+
+    public static final Item PROTOCOL_NEUTRAL = registerItem(
+            "protocol_neutral", ProtocolItem::new, new Item.Properties());
+
+    public static final Item PROTOCOL_FURY = registerItem(
+            "protocol_fury", ProtocolItem::new, new Item.Properties());
+
+    public static final Item PROTOCOL_CALM = registerItem(
+            "protocol_calm", ProtocolItem::new, new Item.Properties());
+
+    public static final Item PROTOCOL_FREEDOM = registerItem(
+            "protocol_freedom", ProtocolItem::new, new Item.Properties());
+
+    public static final Item PROTOCOL_VOICE = registerItem(
+            "protocol_voice", ProtocolItem::new, new Item.Properties());
+
+    public static final Item PROTOCOL_SILENCE = registerItem(
+            "protocol_silence", ProtocolItem::new, new Item.Properties());
+
+    public static final Item CORE_PROTOCOL_FORM = registerItem(
+            "core_protocol_form", Item::new, new Item.Properties());
+
+    public static final Item CORE_PROTOCOL_NEUTRAL = registerItem(
+            "core_protocol_neutral", Item::new, new Item.Properties());
+
+    public static final Item CORE_PROTOCOL_FURY = registerItem(
+            "core_protocol_fury", Item::new, new Item.Properties());
+
+    public static final Item CORE_PROTOCOL_CALM = registerItem(
+            "core_protocol_calm", Item::new, new Item.Properties());
+
+    public static final Item CORE_PROTOCOL_FREEDOM = registerItem(
+            "core_protocol_freedom", Item::new, new Item.Properties());
+
+    public static final Item CORE_PROTOCOL_VOICE = registerItem(
+            "core_protocol_voice", Item::new, new Item.Properties());
+
+    public static final Item CORE_PROTOCOL_SILENCE = registerItem(
+            "core_protocol_silence", Item::new, new Item.Properties());
 
     public static <T extends Item> T registerItem(String name, Function<Item.Properties, T> itemFactory, Item.Properties settings) {
         // Create the item key.
