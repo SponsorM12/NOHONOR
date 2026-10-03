@@ -4,6 +4,8 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.placement.OrePlacements;
+import net.minecraft.data.worldgen.placement.PlacementUtils;
+import net.minecraft.data.worldgen.placement.VegetationPlacements;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
@@ -12,6 +14,7 @@ import net.minecraft.world.level.levelgen.placement.HeightRangePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import zver.nohonor.NOHONOR;
+import zver.nohonor.block.ModBlocks;
 
 import java.util.List;
 
@@ -25,6 +28,9 @@ public class ModPlacedFeatures {
     public static final ResourceKey<PlacedFeature> NETHER_LUMEL_ORE_PLACED_KEY = registerKey("nether_lumel_ore_placed_key");
     public static final ResourceKey<PlacedFeature> NETHER_SHCHERBARUNE_ORE_PLACED_KEY = registerKey("nether_shcherbarune_ore_placed_key");
     public static final ResourceKey<PlacedFeature> END_BISMUTH_ORE_PLACED_KEY = registerKey("end_bismuth_ore_placed_key");
+
+    public static final ResourceKey<PlacedFeature> HESPERIDES_PLACED_KEY = registerKey("hesperides_placed_key");
+    public static final ResourceKey<PlacedFeature> ELM_PLACED_KEY = registerKey("elm_placed_key");
 
     public static void bootstrap(BootstrapContext<PlacedFeature> context) {
         var condiguredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
@@ -60,6 +66,10 @@ public class ModPlacedFeatures {
         register(context, END_BISMUTH_ORE_PLACED_KEY, condiguredFeatures.getOrThrow(ModConfiguredFeatures.END_BISMUTH_ORE_KEY),
                 OrePlacements.commonOrePlacement(4,
                         HeightRangePlacement.triangle(VerticalAnchor.absolute(-32), VerticalAnchor.absolute(16)))); //16 (-8) приоритет
+
+        register(context, ELM_PLACED_KEY, condiguredFeatures.getOrThrow(ModConfiguredFeatures.ELM_TREE_KEY),
+                VegetationPlacements.treePlacement(PlacementUtils.countExtra(3,0.1f,2), //номер chance всегда должен быть рациональным
+                        ModBlocks.ELM_SAPLING));
 
     }
 

@@ -15,14 +15,17 @@ import zver.nohonor.item.ModItems;
 
 public class ModBoats {
 
-    // Лямбда () -> ModItems.HESPERIDES_BOAT безопасно откладывает получение предмета до момента, когда он уже точно существует
     public static final EntityType<Boat> HESPERIDES_BOAT = registerBoatEntity("hesperides_boat",
             (type, level) -> new Boat(type, level, () -> ModItems.HESPERIDES_BOAT));
 
     public static final EntityType<ChestBoat> HESPERIDES_CHEST_BOAT = registerBoatEntity("hesperides_chest_boat",
             (type, level) -> new ChestBoat(type, level, () -> ModItems.HESPERIDES_CHEST_BOAT));
 
-    // ─── Helpers ─────────────────────────────────────────────────────────────
+    public static final EntityType<Boat> ELM_BOAT = registerBoatEntity("elm_boat",
+            (type, level) -> new Boat(type, level, () -> ModItems.ELM_BOAT));
+
+    public static final EntityType<ChestBoat> ELM_CHEST_BOAT = registerBoatEntity("elm_chest_boat",
+            (type, level) -> new ChestBoat(type, level, () -> ModItems.ELM_CHEST_BOAT));
 
     private static <T extends AbstractBoat> EntityType<T> registerBoatEntity(String name, EntityType.EntityFactory<T> factory) {
         ResourceKey<EntityType<?>> key = ResourceKey.create(

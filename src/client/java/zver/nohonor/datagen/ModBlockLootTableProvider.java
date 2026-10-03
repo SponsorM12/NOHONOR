@@ -114,6 +114,9 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         dropSelf(ModBlocks.HESPERIDES_SAPLING);
         this.add(ModBlocks.POTTED_HESPERIDES_SAPLING,
                 this.createPotFlowerItemTable(ModBlocks.HESPERIDES_SAPLING));
+        dropSelf(ModBlocks.ELM_SAPLING);
+        this.add(ModBlocks.POTTED_ELM_SAPLING,
+                this.createPotFlowerItemTable(ModBlocks.ELM_SAPLING));
 
 
 //===========================================ЛИСТЬЯ================================================
@@ -136,24 +139,41 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
                         ))
                 )
         ));
+        add(ModBlocks.ELM_LEAVES, block -> createLeavesDrops(block, ModBlocks.ELM_SAPLING, NORMAL_LEAVES_SAPLING_CHANCES));
 
+//===========================================ЛОГ=======================================
         dropSelf(ModBlocks.HESPERIDES_LOG);
+        dropSelf(ModBlocks.ELM_LOG);
         dropSelf(ModBlocks.HESPERIDES_WOOD);
+        dropSelf(ModBlocks.ELM_WOOD);
         dropSelf(ModBlocks.STRIPPED_HESPERIDES_LOG);
+        dropSelf(ModBlocks.STRIPPED_ELM_LOG);
         dropSelf(ModBlocks.STRIPPED_HESPERIDES_WOOD);
+        dropSelf(ModBlocks.STRIPPED_ELM_WOOD);
         dropSelf(ModBlocks.HESPERIDES_PLANKS);
+        dropSelf(ModBlocks.ELM_PLANKS);
         dropSelf(ModBlocks.HESPERIDES_STAIRS);
+        dropSelf(ModBlocks.ELM_STAIRS);
         add(ModBlocks.HESPERIDES_SLAB, createSlabItemTable(ModBlocks.HESPERIDES_SLAB));
-        //dropSelf(ModBlocks.HESPERIDES_SLAB);
+        add(ModBlocks.ELM_SLAB, createSlabItemTable(ModBlocks.ELM_SLAB));
         dropSelf(ModBlocks.HESPERIDES_FENCE);
+        dropSelf(ModBlocks.ELM_FENCE);
         dropSelf(ModBlocks.HESPERIDES_FENCE_GATE);
+        dropSelf(ModBlocks.ELM_FENCE_GATE);
         add(ModBlocks.HESPERIDES_DOOR, createDoorTable(ModBlocks.HESPERIDES_DOOR)); //Для дорс отдельный генератор
+        add(ModBlocks.ELM_DOOR, createDoorTable(ModBlocks.ELM_DOOR));
         dropSelf(ModBlocks.HESPERIDES_TRAPDOOR);
+        dropSelf(ModBlocks.ELM_TRAPDOOR);
         dropSelf(ModBlocks.HESPERIDES_PRESSURE_PLATE);
+        dropSelf(ModBlocks.ELM_PRESSURE_PLATE);
         dropSelf(ModBlocks.HESPERIDES_BUTTON);
+        dropSelf(ModBlocks.ELM_BUTTON);
         dropSelf(ModBlocks.HESPERIDES_SHELF);
+        dropSelf(ModBlocks.ELM_SHELF);
         dropSelf(ModBlocks.HESPERIDES_SIGN);
+        dropSelf(ModBlocks.ELM_SIGN);
         dropSelf(ModBlocks.HESPERIDES_HANGING_SIGN);
+        dropSelf(ModBlocks.ELM_HANGING_SIGN);
 
         //dropSelf(ModBlocks.GOLDEN_PETALS);
         //смотри не в датагене

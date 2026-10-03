@@ -5,6 +5,8 @@ import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import zver.nohonor.block.ModBlocks;
+import zver.nohonor.block.ModFlammableBlocks;
+import zver.nohonor.block.ModStroppableBlocks;
 import zver.nohonor.block.ModWoodTypes;
 import zver.nohonor.block.entity.ModBlockEntities;
 import zver.nohonor.custom_mechanics.avatar_layers.hanahaki.HanahakiVariants;
@@ -55,6 +57,8 @@ public class NOHONOR implements ModInitializer {
 		ModItems.initialize();
 		ModFluids.initialize();
 
+		ModFlammableBlocks.initialize();
+		ModStroppableBlocks.initialize();
 		ModParticles.initialize();
 		ModWoodTypes.initialize();
 		ModSounds.initialize();

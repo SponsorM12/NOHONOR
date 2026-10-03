@@ -90,7 +90,6 @@ public class ModConfiguredFeatures {
                         OreConfiguration.target(endReplacebles, ModBlocks.END_STONE_BISMUTH_ORE.defaultBlockState())),
                 4));
 
-        // Регистрация дерева Hesperides
         register(context, HESPERIDES_TREE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(ModBlocks.HESPERIDES_LOG),
                 new StraightTrunkPlacer(4, 2, 0),
@@ -106,22 +105,14 @@ public class ModConfiguredFeatures {
                 BlockStateProvider.simple(Blocks.DIRT)
         ).ignoreVines().build());
 
-        // Регистрация дерева Elm
-        //register(context, ELM_TREE, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
-        //        BlockStateProvider.simple(ModBlocks.ELM_LOG),
-        //        new CherryTrunkPlacer(
-        //                7,
-        //                1,
-        //                1,
-        //                ConstantInt.of(3),
-        //                ConstantInt.of(2),
-        //                UniformInt.of(-2, 0),
-        //                ConstantInt.of(1)
-        //        ),
-        //        BlockStateProvider.simple(ModBlocks.ELM_LEAVES),
-        //        new CherryFoliagePlacer(ConstantInt.of(4), ConstantInt.of(0), ConstantInt.of(4), 0.25f, 0.25f, 0.16666667f, 0.33333334f),
-        //        new TwoLayersFeatureSize(1, 0, 2)
-        //).ignoreVines().build());
+        register(context, ELM_TREE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+                BlockStateProvider.simple(ModBlocks.ELM_LOG),
+                new StraightTrunkPlacer(6, 2, 0),
+                BlockStateProvider.simple(ModBlocks.ELM_LEAVES),
+                new FancyFoliagePlacer(ConstantInt.of(4), ConstantInt.of(0), 4),
+                new TwoLayersFeatureSize(1, 0, 2),
+                BlockStateProvider.simple(Blocks.DIRT)
+        ).ignoreVines().build());
     }
 
     //Нужно перенести это хз в readme

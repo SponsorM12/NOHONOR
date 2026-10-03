@@ -27,6 +27,9 @@ public class ModWorldGeneration {
         BiomeModifications.addFeature(BiomeSelectors.foundInTheEnd(), GenerationStep.Decoration.UNDERGROUND_ORES,
                 ModPlacedFeatures.END_BISMUTH_ORE_PLACED_KEY);
 
+        BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.PLAINS, Biomes.FLOWER_FOREST),
+        GenerationStep.Decoration.VEGETAL_DECORATION, ModPlacedFeatures.ELM_PLACED_KEY);
+
     }
 
 }

@@ -34,23 +34,41 @@ public class ModBlocksTagsProvider extends FabricTagsProvider.BlockTagsProvider 
 //==========================С ТОПОРА======================================
         tag(BlockTags.MINEABLE_WITH_AXE)
                 .add(ModBlocks.getRK(ModBlocks.HESPERIDES_LOG))
+                .add(ModBlocks.getRK(ModBlocks.ELM_LOG))
                 .add(ModBlocks.getRK(ModBlocks.HESPERIDES_WOOD))
+                .add(ModBlocks.getRK(ModBlocks.ELM_WOOD))
                 .add(ModBlocks.getRK(ModBlocks.STRIPPED_HESPERIDES_LOG))
+                .add(ModBlocks.getRK(ModBlocks.STRIPPED_ELM_LOG))
                 .add(ModBlocks.getRK(ModBlocks.STRIPPED_HESPERIDES_WOOD))
+                .add(ModBlocks.getRK(ModBlocks.STRIPPED_ELM_WOOD))
                 .add(ModBlocks.getRK(ModBlocks.HESPERIDES_PLANKS))
+                .add(ModBlocks.getRK(ModBlocks.ELM_PLANKS))
                 .add(ModBlocks.getRK(ModBlocks.HESPERIDES_STAIRS))
+                .add(ModBlocks.getRK(ModBlocks.ELM_STAIRS))
                 .add(ModBlocks.getRK(ModBlocks.HESPERIDES_SLAB))
+                .add(ModBlocks.getRK(ModBlocks.ELM_SLAB))
                 .add(ModBlocks.getRK(ModBlocks.HESPERIDES_FENCE))
+                .add(ModBlocks.getRK(ModBlocks.ELM_FENCE))
                 .add(ModBlocks.getRK(ModBlocks.HESPERIDES_FENCE_GATE))
+                .add(ModBlocks.getRK(ModBlocks.ELM_FENCE_GATE))
                 .add(ModBlocks.getRK(ModBlocks.HESPERIDES_DOOR))
+                .add(ModBlocks.getRK(ModBlocks.ELM_DOOR))
                 .add(ModBlocks.getRK(ModBlocks.HESPERIDES_TRAPDOOR))
+                .add(ModBlocks.getRK(ModBlocks.ELM_TRAPDOOR))
                 .add(ModBlocks.getRK(ModBlocks.HESPERIDES_PRESSURE_PLATE))
+                .add(ModBlocks.getRK(ModBlocks.ELM_PRESSURE_PLATE))
                 .add(ModBlocks.getRK(ModBlocks.HESPERIDES_BUTTON))
+                .add(ModBlocks.getRK(ModBlocks.ELM_BUTTON))
                 .add(ModBlocks.getRK(ModBlocks.HESPERIDES_SHELF))
+                .add(ModBlocks.getRK(ModBlocks.ELM_SHELF))
                 .add(ModBlocks.getRK(ModBlocks.HESPERIDES_SIGN))
+                .add(ModBlocks.getRK(ModBlocks.ELM_SIGN))
                 .add(ModBlocks.getRK(ModBlocks.HESPERIDES_WALL_SIGN))
+                .add(ModBlocks.getRK(ModBlocks.ELM_WALL_SIGN))
                 .add(ModBlocks.getRK(ModBlocks.HESPERIDES_HANGING_SIGN))
-                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_WALL_HANGING_SIGN));
+                .add(ModBlocks.getRK(ModBlocks.ELM_HANGING_SIGN))
+                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_WALL_HANGING_SIGN))
+                .add(ModBlocks.getRK(ModBlocks.ELM_WALL_HANGING_SIGN));
 
 //=================================КИРКА==================================
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
@@ -115,7 +133,8 @@ public class ModBlocksTagsProvider extends FabricTagsProvider.BlockTagsProvider 
 
 //===============================МОТЫГА====================================
         tag(BlockTags.MINEABLE_WITH_HOE)
-                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_LEAVES));
+                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_LEAVES))
+                .add(ModBlocks.getRK(ModBlocks.ELM_LEAVES));
 
 
 //=============================НУЖЕН КАМЕНЬ=================================
@@ -177,22 +196,27 @@ public class ModBlocksTagsProvider extends FabricTagsProvider.BlockTagsProvider 
 
 //===============================САПЛИНГ=====================================
         tag(BlockTags.FLOWER_POTS)
-         .add(ModBlocks.getRK(ModBlocks.POTTED_HESPERIDES_SAPLING));
+         .add(ModBlocks.getRK(ModBlocks.POTTED_HESPERIDES_SAPLING))
+         .add(ModBlocks.getRK(ModBlocks.POTTED_ELM_SAPLING));
         //временное решение
         tag(TagKey.create(Registries.BLOCK, Identifier.withDefaultNamespace("saplings")))
-                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_SAPLING));
+                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_SAPLING))
+                .add(ModBlocks.getRK(ModBlocks.ELM_SAPLING));
 
 //================================ЛИСТВА====================================
         tag(BlockTags.LEAVES)
-                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_LEAVES));
+                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_LEAVES))
+                .add(ModBlocks.getRK(ModBlocks.ELM_LEAVES));
 
 //=================================ПЛАНКС====================================
         tag(BlockTags.PLANKS)
-                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_PLANKS));
+                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_PLANKS))
+                .add(ModBlocks.getRK(ModBlocks.ELM_PLANKS));
 
 //=============================ДЕР. ЛЕСТНИЦА================================
         tag(BlockTags.WOODEN_STAIRS)
-                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_STAIRS));
+                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_STAIRS))
+                .add(ModBlocks.getRK(ModBlocks.ELM_STAIRS));
 
 //===============================ЛЕСТНИЦА===================================
         tag(BlockTags.STAIRS)
@@ -204,7 +228,8 @@ public class ModBlocksTagsProvider extends FabricTagsProvider.BlockTagsProvider 
 
 //=============================ДЕР. СЛАБС====================================
         tag(BlockTags.WOODEN_SLABS)
-                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_SLAB));
+                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_SLAB))
+                .add(ModBlocks.getRK(ModBlocks.ELM_SLAB));
 
 //===============================СЛАБС========================================
         tag(BlockTags.SLABS)
@@ -216,9 +241,11 @@ public class ModBlocksTagsProvider extends FabricTagsProvider.BlockTagsProvider 
 
 //============================ДЕР. ЗАБОР====================================
         tag(BlockTags.FENCES)
-                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_FENCE));
+                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_FENCE))
+                .add(ModBlocks.getRK(ModBlocks.ELM_FENCE));
         tag(BlockTags.WOODEN_FENCES)
-                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_FENCE));
+                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_FENCE))
+                .add(ModBlocks.getRK(ModBlocks.ELM_FENCE));
 
 //==============================ВАЛЛ==============================
         tag(BlockTags.WALLS)
@@ -230,23 +257,29 @@ public class ModBlocksTagsProvider extends FabricTagsProvider.BlockTagsProvider 
 
 //===========================ВРАТА==========================================
         tag(BlockTags.FENCE_GATES)
-                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_FENCE_GATE));
+                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_FENCE_GATE))
+                .add(ModBlocks.getRK(ModBlocks.ELM_FENCE_GATE));
 
 //==========================ДЕР. ДОРС=======================================
         tag(BlockTags.WOODEN_DOORS)
-                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_DOOR));
+                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_DOOR))
+                .add(ModBlocks.getRK(ModBlocks.ELM_DOOR));
         tag(BlockTags.DOORS)
-                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_DOOR));
+                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_DOOR))
+                .add(ModBlocks.getRK(ModBlocks.ELM_DOOR));
         tag(BlockTags.MOB_INTERACTABLE_DOORS)
-                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_DOOR));
+                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_DOOR))
+                .add(ModBlocks.getRK(ModBlocks.ELM_DOOR));
 
 //============================ДЕР. ТРАПЫ====================================
         tag(BlockTags.WOODEN_TRAPDOORS)
-                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_TRAPDOOR));
+                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_TRAPDOOR))
+                .add(ModBlocks.getRK(ModBlocks.ELM_TRAPDOOR));
 
 //=============================ДЕР. НАЖИМНАЯ ПЛИТЫ=============================
         tag(BlockTags.WOODEN_PRESSURE_PLATES)
-                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_PRESSURE_PLATE));
+                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_PRESSURE_PLATE))
+                .add(ModBlocks.getRK(ModBlocks.ELM_PRESSURE_PLATE));
 
 //================================КАМЕННЫЕ ПЛИТЫ============================
         tag(BlockTags.STONE_PRESSURE_PLATES)
@@ -255,11 +288,13 @@ public class ModBlocksTagsProvider extends FabricTagsProvider.BlockTagsProvider 
 
 //============================ДЕР. КНОПКИ=====================================
         tag(BlockTags.WOODEN_BUTTONS)
-                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_BUTTON));
+                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_BUTTON))
+                .add(ModBlocks.getRK(ModBlocks.ELM_BUTTON));
 
 //===============================КНОПКИ======================================
         tag(BlockTags.BUTTONS)
                 .add(ModBlocks.getRK(ModBlocks.HESPERIDES_BUTTON))
+                .add(ModBlocks.getRK(ModBlocks.ELM_BUTTON))
                 .add(ModBlocks.getRK(ModBlocks.POLISHED_KHRAMOVAYA_STONE_BUTTON))
                 .add(ModBlocks.getRK(ModBlocks.DARK_POLISHED_KHRAMOVAYA_STONE_BUTTON));
 
@@ -269,20 +304,25 @@ public class ModBlocksTagsProvider extends FabricTagsProvider.BlockTagsProvider 
 
 //===========================ШКАФ=====================================
         tag(BlockTags.WOODEN_SHELVES)
-                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_SHELF));
+                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_SHELF))
+                .add(ModBlocks.getRK(ModBlocks.ELM_SHELF));
 
 //=============================ТАБЛИЧКИ=====================================
         tag(BlockTags.STANDING_SIGNS)
-                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_SIGN));
+                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_SIGN))
+                .add(ModBlocks.getRK(ModBlocks.ELM_SIGN));
 
         tag(BlockTags.WALL_SIGNS)
-                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_WALL_SIGN));
+                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_WALL_SIGN))
+                .add(ModBlocks.getRK(ModBlocks.ELM_WALL_SIGN));
 
         tag(BlockTags.CEILING_HANGING_SIGNS)
-                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_HANGING_SIGN));
+                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_HANGING_SIGN))
+                .add(ModBlocks.getRK(ModBlocks.ELM_HANGING_SIGN));
 
         tag(BlockTags.WALL_HANGING_SIGNS)
-                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_WALL_HANGING_SIGN));
+                .add(ModBlocks.getRK(ModBlocks.HESPERIDES_WALL_HANGING_SIGN))
+                .add(ModBlocks.getRK(ModBlocks.ELM_WALL_HANGING_SIGN));
 
 //===============================БЕДФЛОВЕРС==========================
         tag(BlockTags.FLOWERS)
@@ -371,6 +411,11 @@ public class ModBlocksTagsProvider extends FabricTagsProvider.BlockTagsProvider 
                 .add(ModBlocks.getRK(ModBlocks.HESPERIDES_WOOD))
                 .add(ModBlocks.getRK(ModBlocks.STRIPPED_HESPERIDES_LOG))
                 .add(ModBlocks.getRK(ModBlocks.STRIPPED_HESPERIDES_WOOD));
+        tag(ModTags.Blocks.ELM_LOGS)
+                .add(ModBlocks.getRK(ModBlocks.ELM_LOG))
+                .add(ModBlocks.getRK(ModBlocks.ELM_WOOD))
+                .add(ModBlocks.getRK(ModBlocks.ELM_LOG))
+                .add(ModBlocks.getRK(ModBlocks.ELM_WOOD));
 
 //======================ТЫ ГАРИШЬ ААААААА================================
         //я ебалай, сюда нужно добовлять только Логи бервна
@@ -378,29 +423,11 @@ public class ModBlocksTagsProvider extends FabricTagsProvider.BlockTagsProvider 
                 .add(ModBlocks.getRK(ModBlocks.HESPERIDES_LOG))
                 .add(ModBlocks.getRK(ModBlocks.HESPERIDES_WOOD))
                 .add(ModBlocks.getRK(ModBlocks.STRIPPED_HESPERIDES_LOG))
-                .add(ModBlocks.getRK(ModBlocks.STRIPPED_HESPERIDES_WOOD));
-
-
-
-        //.add(ModBlocks.HESPERIDES_LOG)
-        //.add(ModBlocks.HESPERIDES_WOOD)
-        //.add(ModBlocks.STRIPPED_HESPERIDES_LOG)
-        //  .add(ModBlocks.STRIPPED_HESPERIDES_WOOD)
-        //   .add(ModBlocks.HESPERIDES_PLANKS)
-        //    .add(ModBlocks.HESPERIDES_STAIRS)
-        //  .add(ModBlocks.HESPERIDES_SLAB)
-        //  .add(ModBlocks.HESPERIDES_LEAVES)
-        //  .add(ModBlocks.HESPERIDES_FENCE)
-        //  .add(ModBlocks.HESPERIDES_FENCE_GATE)
-        //  .add(ModBlocks.HESPERIDES_DOOR)
-        //  .add(ModBlocks.HESPERIDES_TRAPDOOR)
-        //    .add(ModBlocks.HESPERIDES_PRESSURE_PLATE)
-        //   .add(ModBlocks.HESPERIDES_BUTTON)
-        //   .add(ModBlocks.HESPERIDES_SHELF)
-        //   .add(ModBlocks.HESPERIDES_SIGN)
-        //   .add(ModBlocks.HESPERIDES_WALL_SIGN)
-        //   .add(ModBlocks.HESPERIDES_HANGING_SIGN)
-        //   .add(ModBlocks.HESPERIDES_WALL_HANGING_SIGN);
+                .add(ModBlocks.getRK(ModBlocks.STRIPPED_HESPERIDES_WOOD))
+                .add(ModBlocks.getRK(ModBlocks.ELM_LOG))
+                .add(ModBlocks.getRK(ModBlocks.ELM_WOOD))
+                .add(ModBlocks.getRK(ModBlocks.STRIPPED_ELM_LOG))
+                .add(ModBlocks.getRK(ModBlocks.STRIPPED_ELM_WOOD));
 
     }
 }

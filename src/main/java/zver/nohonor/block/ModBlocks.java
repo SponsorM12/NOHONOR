@@ -35,6 +35,7 @@ import zver.nohonor.block.custom.vivarium_block.VivariumBlock;
 import zver.nohonor.block.custom.arc.ArcCrucibleBlock;
 import zver.nohonor.fluid.ModFluids;
 import zver.nohonor.item.ModItems;
+import zver.nohonor.particle.ModParticles;
 import zver.nohonor.tag.ModTags;
 import zver.nohonor.worldgen.tree.ModTreeGrowers;
 
@@ -678,7 +679,7 @@ public class ModBlocks {
     public static final Block HESPERIDES_SAPLING = register(
             "hesperides_sapling",
             properties -> new ModSaplingBlocks(ModTreeGrowers.HESPERIDES, properties),
-            BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_SAPLING)
+            BlockBehaviour.Properties.of()
                     .mapColor(MapColor.PLANT)
                     .noCollision()
                     .randomTicks()
@@ -689,22 +690,14 @@ public class ModBlocks {
             true
     );
 
-    //public static final Block ELM_SAPLING = register(
-    //        "elm_sapling",
-    //        properties -> new ModSaplingBlocks(ModTreeGrowers.ELM, properties),
-    //        BlockBehaviour.Properties.of()
-    //                .noCollision()
-    //                .randomTicks()
-    //                .instabreak()
-    //                .sound(SoundType.GRASS)
-    //                .pushReaction(PushReaction.DESTROY),
-    //        true
-    //);
 //====================================ПОТ САПЛИНГ ГЕСПЕРИДЫ
     public static final Block POTTED_HESPERIDES_SAPLING = register(
             "potted_hesperides_sapling",
             properties -> new FlowerPotBlock(HESPERIDES_SAPLING, properties),
-            BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_OAK_SAPLING),
+            BlockBehaviour.Properties.of()
+                    .instabreak()
+                    .noOcclusion()
+                    .pushReaction(PushReaction.DESTROY),
             false
     );
 
@@ -714,10 +707,10 @@ public class ModBlocks {
 //===================================ЛИСТВА ГЕСПЕРИДЫ
 //OAK_LEAVES = register("oak_leaves", (p) -> new TintedParticleLeavesBlock(0.01F, p),
 //leavesProperties(SoundType.GRASS));
-    public static final Block HESPERIDES_LEAVES = register(
-            "hesperides_leaves",
-              ModLeavesBlocks::new,
-            BlockBehaviour.Properties.of()
+        public static final Block HESPERIDES_LEAVES = register(
+        "hesperides_leaves",
+        p -> new ModLeavesBlocks(0.02f, ModParticles.HESPERIDES_LEAF, p),
+        BlockBehaviour.Properties.of()
                     .mapColor(MapColor.GOLD)
                     .sound(SoundType.GRASS)
                     .strength(0.2f)
@@ -974,6 +967,7 @@ public class ModBlocks {
                     .noCollision()
                     .strength(1.0F)
                     .ignitedByLava()
+                    .overrideDescription(HESPERIDES_SIGN.getDescriptionId())
                     .overrideLootTable(Optional.of(
                             ResourceKey.create(Registries.LOOT_TABLE,
                                     Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, "blocks/hesperides_sign"))
@@ -1009,6 +1003,7 @@ public class ModBlocks {
                     .noCollision()
                     .strength(1.0F)
                     .ignitedByLava()
+                    .overrideDescription(HESPERIDES_HANGING_SIGN.getDescriptionId())
                     .overrideLootTable(Optional.of(
                             ResourceKey.create(Registries.LOOT_TABLE,
                                     Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, "blocks/hesperides_hanging_sign"))
@@ -1025,21 +1020,243 @@ public class ModBlocks {
 // .strength(1.0F)
 // .ignitedByLava());
 
-//=====================================ДЛЯ ДАТАГЕНА=========================================
-    //public static final BlockFamily HESPERIDES_FAMILY =
-    //    new BlockFamily.Builder(ModBlocks.HESPERIDES_PLANKS)
-    //            .stairs(ModBlocks.HESPERIDES_STAIRS)
-    //            .slab(ModBlocks.HESPERIDES_SLAB)
-    //            .fence(ModBlocks.HESPERIDES_FENCE)
-    //            .fenceGate(ModBlocks.HESPERIDES_FENCE_GATE)
-    //            .button(ModBlocks.HESPERIDES_BUTTON)
-    //            .pressurePlate(ModBlocks.HESPERIDES_PRESSURE_PLATE)
-    //            .door(ModBlocks.HESPERIDES_DOOR)
-    //            .trapdoor(ModBlocks.HESPERIDES_TRAPDOOR)
-    //            .sign(ModBlocks.HESPERIDES_SIGN, ModBlocks.HESPERIDES_WALL_SIGN)
-    //            .hangingSign(ModBlocks.HESPERIDES_HANGING_SIGN, ModBlocks.HESPERIDES_WALL_HANGING_SIGN)
-    //            .getFamily();
+//=====================================ВЯЗ=============================================================
+//==================================САПЛИНГ ВЯЗА
+    public static final Block ELM_SAPLING = register(
+            "elm_sapling",
+            properties -> new ModSaplingBlocks(ModTreeGrowers.ELM, properties),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollision()
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.GRASS)
+                    .replaceable()
+                    .pushReaction(PushReaction.DESTROY),
+            true
+    );
 
+//====================================ПОТ САПЛИНГ ВЯЗА
+    public static final Block POTTED_ELM_SAPLING = register(
+            "potted_elm_sapling",
+            properties -> new FlowerPotBlock(ELM_SAPLING, properties),
+            BlockBehaviour.Properties.of()
+                    .instabreak()
+                    .noOcclusion()
+                    .pushReaction(PushReaction.DESTROY),
+            false
+    );
+
+//===================================ЛИСТВА ВЯЗА
+public static final Block ELM_LEAVES = register(
+        "elm_leaves",
+        p -> new ModLeavesBlocks(0.02f, ModParticles.ELM_LEAF, p),
+        BlockBehaviour.Properties.of()
+                    .sound(SoundType.GRASS)
+                    .strength(0.2f)
+                    .randomTicks()
+                    .noOcclusion()
+                    .isSuffocating((s, g, p) -> false)
+                    .isViewBlocking((s, g, p) -> false)
+                    .ignitedByLava()
+                    .pushReaction(PushReaction.DESTROY),
+            true
+    );
+
+//=================================ЛОГ ВЯЗА
+    public static final Block ELM_LOG = register(
+            "elm_log",
+            RotatedPillarBlock::new,
+            BlockBehaviour.Properties.of().sound(SoundType.WOOD)
+                    .strength(2.0f, 3.0f)
+                    .ignitedByLava(),
+            true
+    );
+//===============================ЦЕЛЬНОЕ ДЕРЕВО ВЯЗА
+    public static final Block ELM_WOOD = register(
+            "elm_wood",
+            RotatedPillarBlock::new,
+            BlockBehaviour.Properties.of().sound(SoundType.WOOD)
+                    .strength(2.0f, 3.0f)
+                    .ignitedByLava(),
+            true
+    );
+//==============================СТРИП ЛОГ ВЯЗА
+    public static final Block STRIPPED_ELM_LOG = register(
+            "stripped_elm_log",
+            RotatedPillarBlock::new,
+            BlockBehaviour.Properties.of().sound(SoundType.WOOD)
+                    .strength(2.0f, 3.0f)
+                    .ignitedByLava(),
+            true
+    );
+//==============================СТРИП ЦЕЛЬНОЕ ДЕРЕВО ВЯЗА
+    public static final Block STRIPPED_ELM_WOOD = register(
+            "stripped_elm_wood",
+            RotatedPillarBlock::new,
+            BlockBehaviour.Properties.of().sound(SoundType.WOOD)
+                    .strength(2.0f, 3.0f)
+                    .ignitedByLava(),
+            true
+    );
+//============================ПЛАНКС ДОСКИ ВЯЗА
+    public static final Block ELM_PLANKS = register(
+            "elm_planks",
+            Block::new,
+            BlockBehaviour.Properties.of().sound(SoundType.WOOD)
+                    .strength(2.0f, 3.0f)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .ignitedByLava(),
+            true
+    );
+//=====================================ЛЕСТНИЦА ВЯЗА
+    public static final Block ELM_STAIRS = register(
+            "elm_stairs",
+            properties -> new StairBlock(ELM_PLANKS.defaultBlockState(), properties),
+            BlockBehaviour.Properties.ofFullCopy(ELM_PLANKS),
+            true
+    );
+//====================================СЛАБ ВЯЗА
+    public static final Block ELM_SLAB = register(
+            "elm_slab",
+            SlabBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(ELM_PLANKS),
+            true
+    );
+//=======================================ЗАБОР ВЯЗА
+    public static final Block ELM_FENCE = register(
+            "elm_fence",
+            FenceBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(ELM_PLANKS),
+            true
+    );
+//=================================ВОРОТА ВЯЗА
+    public static final Block ELM_FENCE_GATE = register(
+            "elm_fence_gate",
+            properties -> new FenceGateBlock(ModWoodTypes.HESPERIDES, properties),
+            //BlockBehaviour.Properties.ofFullCopy(HESPERIDES_PLANKS),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_FENCE_GATE)
+                    .strength(2.0f, 3.0f),
+            true
+    );
+//====================================ДВЕРЬ ВЯЗА
+    public static final Block ELM_DOOR = register(
+            "elm_door",
+            properties -> new DoorBlock(ModWoodTypes.ELM_SET_TYPE, properties),
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.BAMBOO)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(3.0f)
+                    .noOcclusion()
+                    .ignitedByLava()
+                    .pushReaction(PushReaction.DESTROY),
+            false
+    );
+//===================================ТРАПДОР ВЯЗА
+    public static final Block ELM_TRAPDOOR = register(
+            "elm_trapdoor",
+            properties -> new TrapDoorBlock(ModWoodTypes.ELM_SET_TYPE, properties),
+            BlockBehaviour.Properties.ofFullCopy(ELM_PLANKS)
+                    .strength(3.0f)
+                    .isValidSpawn(Blocks::never)
+                    .noOcclusion(),
+            true
+    );
+//==================================НАЖИМНАЯ ПЛИТА ВЯЗА
+    public static final Block ELM_PRESSURE_PLATE = register(
+            "elm_pressure_plate",
+            properties -> new PressurePlateBlock(ModWoodTypes.ELM_SET_TYPE, properties),
+            BlockBehaviour.Properties.ofFullCopy(ELM_PLANKS)
+                    .strength(0.5f)
+                    .forceSolidOn()
+                    .pushReaction(PushReaction.DESTROY)
+                    .noCollision(),
+            true
+    );
+//=====================================КНОПКА ВЯЗА
+    public static final Block ELM_BUTTON = register(
+            "elm_button",
+            properties -> new ButtonBlock(ModWoodTypes.HESPERIDES_SET_TYPE, 5, properties),
+            BlockBehaviour.Properties.ofFullCopy(HESPERIDES_PLANKS)
+                    .strength(0.5f)
+                    .noOcclusion()
+                    .noCollision(),
+            true
+    );
+//=======================================ШКАФ ВЯЗА
+    public static final Block ELM_SHELF = register(
+            "elm_shelf",
+            ModShelfBlocks::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_SHELF)
+                    .sound(SoundType.SHELF)
+                    .strength(2.0F, 3.0F)
+                    .ignitedByLava(),
+            true
+    );
+
+//====================================ТАБЛИЧКА ВЯЗА
+    public static final Block ELM_SIGN = register(
+            "elm_sign",
+            properties -> new StandingSignBlock(ModWoodTypes.ELM, properties),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_SIGN)
+                    .sound(SoundType.WOOD)
+                    .forceSolidOn()
+                    .noCollision()
+                    .strength(1.0F)
+                    .ignitedByLava(),
+            false
+    );
+
+//==================================НАСТЕННАЯ ТАБЛИЧКА ВЯЗА
+    public static final Block ELM_WALL_SIGN = register(
+            "elm_wall_sign",
+            properties -> new WallSignBlock(ModWoodTypes.ELM, properties),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO_WALL_SIGN)
+                    .sound(SoundType.WOOD)
+                    .forceSolidOn()
+                    .noCollision()
+                    .strength(1.0F)
+                    .ignitedByLava()
+                    .overrideDescription(ELM_SIGN.getDescriptionId())
+                    .overrideLootTable(Optional.of(
+                            ResourceKey.create(Registries.LOOT_TABLE,
+                                    Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, "blocks/elm_sign"))
+                    )),
+            false
+    );
+
+//=================================НАВЕСНАЯ ТАБЛИЧКА ВЯЗА
+    public static final Block ELM_HANGING_SIGN = register(
+            "elm_hanging_sign",
+            properties -> new CeilingHangingSignBlock(ModWoodTypes.ELM, properties),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_HANGING_SIGN)
+                    .sound(SoundType.HANGING_SIGN)
+                    .forceSolidOn()
+                    .noCollision()
+                    .strength(1.0F)
+                    .ignitedByLava(),
+            false
+    );
+
+    //==================================НАСТЕННАЯ НАВЕСНАЯ ТАБЛИЧКА ВЯЗА
+    public static final Block ELM_WALL_HANGING_SIGN = register(
+            "elm_wall_hanging_sign",
+            properties -> new WallHangingSignBlock(ModWoodTypes.ELM, properties),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WALL_HANGING_SIGN)
+                    .sound(SoundType.HANGING_SIGN)
+                    .forceSolidOn()
+                    .noCollision()
+                    .strength(1.0F)
+                    .ignitedByLava()
+                    .overrideDescription(ELM_HANGING_SIGN.getDescriptionId())
+                    .overrideLootTable(Optional.of(
+                            ResourceKey.create(Registries.LOOT_TABLE,
+                                    Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, "blocks/elm_hanging_sign"))
+                    )),
+            false
+    );
+
+//=====================================ДЛЯ ДАТАГЕНА=========================================
     public static final BlockFamily HESPERIDES_FAMILY =
             BlockFamilies.familyBuilder(ModBlocks.HESPERIDES_PLANKS)
                     .stairs(ModBlocks.HESPERIDES_STAIRS)
@@ -1053,6 +1270,21 @@ public class ModBlocks {
                     .sign(ModBlocks.HESPERIDES_SIGN, ModBlocks.HESPERIDES_WALL_SIGN)
                     .strippedLog(ModBlocks.STRIPPED_HESPERIDES_LOG)
                     .hangingSign(ModBlocks.HESPERIDES_HANGING_SIGN, ModBlocks.HESPERIDES_WALL_HANGING_SIGN)
+                    .getFamily();
+
+    public static final BlockFamily ELM_FAMILY =
+            BlockFamilies.familyBuilder(ModBlocks.ELM_PLANKS)
+                    .stairs(ModBlocks.ELM_STAIRS)
+                    .slab(ModBlocks.ELM_SLAB)
+                    .fence(ModBlocks.ELM_FENCE)
+                    .fenceGate(ModBlocks.ELM_FENCE_GATE)
+                    .button(ModBlocks.ELM_BUTTON)
+                    .pressurePlate(ModBlocks.ELM_PRESSURE_PLATE)
+                    .door(ModBlocks.ELM_DOOR)
+                    .trapdoor(ModBlocks.ELM_TRAPDOOR)
+                    .sign(ModBlocks.ELM_SIGN, ModBlocks.ELM_WALL_SIGN)
+                    .strippedLog(ModBlocks.STRIPPED_ELM_LOG)
+                    .hangingSign(ModBlocks.ELM_HANGING_SIGN, ModBlocks.ELM_WALL_HANGING_SIGN)
                     .getFamily();
 
 //====================================БЕДФЛОВЕРС================================================
@@ -1367,76 +1599,77 @@ public static final Block GOLDEN_VAULT = register(
 
     public static void initialize() {
 //======================================ИНИЦИАЛИЗАЦИЯ=========================================
-//=========================================СТРИП ЛОГС=====================================
-        StrippableBlockRegistry.register(HESPERIDES_LOG, STRIPPED_HESPERIDES_LOG);
-        StrippableBlockRegistry.register(HESPERIDES_WOOD, STRIPPED_HESPERIDES_WOOD);
-
 //=========================================ДВЕРЬ========================================
-        ResourceKey<Item> doorItemKey = ResourceKey.create(Registries.ITEM,
+        ResourceKey<Item> hesperidesDoorItemKey = ResourceKey.create(Registries.ITEM,
                 Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, "hesperides_door"));
-        Registry.register(BuiltInRegistries.ITEM, doorItemKey,
+        Registry.register(BuiltInRegistries.ITEM, hesperidesDoorItemKey,
                 new DoubleHighBlockItem(
                         HESPERIDES_DOOR,
-                        new Item.Properties().setId(doorItemKey).useBlockDescriptionPrefix()
+                        new Item.Properties().setId(hesperidesDoorItemKey).useBlockDescriptionPrefix()
+                )
+        );
+        ResourceKey<Item> elmDoorItemKey = ResourceKey.create(Registries.ITEM,
+                Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, "elm_door"));
+        Registry.register(BuiltInRegistries.ITEM, elmDoorItemKey,
+                new DoubleHighBlockItem(
+                        ELM_DOOR,
+                        new Item.Properties().setId(elmDoorItemKey).useBlockDescriptionPrefix()
                 )
         );
 
 //========================================ОБЫЧНАЯ ТАБЛИЧКА=====================================
-        ResourceKey<Item> signItemKey = ResourceKey.create(Registries.ITEM,
+        ResourceKey<Item> hesperidesSignItemKey = ResourceKey.create(Registries.ITEM,
                 Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, "hesperides_sign"));
-        Registry.register(BuiltInRegistries.ITEM, signItemKey,
+        Registry.register(BuiltInRegistries.ITEM, hesperidesSignItemKey,
                 new SignItem(
                         HESPERIDES_SIGN,
                         HESPERIDES_WALL_SIGN,
-                        new Item.Properties().setId(signItemKey).stacksTo(16)
+                        new Item.Properties().setId(hesperidesSignItemKey).stacksTo(16)
+                )
+        );
+        ResourceKey<Item> elmSignItemKey = ResourceKey.create(Registries.ITEM,
+                Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, "elm_sign"));
+        Registry.register(BuiltInRegistries.ITEM, elmSignItemKey,
+                new SignItem(
+                        ELM_SIGN,
+                        ELM_WALL_SIGN,
+                        new Item.Properties().setId(elmSignItemKey).stacksTo(16)
                 )
         );
 
 //===========================================НАВЕСНАЯ ТАБЛИЧКА============================================
-        ResourceKey<Item> hangingSignItemKey = ResourceKey.create(Registries.ITEM,
+        ResourceKey<Item> hesperidesHangingSignItemKey = ResourceKey.create(Registries.ITEM,
                 Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, "hesperides_hanging_sign"));
-        Registry.register(BuiltInRegistries.ITEM, hangingSignItemKey,
+        Registry.register(BuiltInRegistries.ITEM, hesperidesHangingSignItemKey,
                 new HangingSignItem(
                         HESPERIDES_HANGING_SIGN,
                         HESPERIDES_WALL_HANGING_SIGN,
-                        new Item.Properties().setId(hangingSignItemKey).stacksTo(16)
+                        new Item.Properties().setId(hesperidesHangingSignItemKey).stacksTo(16)
+                )
+        );
+        ResourceKey<Item> elmHangingSignItemKey = ResourceKey.create(Registries.ITEM,
+                Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, "elm_hanging_sign"));
+        Registry.register(BuiltInRegistries.ITEM, elmHangingSignItemKey,
+                new HangingSignItem(
+                        ELM_HANGING_SIGN,
+                        ELM_WALL_HANGING_SIGN,
+                        new Item.Properties().setId(elmHangingSignItemKey).stacksTo(16)
                 )
         );
 
         //БЛОК ЭНТИТИ
         BlockEntityTypes.SIGN.addValidBlock(HESPERIDES_SIGN);
+        BlockEntityTypes.SIGN.addValidBlock(ELM_SIGN);
         BlockEntityTypes.SIGN.addValidBlock(HESPERIDES_WALL_SIGN);
+        BlockEntityTypes.SIGN.addValidBlock(ELM_WALL_SIGN);
         BlockEntityTypes.HANGING_SIGN.addValidBlock(HESPERIDES_HANGING_SIGN);
+        BlockEntityTypes.HANGING_SIGN.addValidBlock(ELM_HANGING_SIGN);
         BlockEntityTypes.HANGING_SIGN.addValidBlock(HESPERIDES_WALL_HANGING_SIGN);
+        BlockEntityTypes.HANGING_SIGN.addValidBlock(ELM_WALL_HANGING_SIGN);
         BlockEntityTypes.SHELF.addValidBlock(HESPERIDES_SHELF);
+        BlockEntityTypes.SHELF.addValidBlock(ELM_SHELF);
         BlockEntityTypes.VAULT.addValidBlock(GOLDEN_VAULT);
 
-        //ПОДЖИГ
-        FlammableBlockRegistry registry = FlammableBlockRegistry.getDefaultInstance();
-        //burn chance 5, spread chance 5 - как у ванильного дерева
-        registry.add(HESPERIDES_LOG, 5, 5);
-        registry.add(HESPERIDES_WOOD, 5, 5);
-        registry.add(STRIPPED_HESPERIDES_LOG, 5, 5);
-        registry.add(STRIPPED_HESPERIDES_WOOD, 5, 5);
-        //5, 20 - как у ванильных досок
-        registry.add(HESPERIDES_PLANKS, 5, 20);
-        registry.add(HESPERIDES_STAIRS, 5, 20);
-        registry.add(HESPERIDES_SLAB, 5, 20);
-        registry.add(HESPERIDES_FENCE, 5, 20);
-        registry.add(HESPERIDES_FENCE_GATE, 5, 20);
-        registry.add(HESPERIDES_DOOR, 5, 20);
-        registry.add(HESPERIDES_TRAPDOOR, 5, 20);
-        registry.add(HESPERIDES_PRESSURE_PLATE, 5, 20);
-        registry.add(HESPERIDES_BUTTON, 5, 20);
-        registry.add(HESPERIDES_SHELF, 5, 20);
-        registry.add(HESPERIDES_SIGN, 20, 5);
-        registry.add(HESPERIDES_WALL_SIGN, 20, 5);
-        registry.add(HESPERIDES_HANGING_SIGN, 20, 5);
-        registry.add(HESPERIDES_WALL_HANGING_SIGN, 20, 5);
-        //30, 60 - листва
-        registry.add(HESPERIDES_LEAVES, 30, 60);
-        //60, 100 - фловербедс
-        registry.add(GOLDEN_PETALS, 60, 100);
 
         NOHONOR.LOGGER.info("Registering Mod Blocks for " + NOHONOR.MOD_ID);
 

@@ -31,6 +31,7 @@ public class ModTags {
         public static final TagKey<Block> BISMUTH_ORES = createTag("bismuth_ores");
 
         public static final TagKey<Block> HESPERIDES_LOGS = createTag("hesperides_logs");
+        public static final TagKey<Block> ELM_LOGS = createTag("elm_logs");
 
         private static TagKey<Block> createTag(String name) {
             return TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, name));
@@ -60,6 +61,7 @@ public class ModTags {
         public static final TagKey<Item> BISMUTH_ORES = createTag("bismuth_ores");
 
         public static final TagKey<Item> HESPERIDES_LOGS = createTag("hesperides_logs");
+        public static final TagKey<Item> ELM_LOGS = createTag("elm_logs");
 
         public static final TagKey<Item> TENACITY_FOOD = createTag("tenacity_food");
 

@@ -91,17 +91,10 @@ public class ModItemsTagsProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(ModItems.getRK(ModBlocks.KHRAMOVAYA_STONE.asItem()));
 
 //======================================КНОПКИ======================================
-        //tag(ItemTags.BU)
-        //        .add(ModItems.getRK(ModBlocks.HESPERIDES_BUTTON.asItem())
-        //        .add(ModItems.getRK(ModBlocks.POLISHED_KHRAMOVAYA_STONE_BUTTON.asItem())
-        //        .add(ModItems.getRK(ModBlocks.DARK_POLISHED_KHRAMOVAYA_STONE_BUTTON.asItem());
 
         tag(ItemTags.WOODEN_BUTTONS)
-                .add(ModItems.getRK(ModBlocks.HESPERIDES_BUTTON.asItem()));
-
-        //tag(ItemTags.STONE)
-        //        .add(ModBlocks.POLISHED_KHRAMOVAYA_STONE_BUTTON.asItem())
-        //        .add(ModBlocks.DARK_POLISHED_KHRAMOVAYA_STONE_BUTTON.asItem());
+                .add(ModItems.getRK(ModBlocks.HESPERIDES_BUTTON.asItem()))
+                .add(ModItems.getRK(ModBlocks.ELM_BUTTON.asItem()));
 
 //=====================================ФОКС ФУД=======================================
         tag(ItemTags.FOX_FOOD)
@@ -155,17 +148,31 @@ public class ModItemsTagsProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(ModItems.getRK(ModBlocks.STRIPPED_HESPERIDES_LOG.asItem()))
                 .add(ModItems.getRK(ModBlocks.STRIPPED_HESPERIDES_WOOD.asItem()));
 
+        tag(ModTags.Items.ELM_LOGS)
+                .add(ModItems.getRK(ModBlocks.ELM_LOG.asItem()))
+                .add(ModItems.getRK(ModBlocks.ELM_WOOD.asItem()))
+                .add(ModItems.getRK(ModBlocks.STRIPPED_ELM_LOG.asItem()))
+                .add(ModItems.getRK(ModBlocks.STRIPPED_ELM_WOOD.asItem()));
+
         tag(ItemTags.LOGS)
                 .add(ModItems.getRK(ModBlocks.HESPERIDES_LOG.asItem()))
                 .add(ModItems.getRK(ModBlocks.HESPERIDES_WOOD.asItem()))
                 .add(ModItems.getRK(ModBlocks.STRIPPED_HESPERIDES_LOG.asItem()))
-                .add(ModItems.getRK(ModBlocks.STRIPPED_HESPERIDES_WOOD.asItem()));
+                .add(ModItems.getRK(ModBlocks.STRIPPED_HESPERIDES_WOOD.asItem()))
+                .add(ModItems.getRK(ModBlocks.ELM_LOG.asItem()))
+                .add(ModItems.getRK(ModBlocks.ELM_WOOD.asItem()))
+                .add(ModItems.getRK(ModBlocks.STRIPPED_ELM_LOG.asItem()))
+                .add(ModItems.getRK(ModBlocks.STRIPPED_ELM_WOOD.asItem()));
 
         tag(ItemTags.LOGS_THAT_BURN)
                 .add(ModItems.getRK(ModBlocks.HESPERIDES_LOG.asItem()))
                 .add(ModItems.getRK(ModBlocks.HESPERIDES_WOOD.asItem()))
                 .add(ModItems.getRK(ModBlocks.STRIPPED_HESPERIDES_LOG.asItem()))
-                .add(ModItems.getRK(ModBlocks.STRIPPED_HESPERIDES_WOOD.asItem()));
+                .add(ModItems.getRK(ModBlocks.STRIPPED_HESPERIDES_WOOD.asItem()))
+                .add(ModItems.getRK(ModBlocks.ELM_LOG.asItem()))
+                .add(ModItems.getRK(ModBlocks.ELM_WOOD.asItem()))
+                .add(ModItems.getRK(ModBlocks.STRIPPED_ELM_LOG.asItem()))
+                .add(ModItems.getRK(ModBlocks.STRIPPED_ELM_WOOD.asItem()));
 
 //====================================ФАНТАСТИЧЕСКИЕ СПЛАВЫ==============================
         tag(ModTags.Items.FANTASTIC_INGOTS)
@@ -230,7 +237,8 @@ public class ModItemsTagsProvider extends FabricTagsProvider.ItemTagsProvider {
 
 //=========================================САПЛИНГ==========================================
         tag(ItemTags.SAPLINGS)
-                .add(ModItems.getRK(ModBlocks.HESPERIDES_SAPLING.asItem()));
+                .add(ModItems.getRK(ModBlocks.HESPERIDES_SAPLING.asItem()))
+                .add(ModItems.getRK(ModBlocks.ELM_SAPLING.asItem()));
 
 //====================================ЭЭЭКСПЕРИМЕНТЫ=====================================
         tag(ItemTags.ZOMBIE_HORSE_FOOD)
@@ -253,9 +261,11 @@ public class ModItemsTagsProvider extends FabricTagsProvider.ItemTagsProvider {
 
 //========================================БОАТС======================================
         tag(ItemTags.BOATS)
-                .add(ModItems.getRK(ModItems.HESPERIDES_BOAT));
+                .add(ModItems.getRK(ModItems.HESPERIDES_BOAT))
+                .add(ModItems.getRK(ModItems.ELM_BOAT));
         tag(ItemTags.CHEST_BOATS)
-                .add(ModItems.getRK(ModItems.HESPERIDES_CHEST_BOAT));
+                .add(ModItems.getRK(ModItems.HESPERIDES_CHEST_BOAT))
+                .add(ModItems.getRK(ModItems.ELM_CHEST_BOAT));
 
 //========================================БАКЕТ========================================
         tag(ConventionalItemTags.BUCKETS)

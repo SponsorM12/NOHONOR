@@ -165,34 +165,60 @@ public class ModModelProvider extends FabricModelProvider {
 //===============================================САПЛИНГ=========================================================
         blockModelGenerators.createCrossBlockWithDefaultItem(ModBlocks.HESPERIDES_SAPLING,BlockModelGenerators
                 .PlantType.NOT_TINTED, TextureMapping.cross(ModBlocks.HESPERIDES_SAPLING));
-        TextureMapping pottedMapping = TextureMapping.pottedAzalea(ModBlocks.POTTED_HESPERIDES_SAPLING);
-        Identifier pottedModel = ModelTemplates.POTTED_FLOWERING_AZALEA.create(
+        TextureMapping hesprridesPottedMapping = TextureMapping.pottedAzalea(ModBlocks.POTTED_HESPERIDES_SAPLING);
+        Identifier hesperidesPottedModel = ModelTemplates.POTTED_FLOWERING_AZALEA.create(
                 ModBlocks.POTTED_HESPERIDES_SAPLING,
-                pottedMapping,
+                hesprridesPottedMapping,
                 blockModelGenerators.modelOutput
         );
+        //blockModelGenerators.createCrossBlockWithDefaultItem(ModBlocks.ELM_SAPLING,BlockModelGenerators
+        //        .PlantType.NOT_TINTED, TextureMapping.cross(ModBlocks.ELM_SAPLING));
+        //TextureMapping elmPottedMapping = TextureMapping.pottedAzalea(ModBlocks.POTTED_ELM_SAPLING);
+        //Identifier elmPottedModel = ModelTemplates.POTTED_FLOWERING_AZALEA.create(
+        //        ModBlocks.POTTED_ELM_SAPLING,
+        //        elmPottedMapping,
+        //        blockModelGenerators.modelOutput
+        //);
+        blockModelGenerators.createPlantWithDefaultItem(ModBlocks.ELM_SAPLING, ModBlocks.POTTED_ELM_SAPLING, BlockModelGenerators.PlantType.NOT_TINTED);
 
         blockModelGenerators.blockStateOutput.accept(
                 BlockModelGenerators.createSimpleBlock(
                         ModBlocks.POTTED_HESPERIDES_SAPLING,
-                        plainVariant(pottedModel)
+                        plainVariant(hesperidesPottedModel)
                 )
         );
+        //blockModelGenerators.blockStateOutput.accept(
+        //        BlockModelGenerators.createSimpleBlock(
+        //                ModBlocks.POTTED_ELM_SAPLING,
+        //                plainVariant(elmPottedModel)
+        //        )
+        //);
 
 //=============================================ГЕСПЕРИДА============================================
         blockModelGenerators.createTrivialBlock(ModBlocks.HESPERIDES_LEAVES, TexturedModel.LEAVES);
+        blockModelGenerators.createTrivialBlock(ModBlocks.ELM_LEAVES, TexturedModel.LEAVES);
         blockModelGenerators.createAxisAlignedPillarBlock(ModBlocks.HESPERIDES_LOG, TexturedModel.COLUMN_ALT);
+        blockModelGenerators.createAxisAlignedPillarBlock(ModBlocks.ELM_LOG, TexturedModel.COLUMN_ALT);
         blockModelGenerators.createAxisAlignedPillarBlock(ModBlocks.HESPERIDES_WOOD, TexturedModel.CUBE);
+        blockModelGenerators.createAxisAlignedPillarBlock(ModBlocks.ELM_WOOD, TexturedModel.CUBE);
         blockModelGenerators.createAxisAlignedPillarBlock(ModBlocks.STRIPPED_HESPERIDES_LOG, TexturedModel.COLUMN_ALT);
+        blockModelGenerators.createAxisAlignedPillarBlock(ModBlocks.STRIPPED_ELM_LOG, TexturedModel.COLUMN_ALT);
         blockModelGenerators.createAxisAlignedPillarBlock(ModBlocks.STRIPPED_HESPERIDES_WOOD, TexturedModel.CUBE);
+        blockModelGenerators.createAxisAlignedPillarBlock(ModBlocks.STRIPPED_ELM_WOOD, TexturedModel.CUBE);
 
         blockModelGenerators.family(ModBlocks.HESPERIDES_PLANKS) // <----Эта дурь генерит сразу всё, что описано в family,в том числе и базовый блок
                 .generateFor(ModBlocks.HESPERIDES_FAMILY);
+        blockModelGenerators.family(ModBlocks.ELM_PLANKS)
+                .generateFor(ModBlocks.ELM_FAMILY);
 
 //Шкаф
         blockModelGenerators.createShelf(
                 ModBlocks.HESPERIDES_SHELF,
                 ModBlocks.STRIPPED_HESPERIDES_LOG
+        );
+        blockModelGenerators.createShelf(
+                ModBlocks.ELM_SHELF,
+                ModBlocks.STRIPPED_ELM_LOG
         );
 
 //======================================ИНЫЕ ДЕКОРАТИВНЫЕ БЛОКИ====================================================
@@ -389,10 +415,10 @@ public class ModModelProvider extends FabricModelProvider {
         //itemModelGenerators.generateFlatItem(Item.byBlock(ModBlocks.HESPERIDES_SAPLING), ModelTemplates.FLAT_ITEM); //я не уверен, что это нужно. Нужно объяснение
 
 //========================================НЕ ПОДДАЕТСЯ ОБЪЯСНЕНИЮ========================================
-        //itemModelGenerators.generateFlatItem(ModBoats.HESPERIDES_BOAT_ITEM, ModelTemplates.FLAT_ITEM);
-        //itemModelGenerators.generateFlatItem(ModBoats.HESPERIDES_CHEST_BOAT_ITEM, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.HESPERIDES_BOAT, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.ELM_BOAT, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.HESPERIDES_CHEST_BOAT, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.ELM_CHEST_BOAT, ModelTemplates.FLAT_ITEM);
 
 //=================================================ОРУЖИЕ======================================================
         itemModelGenerators.generateFlatItem(ModItems.PEARL_SILVER_SWORD, ModelTemplates.FLAT_HANDHELD_ITEM);

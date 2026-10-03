@@ -3,6 +3,10 @@
     "nohonor:hesperides_log",
     "nohonor:hesperides_wood",
     "nohonor:stripped_hesperides_log",
-    "nohonor:stripped_hesperides_wood"
+    "nohonor:stripped_hesperides_wood",
+    "nohonor:elm_log",
+    "nohonor:elm_wood",
+    "nohonor:stripped_elm_log",
+    "nohonor:stripped_elm_wood"
   ]
 }

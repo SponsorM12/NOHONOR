@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 public class ModDoorBlocks extends DoorBlock {
 
-    //ПЕРЕДЕЛАТЬ, ПРОВЕРИТЬ НА БАГИ
+    //А МЫ В ИТОГЕ ЭТОТ КЛАСС СОЗДАВАЛИ А В ИТОГЕ НИГДЕ НЕ ИСПОЛЬЗУЕМ???
 
     public ModDoorBlocks(BlockSetType blockSetType, BlockBehaviour.Properties properties) {
         super(blockSetType, properties);

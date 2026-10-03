@@ -14,6 +14,11 @@ public class ModWoodTypes {
             BlockSetTypeBuilder.copyOf(BlockSetType.CHERRY)
                     .soundType(SoundType.CHERRY_WOOD)
                     .register(Identifier.fromNamespaceAndPath("nohonor", "hesperides"));
+
+    public static final BlockSetType ELM_SET_TYPE =
+            BlockSetTypeBuilder.copyOf(BlockSetType.BIRCH)
+                    .soundType(SoundType.WOOD)
+                    .register(Identifier.fromNamespaceAndPath("nohonor", "elm"));
     //ДЛЯ РАБОТЫ ВОРОТ:
     public static final WoodType HESPERIDES =
             WoodTypeBuilder.copyOf(WoodType.CHERRY)
@@ -22,6 +27,15 @@ public class ModWoodTypes {
                     .fenceGateCloseSound(SoundEvents.CHERRY_WOOD_FENCE_GATE_CLOSE)
                     .fenceGateOpenSound(SoundEvents.CHERRY_WOOD_FENCE_GATE_OPEN)
                     .register(Identifier.fromNamespaceAndPath("nohonor", "hesperides"), HESPERIDES_SET_TYPE);
+
+    public static final WoodType ELM =
+            WoodTypeBuilder.copyOf(WoodType.BIRCH)
+                    .soundType(SoundType.WOOD)
+                    .hangingSignSoundType(SoundType.BAMBOO_WOOD_HANGING_SIGN)
+                    .fenceGateCloseSound(SoundEvents.BAMBOO_WOOD_FENCE_GATE_CLOSE)
+                    .fenceGateOpenSound(SoundEvents.BAMBOO_WOOD_FENCE_GATE_OPEN)
+                    .register(Identifier.fromNamespaceAndPath("nohonor", "elm"), ELM_SET_TYPE);
+
 
 //public static final BlockSetType HESPERIDES_SET_TYPE =
 //        new BlockSetType("hesperides");
@@ -36,21 +50,6 @@ public class ModWoodTypes {
 //                    SoundEvents.CHERRY_WOOD_FENCE_GATE_CLOSE,
     //                   SoundEvents.CHERRY_WOOD_FENCE_GATE_OPEN
     //          );
-
-//АНАЛОГИЧНО КАК И У ГЕСПЕРИДЫ ДЛЯ ВЯЗА:
-
-//    public static final BlockSetType ELM_SET_TYPE =
-//            new BlockSetType("elm");
-//ДЛЯ РАБОТЫ ВОРОТ:
-//    public static final WoodType ELM =
-//            new WoodType(
-//                    "elm",
-//                    ELM_SET_TYPE,
-//                   SoundType.WOOD,
-//                    SoundType.HANGING_SIGN,
-//                    SoundEvents.FENCE_GATE_CLOSE,
-//                    SoundEvents.FENCE_GATE_OPEN
-//            );
 
     public static void initialize() {
 

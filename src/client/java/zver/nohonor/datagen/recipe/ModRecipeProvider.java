@@ -461,6 +461,132 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .group("hesperides")
                         .save(output);
 
+                planksFromLogs(ModBlocks.ELM_PLANKS, ModTags.Items.ELM_LOGS, 4);
+
+                woodFromLogs(ModBlocks.ELM_WOOD, ModBlocks.ELM_LOG);
+                woodFromLogs(ModBlocks.STRIPPED_ELM_WOOD, ModBlocks.STRIPPED_ELM_LOG);
+
+                stairBuilder(ModBlocks.ELM_STAIRS, Ingredient.of(ModBlocks.ELM_PLANKS))
+                        .unlockedBy(getHasName(ModBlocks.ELM_PLANKS), has(ModBlocks.ELM_PLANKS))
+                        .group("elm")
+                        .save(output);
+
+                slabBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ELM_SLAB, Ingredient.of(ModBlocks.ELM_PLANKS))
+                        .unlockedBy(getHasName(ModBlocks.ELM_PLANKS), has(ModBlocks.ELM_PLANKS))
+                        .group("elm")
+                        .save(output);
+
+                fenceBuilder(ModBlocks.ELM_FENCE, Ingredient.of(ModBlocks.ELM_PLANKS))
+                        .unlockedBy(getHasName(ModBlocks.ELM_PLANKS), has(ModBlocks.ELM_PLANKS))
+                        .group("elm")
+                        .save(output);
+
+                fenceGateBuilder(ModBlocks.ELM_FENCE_GATE, Ingredient.of(ModBlocks.ELM_PLANKS))
+                        .unlockedBy(getHasName(ModBlocks.ELM_PLANKS), has(ModBlocks.ELM_PLANKS))
+                        .group("elm")
+                        .save(output);
+
+                doorBuilder(ModBlocks.ELM_DOOR, Ingredient.of(ModBlocks.ELM_PLANKS))
+                        .unlockedBy(getHasName(ModBlocks.ELM_PLANKS), has(ModBlocks.ELM_PLANKS))
+                        .group("elm")
+                        .save(output);
+
+                trapdoorBuilder(ModBlocks.ELM_TRAPDOOR, Ingredient.of(ModBlocks.ELM_PLANKS))
+                        .unlockedBy(getHasName(ModBlocks.ELM_PLANKS), has(ModBlocks.ELM_PLANKS))
+                        .group("elm")
+                        .save(output);
+
+                pressurePlateBuilder(RecipeCategory.REDSTONE, ModBlocks.ELM_PRESSURE_PLATE, Ingredient.of(ModBlocks.ELM_PLANKS))
+                        .unlockedBy(getHasName(ModBlocks.ELM_PLANKS), has(ModBlocks.ELM_PLANKS))
+                        .group("elm")
+                        .save(output);
+
+                buttonBuilder(ModBlocks.ELM_BUTTON, Ingredient.of(ModBlocks.ELM_PLANKS))
+                        .unlockedBy(getHasName(ModBlocks.ELM_PLANKS), has(ModBlocks.ELM_PLANKS))
+                        .group("elm")
+                        .save(output);
+
+                shelf(ModBlocks.ELM_SHELF, ModBlocks.STRIPPED_ELM_LOG);
+
+                signBuilder(ModBlocks.ELM_SIGN, Ingredient.of(ModBlocks.ELM_PLANKS));
+
+                hangingSignBuilder(ModBlocks.ELM_HANGING_SIGN, Ingredient.of(ModBlocks.STRIPPED_ELM_LOG));
+
+                woodenBoat(ModItems.ELM_BOAT, ModBlocks.ELM_PLANKS);
+                chestBoat(ModItems.ELM_CHEST_BOAT, ModBlocks.ELM_PLANKS);
+
+                shaped(RecipeCategory.COMBAT, Items.WOODEN_SWORD)
+                        .pattern("A")
+                        .pattern("A")
+                        .pattern("B")
+                        .define('A', ModBlocks.ELM_PLANKS)
+                        .define('B', Items.STICK)
+                        .unlockedBy(getHasName(ModBlocks.ELM_PLANKS), has(ModBlocks.ELM_PLANKS))
+                        .group("elm")
+                        .save(output, ResourceKey.create(Registries.RECIPE,
+                                Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID,
+                                        "wooden_sword_from_elm")));
+
+                shaped(RecipeCategory.COMBAT, Items.WOODEN_SPEAR)
+                        .pattern("  A")
+                        .pattern(" B ")
+                        .pattern("B  ")
+                        .define('A', ModBlocks.ELM_PLANKS)
+                        .define('B', Items.STICK)
+                        .unlockedBy(getHasName(ModBlocks.ELM_PLANKS), has(ModBlocks.ELM_PLANKS))
+                        .group("elm")
+                        .save(output, ResourceKey.create(Registries.RECIPE,
+                                Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID,
+                                        "wooden_spear_from_elm")));
+
+                shaped(RecipeCategory.TOOLS, Items.WOODEN_PICKAXE)
+                        .pattern("AAA")
+                        .pattern(" B ")
+                        .pattern(" B ")
+                        .define('A', ModBlocks.ELM_PLANKS)
+                        .define('B', Items.STICK)
+                        .unlockedBy(getHasName(ModBlocks.ELM_PLANKS), has(ModBlocks.ELM_PLANKS))
+                        .group("elm")
+                        .save(output, ResourceKey.create(Registries.RECIPE,
+                                Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID,
+                                        "wooden_picaxe_from_elm")));
+
+                shaped(RecipeCategory.TOOLS, Items.WOODEN_SHOVEL)
+                        .pattern("A")
+                        .pattern("B")
+                        .pattern("B")
+                        .define('A', ModBlocks.ELM_PLANKS)
+                        .define('B', Items.STICK)
+                        .unlockedBy(getHasName(ModBlocks.ELM_PLANKS), has(ModBlocks.ELM_PLANKS))
+                        .group("elm")
+                        .save(output, ResourceKey.create(Registries.RECIPE,
+                                Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID,
+                                        "wooden_shovel_from_elm")));
+
+                shaped(RecipeCategory.TOOLS, Items.WOODEN_AXE)
+                        .pattern("AA")
+                        .pattern("BA")
+                        .pattern("B ")
+                        .define('A', ModBlocks.ELM_PLANKS)
+                        .define('B', Items.STICK)
+                        .unlockedBy(getHasName(ModBlocks.ELM_PLANKS), has(ModBlocks.ELM_PLANKS))
+                        .group("elm")
+                        .save(output, ResourceKey.create(Registries.RECIPE,
+                                Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID,
+                                        "wooden_axe_from_elm")));
+
+                shaped(RecipeCategory.TOOLS, Items.WOODEN_HOE)
+                        .pattern("AA")
+                        .pattern("B ")
+                        .pattern("B ")
+                        .define('A', ModBlocks.ELM_PLANKS)
+                        .define('B', Items.STICK)
+                        .unlockedBy(getHasName(ModBlocks.ELM_PLANKS), has(ModBlocks.ELM_PLANKS))
+                        .group("elm")
+                        .save(output, ResourceKey.create(Registries.RECIPE,
+                                Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID,
+                                        "wooden_hoe_from_elm")));
+
 //=====================================================ХРАМОВАЯ============================================================
                 //КАМЕНЬ
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.KHRAMOVAYA_STONE, 5)

@@ -273,6 +273,26 @@ public class ModCreativeTabs {
                 output.accept(ModBlocks.HESPERIDES_HANGING_SIGN.asItem());
                 output.accept(ModItems.HESPERIDES_BOAT);
                 output.accept(ModItems.HESPERIDES_CHEST_BOAT);
+                output.accept(ModBlocks.ELM_SAPLING.asItem());
+                output.accept(ModBlocks.ELM_LEAVES.asItem());
+                output.accept(ModBlocks.ELM_LOG.asItem());
+                output.accept(ModBlocks.ELM_WOOD.asItem());
+                output.accept(ModBlocks.STRIPPED_ELM_LOG.asItem());
+                output.accept(ModBlocks.STRIPPED_ELM_WOOD.asItem());
+                output.accept(ModBlocks.ELM_PLANKS.asItem());
+                output.accept(ModBlocks.ELM_STAIRS.asItem());
+                output.accept(ModBlocks.ELM_SLAB.asItem());
+                output.accept(ModBlocks.ELM_FENCE.asItem());
+                output.accept(ModBlocks.ELM_FENCE_GATE.asItem());
+                output.accept(ModBlocks.ELM_DOOR.asItem());
+                output.accept(ModBlocks.ELM_TRAPDOOR.asItem());
+                output.accept(ModBlocks.ELM_PRESSURE_PLATE.asItem());
+                output.accept(ModBlocks.ELM_BUTTON.asItem());
+                output.accept(ModBlocks.ELM_SHELF.asItem());
+                output.accept(ModBlocks.ELM_SIGN.asItem());
+                output.accept(ModBlocks.ELM_HANGING_SIGN.asItem());
+                output.accept(ModItems.ELM_BOAT);
+                output.accept(ModItems.ELM_CHEST_BOAT);
                 output.accept(ModBlocks.GOLDEN_PETALS.asItem());
 
                 //=========================ОРУЖИЕ====================

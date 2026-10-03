@@ -664,11 +664,6 @@ public class ModItems {
             new Item.Properties().food(ModFoods.SPACE_WATERMELON, ModFoods.SPACE_WATERMELON_CONSUMABLE)
     );
 
-    //НЕ РАБОТАЕТ:
-    //public static final Item SHAWARMA = registerItem(
-    //        "shawarma",properties -> new Item(properties
-    //                .food(ModFoods.SHAWARMA, ModFoods.SHAWARMA_CONSUMABLE)));
-
 //============================================ИНОЕ-ДРУГОЕ==============================================
     public static final Item HESPERIDES_BOAT = registerItem(
             "hesperides_boat",
@@ -679,6 +674,18 @@ public class ModItems {
     public static final Item HESPERIDES_CHEST_BOAT = registerItem(
             "hesperides_chest_boat",
             properties -> new net.minecraft.world.item.BoatItem(ModBoats.HESPERIDES_CHEST_BOAT, properties),
+            new Item.Properties().stacksTo(1)
+    );
+
+    public static final Item ELM_BOAT = registerItem(
+            "elm_boat",
+            properties -> new net.minecraft.world.item.BoatItem(ModBoats.ELM_BOAT, properties),
+            new Item.Properties().stacksTo(1)
+    );
+
+    public static final Item ELM_CHEST_BOAT = registerItem(
+            "elm_chest_boat",
+            properties -> new net.minecraft.world.item.BoatItem(ModBoats.ELM_CHEST_BOAT, properties),
             new Item.Properties().stacksTo(1)
     );
 

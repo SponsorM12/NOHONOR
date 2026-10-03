@@ -15,7 +15,7 @@
 		"custom_mechanics.item_lock.PlayerDropUnlockMixin",
 		"custom_mechanics.protocol.AbstractContainerMenuAccessor",
 		"custom_mechanics.protocol.PlayerProtocolContainerMixin",
-		"custom_mechanics.protocol.PlayerProtocolInventoryMixin",
+		"custom_mechanics.protocol.InventoryMenuProtocolSlotsMixin",
 
 		"tenacity.LivingEntityTenacityMixin",
 		"tenacity.PlayerTenacityMixin",

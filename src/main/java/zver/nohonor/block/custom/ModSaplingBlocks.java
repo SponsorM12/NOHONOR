@@ -11,12 +11,4 @@ public class ModSaplingBlocks extends SaplingBlock {
         super(grower, properties);
     }
 
-    //@Override
-    //public BlockState updateShape (BlockState state, Direction direction, BlockState neighorState,
-    //                               LevelAccessor level, BlockPos currentPos, BlockPos neighPos){
-    //    return !state.canSurvive(level, currentPos)
-    //            ? Blocks.AIR.defaultBlockState()
-    //            : super.updateShape(state, direction, neighorState, level, neighPos);
-    //    }
-
 }
