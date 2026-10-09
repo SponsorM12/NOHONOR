@@ -4,6 +4,7 @@ import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import zver.nohonor.networking.packet.ModPayloadC2S;
+import zver.nohonor.networking.packet.OpenProtocolMenuC2S;
 import zver.nohonor.networking.packet.QuickStackRequestC2S;
 import zver.nohonor.networking.packet.ToggleItemLockC2S;
 
@@ -16,6 +17,9 @@ public class ModPackets {
     private static void registerServerbound(PayloadTypeRegistry<RegistryFriendlyByteBuf> registry) {
         registry.register(ModPayloadC2S.TYPE, ModPayloadC2S.STREAM_CODEC);
         ServerPlayNetworking.registerGlobalReceiver(ModPayloadC2S.TYPE, ServerboundPackets::handlePayload);
+
+        registry.register(OpenProtocolMenuC2S.TYPE, OpenProtocolMenuC2S.STREAM_CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(OpenProtocolMenuC2S.TYPE, ServerboundPackets::handleOpenProtocolMenu);
 
         registry.register(QuickStackRequestC2S.TYPE, QuickStackRequestC2S.STREAM_CODEC);
         ServerPlayNetworking.registerGlobalReceiver(QuickStackRequestC2S.TYPE, ServerboundPackets::handleQuickStack);

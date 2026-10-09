@@ -8,8 +8,8 @@ import zver.nohonor.NOHONOR;
 
 public class ModKeyMappings {
 
-    public static final KeyMapping KEYMAPPING = KeyMappingHelper.registerKeyMapping(
-            new KeyMapping("key.nohonor.keymapping",
+    public static final KeyMapping PROTOCOL_MENU_KEYMAPPING = KeyMappingHelper.registerKeyMapping(
+            new KeyMapping("key.nohonor.protocol_menu",
                     InputConstants.Type.KEYSYM,
                     GLFW.GLFW_KEY_H, KeyMapping.Category.MISC
             ));

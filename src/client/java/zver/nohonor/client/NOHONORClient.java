@@ -28,9 +28,11 @@ import zver.nohonor.client.avatar_layers.reflection.model.ReflectionModel;
 import zver.nohonor.client.keymapping.ModKeyMappings;
 import zver.nohonor.client.menu.custom.arc_crucible.ArcCrucibleScreen;
 import zver.nohonor.client.menu.custom.arc_phantamat.ArcPhantamatScreen;
+import zver.nohonor.client.menu.custom.protocol.ProtocolScreen;
 import zver.nohonor.menu.ModMenuTypes;
 import zver.nohonor.entity.ModEntityTypes;
 import zver.nohonor.networking.packet.ModPayloadC2S;
+import zver.nohonor.networking.packet.OpenProtocolMenuC2S;
 import zver.nohonor.networking.packet.QuickStackRequestC2S;
 import zver.nohonor.particle.ModParticleFactories;
 
@@ -66,6 +68,7 @@ public class NOHONORClient implements ClientModInitializer {
 		ModKeyMappings.initialize();
 
 		ModMenuTypes.initialize();
+		MenuScreens.register(ModMenuTypes.PROTOCOL_MENU, ProtocolScreen::new);
 		MenuScreens.register(ModMenuTypes.ARC_CRUCIBLE_MENU, ArcCrucibleScreen::new);
 		MenuScreens.register(ModMenuTypes.ARC_PHANTAMAT_MENU, ArcPhantamatScreen::new);
 
@@ -76,7 +79,8 @@ public class NOHONORClient implements ClientModInitializer {
 	}
 
 	public static void onEndTick(Minecraft client) {
-		while(ModKeyMappings.KEYMAPPING.consumeClick()) {
+		while(ModKeyMappings.PROTOCOL_MENU_KEYMAPPING.consumeClick()) {
+			ClientPlayNetworking.send(OpenProtocolMenuC2S.INSTANCE);
 			client.player.sendSystemMessage(Component.literal("TEST TEST Protocol"));
 			ClientPlayNetworking.send(new ModPayloadC2S("TEST NETWORK", 13));
 		}

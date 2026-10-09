@@ -1,5 +1,6 @@
 package zver.nohonor.protocol;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -32,7 +33,13 @@ public class ProtocolItem extends Item {
             return super.getName(stack);
         }
         ProtocolRegistration first = ModProtocols.get(data.effects().get(0).effectId());
-        return first != null ? Component.translatable(first.nameKey()) : super.getName(stack);
+        if (first == null) {
+            return super.getName(stack);
+        }
+        return Component.translatable(first.nameKey())
+                .copy()
+                .append(Component.literal(" " + "★".repeat(Math.max(first.stars(), 0)))
+                        .withStyle(ChatFormatting.GOLD));
     }
 
     @Override
@@ -48,5 +55,20 @@ public class ProtocolItem extends Item {
             tooltip.accept(Component.translatable(registration.effect().get().descriptionKey()));
         }
     }
+
+    //@Override
+    //public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
+    //                            Consumer<Component> tooltip, TooltipFlag flag) {
+    //    super.appendHoverText(stack, context, display, tooltip, flag);
+//
+    //    for (ProtocolEffectEntry entry : dataOf(stack).effects()) {
+    //        ProtocolRegistration registration = ModProtocols.get(entry.effectId());
+    //        if (registration == null) {
+    //            continue;
+    //        }
+    //        ProtocolEffect effect = registration.effect().get();
+    //        TooltipHelper.appendLines(effect.descriptionKey(), 1, effect.extendedDescriptionKey(), 1, tooltip);
+    //    }
+    //}
 
 }
