@@ -11,6 +11,8 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import zver.nohonor.block.ModBlocks;
 import zver.nohonor.item.ModItems;
+import zver.nohonor.protocol.ModProtocols;
+import zver.nohonor.protocol.ProtocolRegistration;
 
 public class ModCreativeTabs {
 
@@ -140,6 +142,7 @@ public class ModCreativeTabs {
 
                 //============СОКРОВИЩА И ИНОЕ===============
                 output.accept(ModItems.GOLDEN_KEY);
+                output.accept(ModItems.PURPLE_KEY);
                 output.accept(ModItems.STAR_KEY);
                 output.accept(ModItems.SYMBOL_OF_THE_UNIVERSE);
 
@@ -223,6 +226,7 @@ public class ModCreativeTabs {
                 output.accept(ModBlocks.PEDESTAL.asItem());
 
                 output.accept(ModBlocks.GOLDEN_VAULT.asItem());
+                output.accept(ModBlocks.VOIDED_VAULT.asItem());
 
                 //==================СТАНКИ=========================
                 output.accept(ModBlocks.ARC_CRUCIBLE.asItem());
@@ -336,6 +340,10 @@ public class ModCreativeTabs {
                 output.accept(ModItems.CORE_PROTOCOL_FREEDOM);
                 output.accept(ModItems.CORE_PROTOCOL_VOICE);
                 output.accept(ModItems.CORE_PROTOCOL_SILENCE);
+
+                for (ProtocolRegistration protocol : ModProtocols.all()) {
+                    output.accept(protocol.createStack());
+                }
 
                 //сюдааааааааааааа
             })

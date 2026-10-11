@@ -1,4 +1,4 @@
-package zver.nohonor.block.custom.golden_vault;
+package zver.nohonor.block.custom.vault;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 import zver.nohonor.block.entity.ModBlockEntities;
-import zver.nohonor.block.entity.custom.golden_vault.GoldenVaultBlockEntity;
+import zver.nohonor.block.entity.custom.vault.GoldenVaultBlockEntity;
 
 public class GoldenVaultBlock extends VaultBlock {
 

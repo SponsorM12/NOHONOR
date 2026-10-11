@@ -139,6 +139,7 @@
   "item.nohonor.star_iron_nugget": "Star Iron Nugget",
 
   "item.nohonor.golden_key": "Golden Key",
+  "item.nohonor.purple_key": "Purple Key",
   "item.nohonor.star_key": "Star Key",
   "item.nohonor.symbol_of_the_universe": "Star SHINE",
 
@@ -242,6 +243,7 @@
   "block.nohonor.pedestal": "Pedestal",
 
   "block.nohonor.golden_vault": "Golden Vault",
+  "block.nohonor.voided_vault": "Voided Vault",
 
   "block.nohonor.pyrite_ore": "Pyrite Ore",
   "block.nohonor.deepslate_pyrite_ore": "Deepslate Pyrite Ore",
@@ -360,6 +362,20 @@
   "protocol.nohonor.damage_boost.desc": "§7+Damage boost in close combat",
   "protocol.nohonor.undead.name": "Protocol: Undead",
   "protocol.nohonor.undead.desc": "§7The game treats you as undead",
+  "protocol.nohonor.ambidextrous.name": "Protocol: Ambidextrous",
+  "protocol.nohonor.ambidextrous.desc": "§7You can attack with your other hand",
+  "protocol.nohonor.ogre.name": "Protocol: Ogre",
+  "protocol.nohonor.ogre.desc": "§7Size +0.25 blocks. Health +10%",
+  "protocol.nohonor.bulletproof.name": "Protocol: Bulletproof",
+  "protocol.nohonor.bulletproof.desc": "§7Reduces damage from Projectiles by half",
+  "protocol.nohonor.cockroach.name": "Protocol: Cockroach",
+  "protocol.nohonor.cockroach.desc": "§7When crawling, your speed equals your running speed",
+  "protocol.nohonor.invoker.name": "Protocol: Invoker",
+  "protocol.nohonor.invoker.desc": "§7Spell cost is reduced by 12%",
+  "protocol.nohonor.void_curse.name": "Protocol: Void Curse",
+  "protocol.nohonor.void_curse.desc": "§7After death, ALL items disappear",
+
+  "menu.nohonor.protocol": "Protocols",
 
   "block.nohonor.acid": "Acid",
   "item.nohonor.acid_bucket": "Acid Bucket",
@@ -802,6 +818,7 @@
   "advancement.nohonor.galvanized_metall.description": "§7Get Zubets",
 
   "key.nohonor.keymapping": "Key Mapping",
-  "key.nohonor.quick_stack": "Quick Stack"
+  "key.nohonor.quick_stack": "Quick Stack",
+  "key.nohonor.protocol_menu": "Protocols Menu"
 
 }

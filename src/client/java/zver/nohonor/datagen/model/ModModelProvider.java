@@ -52,7 +52,7 @@ public class ModModelProvider extends FabricModelProvider {
                     .select(Direction.WEST, Y_ROT_270)
                     .select(Direction.NORTH, NOP);
 
-    private static void createGoldenVault(BlockModelGenerators generators, Block block) {
+    private static void createModVault(BlockModelGenerators generators, Block block) {
         TextureMapping inactiveTextures = TextureMapping.vault(block, "_front_off", "_side_off", "_top", "_bottom");
         TextureMapping activeTextures = TextureMapping.vault(block, "_front_on", "_side_on", "_top", "_bottom");
         TextureMapping unlockingTextures = TextureMapping.vault(block, "_front_ejecting", "_side_on", "_top", "_bottom");
@@ -113,7 +113,8 @@ public class ModModelProvider extends FabricModelProvider {
         blockModelGenerators.createNonTemplateModelBlock(ModBlocks.PEDESTAL);
 
         //ВАУЛТ
-        createGoldenVault(blockModelGenerators, ModBlocks.GOLDEN_VAULT);
+        createModVault(blockModelGenerators, ModBlocks.GOLDEN_VAULT);
+        createModVault(blockModelGenerators, ModBlocks.VOIDED_VAULT);
 
         //АРК
         blockModelGenerators.createFurnace(ModBlocks.ARC_CRUCIBLE, TexturedModel.ORIENTABLE);
@@ -379,6 +380,7 @@ public class ModModelProvider extends FabricModelProvider {
 
 //==========================================СОКРОВИЩА и ТД=====================================================
         itemModelGenerators.generateFlatItem(ModItems.GOLDEN_KEY, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.PURPLE_KEY, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.STAR_KEY, ModelTemplates.FLAT_ITEM);
         CustomItemModelGenerator.registerScaled2x(ModItems.SYMBOL_OF_THE_UNIVERSE, itemModelGenerators);
 

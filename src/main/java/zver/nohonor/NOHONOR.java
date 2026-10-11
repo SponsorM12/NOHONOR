@@ -10,6 +10,7 @@ import zver.nohonor.block.ModStroppableBlocks;
 import zver.nohonor.block.ModWoodTypes;
 import zver.nohonor.block.entity.ModBlockEntities;
 import zver.nohonor.custom_mechanics.avatar_layers.hanahaki.HanahakiVariants;
+import zver.nohonor.custom_mechanics.protocol.ProtocolManager;
 import zver.nohonor.effect.ModEffects;
 import zver.nohonor.entity.ModEntityTypes;
 import zver.nohonor.entity.boat.ModBoats;
@@ -85,6 +86,7 @@ public class NOHONOR implements ModInitializer {
 		ModPackets.initialize();
 
 		ModProtocols.initialize();
+		ProtocolManager.initialize();
 
 		ModBlockEntities.initialize();
 

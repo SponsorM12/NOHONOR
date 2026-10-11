@@ -9,6 +9,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegist
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.client.renderer.blockentity.VaultRenderer;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.network.chat.Component;
@@ -45,6 +46,8 @@ public class NOHONORClient implements ClientModInitializer {
 		//         \|/
 		// Эта точка входа подходит для настройки логики, специфичной для клиента, например, для рендеринга.
 		BlockEntityRenderers.register(ModBlockEntities.PEDESTAL_BE, PedestalBlockEntityRenderer::new);
+		BlockEntityRenderers.register(ModBlockEntities.GOLDEN_VAULT_BE, VaultRenderer::new);
+		BlockEntityRenderers.register(ModBlockEntities.VOIDED_VAULT_BE, VaultRenderer::new);
 
 		ModParticleFactories.initialize();
 

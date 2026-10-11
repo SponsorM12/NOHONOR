@@ -27,6 +27,9 @@ public class ModLootTableModifiers {
     private static final ResourceKey<LootTable> MAGMA_CUBE =
             ResourceKey.create(Registries.LOOT_TABLE, Identifier.withDefaultNamespace("entities/magma_cube"));
 
+    private static final ResourceKey<LootTable> PIGLIN_BRUTE =
+            ResourceKey.create(Registries.LOOT_TABLE, Identifier.withDefaultNamespace("entities/piglin_brute"));
+
     private static final ResourceKey<LootTable> WARDEN =
             ResourceKey.create(Registries.LOOT_TABLE, Identifier.withDefaultNamespace("entities/warden"));
 
@@ -174,6 +177,41 @@ public class ModLootTableModifiers {
             builder.pool(rarePool.build());
         }
 
+        if (key.equals(ModLootTables.VOIDED_VAULT_REWARD)) {
+            LootPool.Builder mainPool = LootPool.lootPool()
+                    .setRolls(ConstantValue.exactly(5))
+                    .add(LootItem.lootTableItem(ModItems.PEARL_GARANT)
+                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(5, 7))).setWeight(4).setQuality(2))
+                    .add(LootItem.lootTableItem(ModItems.RESONATING_CRYSTAL)
+                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 2))).setWeight(2).setQuality(1))
+                    .add(LootItem.lootTableItem(ModItems.INERT_CRYSTAL)
+                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 2))).setWeight(2).setQuality(1))
+                    .add(LootItem.lootTableItem(ModItems.SPACE_WATERMELON)
+                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 4))).setWeight(1).setQuality(2))
+                    .add(LootItem.lootTableItem(Items.CHORUS_FRUIT)
+                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(6, 12))).setWeight(3).setQuality(1))
+                    .add(LootItem.lootTableItem(ModItems.BISMUTHIN)
+                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 8))).setWeight(3).setQuality(1))
+                    .add(LootItem.lootTableItem(ModItems.RAW_BISMUTH)
+                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 4))).setWeight(3).setQuality(1))
+                    .add(LootItem.lootTableItem(ModItems.BISMUTHIN)
+                            .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))).setWeight(3).setQuality(2));
+
+            LootPool.Builder rarePool = LootPool.lootPool()
+                    .setRolls(ConstantValue.exactly(1))
+                    .add(LootItem.lootTableItem(Items.ELYTRA)
+                            .setWeight(5).setQuality(5))
+                    .add(LootItem.lootTableItem(ModItems.STORM_ELYTRA)
+                            .setWeight(5).setQuality(5))
+                    .add(LootItem.lootTableItem(ModItems.PEARL_TITAN)
+                            .setWeight(40))
+                    .add(EmptyLootItem.emptyItem()
+                            .setWeight(950));
+
+            builder.pool(mainPool.build());
+            builder.pool(rarePool.build());
+        }
+
 //===============================================МОБЫ=====================================================
         //ВИЗЕР СКЕЛЕТ
         if (key.equals(WITHER_SKELETON)) {
@@ -195,7 +233,16 @@ public class ModLootTableModifiers {
 
             builder.pool(poolBuilder.build());
         }
+        //И ТЫ, БРУТ?
+        if (key.equals(PIGLIN_BRUTE)) {
+            LootPool.Builder poolBuilder = LootPool.lootPool()
+                    .setRolls(ConstantValue.exactly(2))
+                    .add(LootItem.lootTableItem(ModItems.GOLDEN_KEY)
+                            .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1))).setWeight(2))
+                    .add(EmptyLootItem.emptyItem().setWeight(18));
 
+            builder.pool(poolBuilder.build());
+        }
         //ВАРДЕН
         if (key.equals(WARDEN)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()

@@ -1,7 +1,5 @@
 package zver.nohonor.block;
 
-import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
-import net.fabricmc.fabric.api.registry.StrippableBlockRegistry;
 import net.minecraft.data.BlockFamilies;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.tags.FluidTags;
@@ -26,11 +24,12 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import zver.nohonor.block.custom.*;
 import zver.nohonor.block.custom.arc.ArcPhantamatBlock;
-import zver.nohonor.block.custom.golden_vault.GoldenVaultBlock;
+import zver.nohonor.block.custom.vault.GoldenVaultBlock;
 import zver.nohonor.block.custom.hellesteroy_block.HellesteroyBlock;
 import zver.nohonor.block.custom.lumel_block.LumelBlock;
 import zver.nohonor.block.custom.pedestal.PedestalBlock;
 import zver.nohonor.block.custom.plush.PlushBlocks;
+import zver.nohonor.block.custom.vault.VoidedVaultBlock;
 import zver.nohonor.block.custom.vivarium_block.VivariumBlock;
 import zver.nohonor.block.custom.arc.ArcCrucibleBlock;
 import zver.nohonor.fluid.ModFluids;
@@ -1307,12 +1306,19 @@ public static final Block ELM_LEAVES = register(
     );
 
 //============================================ВАУЛТ================================================
-public static final Block GOLDEN_VAULT = register(
-        "golden_vault",
-        GoldenVaultBlock::new,
-        BlockBehaviour.Properties.ofFullCopy(Blocks.VAULT),
-        true
-);
+    public static final Block GOLDEN_VAULT = register(
+         "golden_vault",
+          GoldenVaultBlock::new,
+           BlockBehaviour.Properties.ofFullCopy(Blocks.VAULT),
+           true
+    );
+
+    public static final Block VOIDED_VAULT = register(
+            "voided_vault",
+            VoidedVaultBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.VAULT),
+            true
+    );
 
 //==============================================================================================================
 //========================================КАСТОМНЫЕ СТАНКИ======================================================
@@ -1669,6 +1675,7 @@ public static final Block GOLDEN_VAULT = register(
         BlockEntityTypes.SHELF.addValidBlock(HESPERIDES_SHELF);
         BlockEntityTypes.SHELF.addValidBlock(ELM_SHELF);
         BlockEntityTypes.VAULT.addValidBlock(GOLDEN_VAULT);
+        BlockEntityTypes.VAULT.addValidBlock(VOIDED_VAULT);
 
 
         NOHONOR.LOGGER.info("Registering Mod Blocks for " + NOHONOR.MOD_ID);

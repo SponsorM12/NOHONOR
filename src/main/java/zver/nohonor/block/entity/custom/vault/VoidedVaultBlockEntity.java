@@ -1,4 +1,4 @@
-package zver.nohonor.block.entity.custom.golden_vault;
+package zver.nohonor.block.entity.custom.vault;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -7,20 +7,20 @@ import net.minecraft.world.level.block.entity.vault.VaultConfig;
 import net.minecraft.world.level.block.state.BlockState;
 import zver.nohonor.block.entity.ModBlockEntities;
 
-public class GoldenVaultBlockEntity extends VaultBlockEntity {
+public class VoidedVaultBlockEntity extends VaultBlockEntity {
 
-    public GoldenVaultBlockEntity(BlockPos pos, BlockState state) {
+    public VoidedVaultBlockEntity(BlockPos pos, BlockState state) {
         super(pos, state);
     }
 
     @Override
     public VaultConfig getConfig() {
-        return ModVaultConfigs.GOLDEN;
+        return ModVaultConfigs.VOID;
     }
 
     @Override
     public BlockEntityType<?> getType() {
-        return ModBlockEntities.GOLDEN_VAULT_BE;
+        return ModBlockEntities.VOIDED_VAULT_BE;
     }
 
 }

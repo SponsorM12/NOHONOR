@@ -36,7 +36,7 @@ public class ModProtocols {
 
     public static final ProtocolRegistration COCKROACH = register(new ProtocolRegistration(
             "cockroach", 1, () -> ModItems.PROTOCOL_FREEDOM,
-            "protocol.nohonor.bulletproof.name", CockroachProtocolEffect::new
+            "protocol.nohonor.cockroach.name", CockroachProtocolEffect::new
     ));
 
     public static final ProtocolRegistration INVOKER = register(new ProtocolRegistration(

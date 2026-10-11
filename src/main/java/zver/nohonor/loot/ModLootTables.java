@@ -12,6 +12,10 @@ public class ModLootTables {
                     Identifier.fromNamespaceAndPath("nohonor", "chests/golden_vault")
             );
 
+    public static final ResourceKey<LootTable> VOIDED_VAULT_REWARD =
+            ResourceKey.create(Registries.LOOT_TABLE,
+                    Identifier.fromNamespaceAndPath("nohonor", "chests/voided_vault"));
+
     private ModLootTables() {}
 
 }

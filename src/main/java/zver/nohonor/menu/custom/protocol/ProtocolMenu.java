@@ -1,20 +1,32 @@
 package zver.nohonor.menu.custom.protocol;
 
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import zver.nohonor.custom_mechanics.protocol.ProtocolContainerAccess;
+import zver.nohonor.item.ModItems;
 import zver.nohonor.menu.ModMenuTypes;
 import zver.nohonor.tag.ModTags;
+
+import java.util.function.Predicate;
 
 public class ProtocolMenu extends AbstractContainerMenu {
 
     private static final int PROTOCOL_SLOT_COUNT = ProtocolContainerAccess.SLOT_COUNT;
+
+    //Нижняя пара - нейтральные (индексы 0, 1), верхняя пара - стихийные (индексы 2, 3),
+    private static final int[] PAIR_X = {13, 38};
+    private static final int NEUTRAL_Y = 62;
+    private static final int ELEMENTAL_Y = 8;
+    //Центральный большой слот
+    private static final int CORE_X = 26;   //рамка 20x20 начинается в x=24, предмет 16x16 по центру: +2
+    private static final int CORE_Y = 35;   //рамка начинается в y=33
+    //Инвентарь игрока
+    private static final int INVENTORY_X = 8;
+    private static final int INVENTORY_Y = 84;
 
     private final Container protocolInventory;
 
@@ -25,19 +37,32 @@ public class ProtocolMenu extends AbstractContainerMenu {
         this.protocolInventory = (Container) (ProtocolContainerAccess) player;
 
         for (int i = 0; i < ProtocolContainerAccess.NEUTRAL_SLOT_COUNT; i++) {
-            int slotIndex = ProtocolContainerAccess.NEUTRAL_SLOT_START + i;
-            this.addSlot(new ProtocolTagSlot(this.protocolInventory, slotIndex,
-                    26 + i * 18, 20, ModTags.Items.PROTOCOLS_NEUTRAL));
+            this.addSlot(new ProtocolSlot(this.protocolInventory, ProtocolContainerAccess.NEUTRAL_SLOT_START + i,
+                    PAIR_X[i], NEUTRAL_Y, ProtocolMenu::isNeutralProtocol));
         }
         for (int i = 0; i < ProtocolContainerAccess.ELEMENTAL_SLOT_COUNT; i++) {
-            int slotIndex = ProtocolContainerAccess.ELEMENTAL_SLOT_START + i;
-            this.addSlot(new ProtocolTagSlot(this.protocolInventory, slotIndex,
-                    80 + i * 18, 20, ModTags.Items.PROTOCOLS_ELEMENTAL));
+            this.addSlot(new ProtocolSlot(this.protocolInventory, ProtocolContainerAccess.ELEMENTAL_SLOT_START + i,
+                    PAIR_X[i], ELEMENTAL_Y, ProtocolMenu::isElementalProtocol));
         }
-        this.addSlot(new ProtocolTagSlot(this.protocolInventory, ProtocolContainerAccess.CORE_SLOT_INDEX,
-                134, 20, ModTags.Items.CORE_PROTOCOLS));
+        this.addSlot(new ProtocolSlot(this.protocolInventory, ProtocolContainerAccess.CORE_SLOT_INDEX,
+                CORE_X, CORE_Y, ProtocolMenu::isCoreProtocol));
 
-        this.addStandardInventorySlots(playerInventory, 8, 51);
+        this.addStandardInventorySlots(playerInventory, INVENTORY_X, INVENTORY_Y);
+    }
+
+    //Core-протоколы несут ОБЕ метки (свою стихию + core_protocols), поэтому в обычные слоты
+    //их нужно исключать явно, иначе они встают на места обычных
+    private static boolean isNeutralProtocol(ItemStack stack) {
+        return stack.is(ModTags.Items.PROTOCOLS_NEUTRAL) && !stack.is(ModTags.Items.CORE_PROTOCOLS);
+    }
+
+    private static boolean isElementalProtocol(ItemStack stack) {
+        return stack.is(ModTags.Items.PROTOCOLS_ELEMENTAL) && !stack.is(ModTags.Items.CORE_PROTOCOLS);
+    }
+
+    //"Форма для core-протокола" лежит в теге core_protocols, но это заготовка, а не протокол
+    private static boolean isCoreProtocol(ItemStack stack) {
+        return stack.is(ModTags.Items.CORE_PROTOCOLS) && !stack.is(ModItems.CORE_PROTOCOL_FORM);
     }
 
     @Override
@@ -73,17 +98,17 @@ public class ProtocolMenu extends AbstractContainerMenu {
         return this.protocolInventory.stillValid(player);
     }
 
-    private static class ProtocolTagSlot extends Slot {
-        private final TagKey<Item> allowedTag;
+    private static class ProtocolSlot extends Slot {
+        private final Predicate<ItemStack> filter;
 
-        ProtocolTagSlot(Container container, int index, int x, int y, TagKey<Item> allowedTag) {
+        ProtocolSlot(Container container, int index, int x, int y, Predicate<ItemStack> filter) {
             super(container, index, x, y);
-            this.allowedTag = allowedTag;
+            this.filter = filter;
         }
 
         @Override
         public boolean mayPlace(ItemStack stack) {
-            return stack.is(this.allowedTag);
+            return this.filter.test(stack);
         }
     }
 

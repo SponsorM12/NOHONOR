@@ -536,6 +536,11 @@ public class ModItems {
             new Item.Properties()
     );
 
+    public static final Item PURPLE_KEY = registerItem("purple_key",
+            props -> new ModTooltipItems(EMINENCE, props),
+            new Item.Properties()
+    );
+
     public static final Item STAR_KEY = registerItem("star_key",
             props -> new ModTooltipItems(PERANO, props),
             new Item.Properties()

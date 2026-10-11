@@ -11,4 +11,9 @@ public interface ProtocolContainerAccess extends ImplementedInventory {
     int ELEMENTAL_SLOT_COUNT = 2;
     int CORE_SLOT_INDEX = 4;
 
+    @Override
+    default int getMaxStackSize() {
+        return 1;
+    }
+
 }
