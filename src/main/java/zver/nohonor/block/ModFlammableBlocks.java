@@ -11,9 +11,9 @@ public class ModFlammableBlocks {
         FlammableBlockRegistry.getDefaultInstance().add(ModBlocks.HESPERIDES_WOOD, 5, 5);
         FlammableBlockRegistry.getDefaultInstance().add(ModBlocks.ELM_WOOD, 5, 5);
         FlammableBlockRegistry.getDefaultInstance().add(ModBlocks.STRIPPED_HESPERIDES_LOG, 5, 5);
-        FlammableBlockRegistry.getDefaultInstance().add(ModBlocks.ELM_LOG, 5, 5);
+        FlammableBlockRegistry.getDefaultInstance().add(ModBlocks.STRIPPED_ELM_LOG, 5, 5);
         FlammableBlockRegistry.getDefaultInstance().add(ModBlocks.STRIPPED_HESPERIDES_WOOD, 5, 5);
-        FlammableBlockRegistry.getDefaultInstance().add(ModBlocks.ELM_WOOD, 5, 5);
+        FlammableBlockRegistry.getDefaultInstance().add(ModBlocks.STRIPPED_ELM_WOOD, 5, 5);
         //5, 20 - как у ванильных досок
         FlammableBlockRegistry.getDefaultInstance().add(ModBlocks.HESPERIDES_PLANKS, 5, 20);
         FlammableBlockRegistry.getDefaultInstance().add(ModBlocks.ELM_PLANKS, 5, 20);

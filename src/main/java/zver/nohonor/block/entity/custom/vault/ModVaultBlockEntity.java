@@ -5,22 +5,25 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.vault.VaultBlockEntity;
 import net.minecraft.world.level.block.entity.vault.VaultConfig;
 import net.minecraft.world.level.block.state.BlockState;
+import zver.nohonor.block.custom.vault.ModVaultBlock;
 import zver.nohonor.block.entity.ModBlockEntities;
 
-public class VoidedVaultBlockEntity extends VaultBlockEntity {
+public class ModVaultBlockEntity extends VaultBlockEntity {
 
-    public VoidedVaultBlockEntity(BlockPos pos, BlockState state) {
+    public ModVaultBlockEntity(BlockPos pos, BlockState state) {
         super(pos, state);
     }
 
     @Override
     public VaultConfig getConfig() {
-        return ModVaultConfigs.VOID;
+        return getBlockState().getBlock() instanceof ModVaultBlock vault
+                ? vault.getVaultType().config()
+                : super.getConfig();
     }
 
     @Override
     public BlockEntityType<?> getType() {
-        return ModBlockEntities.VOIDED_VAULT_BE;
+        return ModBlockEntities.VAULT_BE;
     }
 
 }

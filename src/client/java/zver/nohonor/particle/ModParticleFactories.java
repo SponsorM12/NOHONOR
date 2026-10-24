@@ -12,5 +12,11 @@ public class ModParticleFactories {
                 FallingLeavesParticle.PaleOakProvider::new //<-----свой провайдер надо сделаТЬ!!!!!!!!!!
 
         );
+
+        ParticleProviderRegistry.getInstance().register(
+                ModParticles.ELM_LEAF,
+                FallingLeavesParticle.PaleOakProvider::new
+
+        );
     }
 }

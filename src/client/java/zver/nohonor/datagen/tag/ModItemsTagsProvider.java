@@ -141,6 +141,50 @@ public class ModItemsTagsProvider extends FabricTagsProvider.ItemTagsProvider {
         tag(ModTags.Items.BISMUTH_ORES)
                 .add(ModItems.getRK(ModBlocks.END_STONE_BISMUTH_ORE.asItem()));
 
+
+//==============================ПЛАНКС и СОПУТСТВУЮЩИЕ======================================
+        tag(ItemTags.PLANKS)
+                .add(ModItems.getRK(ModBlocks.HESPERIDES_PLANKS.asItem()))
+                .add(ModItems.getRK(ModBlocks.ELM_PLANKS.asItem()));
+
+        tag(ItemTags.WOODEN_STAIRS)
+                .add(ModItems.getRK(ModBlocks.HESPERIDES_STAIRS.asItem()))
+                .add(ModItems.getRK(ModBlocks.ELM_STAIRS.asItem()));
+
+        tag(ItemTags.WOODEN_SLABS)
+                .add(ModItems.getRK(ModBlocks.HESPERIDES_SLAB.asItem()))
+                .add(ModItems.getRK(ModBlocks.ELM_SLAB.asItem()));
+
+        tag(ItemTags.WOODEN_FENCES)
+                .add(ModItems.getRK(ModBlocks.HESPERIDES_FENCE.asItem()))
+                .add(ModItems.getRK(ModBlocks.ELM_FENCE.asItem()));
+
+        tag(ItemTags.FENCE_GATES)
+                .add(ModItems.getRK(ModBlocks.HESPERIDES_FENCE_GATE.asItem()))
+                .add(ModItems.getRK(ModBlocks.ELM_FENCE_GATE.asItem()));
+
+        tag(ItemTags.WOODEN_DOORS)
+                .add(ModItems.getRK(ModBlocks.HESPERIDES_DOOR.asItem()))
+                .add(ModItems.getRK(ModBlocks.ELM_DOOR.asItem()));
+
+        tag(ItemTags.WOODEN_TRAPDOORS)
+                .add(ModItems.getRK(ModBlocks.HESPERIDES_TRAPDOOR.asItem()))
+                .add(ModItems.getRK(ModBlocks.ELM_TRAPDOOR.asItem()));
+
+        tag(ItemTags.WOODEN_PRESSURE_PLATES)
+                .add(ModItems.getRK(ModBlocks.HESPERIDES_PRESSURE_PLATE.asItem()))
+                .add(ModItems.getRK(ModBlocks.ELM_PRESSURE_PLATE.asItem()));
+
+        tag(ItemTags.HANGING_SIGNS)
+                .add(ModItems.getRK(ModBlocks.HESPERIDES_HANGING_SIGN.asItem()))
+                .add(ModItems.getRK(ModBlocks.HESPERIDES_WALL_HANGING_SIGN.asItem()))
+                .add(ModItems.getRK(ModBlocks.ELM_HANGING_SIGN.asItem()))
+                .add(ModItems.getRK(ModBlocks.ELM_WALL_HANGING_SIGN.asItem()));
+
+        tag(ItemTags.LEAVES)
+                .add(ModItems.getRK(ModBlocks.HESPERIDES_LEAVES.asItem()))
+                .add(ModItems.getRK(ModBlocks.ELM_LEAVES.asItem()));
+
 //========================================ЛОГС=======================================
         tag(ModTags.Items.HESPERIDES_LOGS)
                 .add(ModItems.getRK(ModBlocks.HESPERIDES_LOG.asItem()))

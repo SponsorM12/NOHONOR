@@ -24,12 +24,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import zver.nohonor.block.custom.*;
 import zver.nohonor.block.custom.arc.ArcPhantamatBlock;
-import zver.nohonor.block.custom.vault.GoldenVaultBlock;
 import zver.nohonor.block.custom.hellesteroy_block.HellesteroyBlock;
 import zver.nohonor.block.custom.lumel_block.LumelBlock;
 import zver.nohonor.block.custom.pedestal.PedestalBlock;
 import zver.nohonor.block.custom.plush.PlushBlocks;
-import zver.nohonor.block.custom.vault.VoidedVaultBlock;
+import zver.nohonor.block.custom.vault.ModVaultBlock;
 import zver.nohonor.block.custom.vivarium_block.VivariumBlock;
 import zver.nohonor.block.custom.arc.ArcCrucibleBlock;
 import zver.nohonor.fluid.ModFluids;
@@ -1051,15 +1050,16 @@ public static final Block ELM_LEAVES = register(
         "elm_leaves",
         p -> new ModLeavesBlocks(0.02f, ModParticles.ELM_LEAF, p),
         BlockBehaviour.Properties.of()
-                    .sound(SoundType.GRASS)
-                    .strength(0.2f)
-                    .randomTicks()
-                    .noOcclusion()
-                    .isSuffocating((s, g, p) -> false)
-                    .isViewBlocking((s, g, p) -> false)
-                    .ignitedByLava()
-                    .pushReaction(PushReaction.DESTROY),
-            true
+                .mapColor(MapColor.DIAMOND)
+                .sound(SoundType.GRASS)
+                .strength(0.2f)
+                .randomTicks()
+                .noOcclusion()
+                .isSuffocating((s, g, p) -> false)
+                .isViewBlocking((s, g, p) -> false)
+                .ignitedByLava()
+                .pushReaction(PushReaction.DESTROY),
+        true
     );
 
 //=================================ЛОГ ВЯЗА
@@ -1132,8 +1132,7 @@ public static final Block ELM_LEAVES = register(
 //=================================ВОРОТА ВЯЗА
     public static final Block ELM_FENCE_GATE = register(
             "elm_fence_gate",
-            properties -> new FenceGateBlock(ModWoodTypes.HESPERIDES, properties),
-            //BlockBehaviour.Properties.ofFullCopy(HESPERIDES_PLANKS),
+            properties -> new FenceGateBlock(ModWoodTypes.ELM, properties),
             BlockBehaviour.Properties.ofFullCopy(Blocks.CHERRY_FENCE_GATE)
                     .strength(2.0f, 3.0f),
             true
@@ -1178,7 +1177,7 @@ public static final Block ELM_LEAVES = register(
             properties -> new ButtonBlock(ModWoodTypes.HESPERIDES_SET_TYPE, 5, properties),
             BlockBehaviour.Properties.ofFullCopy(HESPERIDES_PLANKS)
                     .strength(0.5f)
-                    .noOcclusion()
+                    .noOcclusion() //так надо
                     .noCollision(),
             true
     );
@@ -1307,15 +1306,15 @@ public static final Block ELM_LEAVES = register(
 
 //============================================ВАУЛТ================================================
     public static final Block GOLDEN_VAULT = register(
-         "golden_vault",
-          GoldenVaultBlock::new,
-           BlockBehaviour.Properties.ofFullCopy(Blocks.VAULT),
-           true
+            "golden_vault",
+            properties -> new ModVaultBlock(ModVaultBlock.Type.GOLDEN, properties),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.VAULT),
+            true
     );
 
     public static final Block VOIDED_VAULT = register(
             "voided_vault",
-            VoidedVaultBlock::new,
+            properties -> new ModVaultBlock(ModVaultBlock.Type.VOIDED, properties),
             BlockBehaviour.Properties.ofFullCopy(Blocks.VAULT),
             true
     );

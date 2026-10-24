@@ -1,27 +1,34 @@
 package zver.nohonor.worldgen;
 
+import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SweetBerryBushBlock;
+import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
-import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.*;
 import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSize;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.*;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.*;
+import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
+import net.minecraft.world.level.levelgen.placement.CountPlacement;
+import net.minecraft.world.level.levelgen.placement.RandomOffsetPlacement;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 import zver.nohonor.NOHONOR;
 import zver.nohonor.block.ModBlocks;
+import zver.nohonor.worldgen.tree.floage_placer.InvertedPyramidFoliagePlacer;
+import zver.nohonor.worldgen.tree.trunk_placer.GreatWoodTrunkPlacer;
 
 import java.util.List;
 
@@ -36,6 +43,8 @@ public class ModConfiguredFeatures {
     public static final ResourceKey<ConfiguredFeature<?, ?>> NETHER_SHCHERBARUNE_ORE_KEY = key("nether_shcherbarune_ore_key");
     public static final ResourceKey<ConfiguredFeature<?, ?>> END_BISMUTH_ORE_KEY = key("end_bismuth_ore_key");
 
+    public static final ResourceKey<ConfiguredFeature<?, ?>> GREEN_APPLE_BERRY_BUSH_KEY = key("green_apple_berry_bush_key");
+
     public static final ResourceKey<ConfiguredFeature<?, ?>> HESPERIDES_TREE_KEY = key("hesperides_tree_key");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ELM_TREE_KEY = key("elm_tree_key");
 
@@ -45,7 +54,7 @@ public class ModConfiguredFeatures {
         RuleTest deepslateReplacebles = new TagMatchTest(BlockTags.DEEPSLATE_ORE_REPLACEABLES);
         RuleTest netherReplacebles = new TagMatchTest(BlockTags.BASE_STONE_NETHER);
         RuleTest endReplacebles = new BlockMatchTest(Blocks.END_STONE);
-
+//==================ОРЫ
         register(context, OVERWORLD_PYRITE_ORE_KEY, Feature.ORE, new OreConfiguration(
                 List.of(
                         OreConfiguration.target(stoneReplacebles, ModBlocks.PYRITE_ORE.defaultBlockState()),
@@ -89,7 +98,17 @@ public class ModConfiguredFeatures {
                 List.of(
                         OreConfiguration.target(endReplacebles, ModBlocks.END_STONE_BISMUTH_ORE.defaultBlockState())),
                 4));
-
+//=================БУШ
+        register(context, GREEN_APPLE_BERRY_BUSH_KEY, Feature.SIMPLE_RANDOM_SELECTOR,
+                new CompositeFeatureConfiguration(
+                        HolderSet.direct(PlacementUtils.inlinePlaced(
+                                Feature.SIMPLE_BLOCK,
+                                new SimpleBlockConfiguration(BlockStateProvider.simple(ModBlocks.GREEN_APPLE_BERRY_BUSH
+                                        .defaultBlockState().setValue(SweetBerryBushBlock.AGE, 3))),
+                                CountPlacement.of(32),
+                                RandomOffsetPlacement.ofTriangle(6, 3),
+                                BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE)))));
+//================ДЕРЕВЬЯ
         register(context, HESPERIDES_TREE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(ModBlocks.HESPERIDES_LOG),
                 new StraightTrunkPlacer(4, 2, 0),
@@ -105,14 +124,26 @@ public class ModConfiguredFeatures {
                 BlockStateProvider.simple(Blocks.DIRT)
         ).ignoreVines().build());
 
+        //register(context, ELM_TREE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
+        //        BlockStateProvider.simple(ModBlocks.ELM_LOG),
+        //        new StraightTrunkPlacer(6, 2, 0),
+        //        BlockStateProvider.simple(ModBlocks.ELM_LEAVES),
+        //        new FancyFoliagePlacer(ConstantInt.of(4), ConstantInt.of(0), 4),
+        //        new TwoLayersFeatureSize(1, 0, 2),
+        //        BlockStateProvider.simple(Blocks.DIRT)
+        //).ignoreVines().build());
+
+        //тест новыйх placer'ов
         register(context, ELM_TREE_KEY, Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(ModBlocks.ELM_LOG),
-                new StraightTrunkPlacer(6, 2, 0),
+                new GreatWoodTrunkPlacer(3, 3, 4),
+
                 BlockStateProvider.simple(ModBlocks.ELM_LEAVES),
-                new FancyFoliagePlacer(ConstantInt.of(4), ConstantInt.of(0), 4),
+                new InvertedPyramidFoliagePlacer(ConstantInt.of(1), ConstantInt.of(1), 3),
+
                 new TwoLayersFeatureSize(1, 0, 2),
-                BlockStateProvider.simple(Blocks.DIRT)
-        ).ignoreVines().build());
+                BlockStateProvider.simple(Blocks.DIRT)).build());
+
     }
 
     //Нужно перенести это хз в readme

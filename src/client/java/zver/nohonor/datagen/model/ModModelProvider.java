@@ -172,15 +172,17 @@ public class ModModelProvider extends FabricModelProvider {
                 hesprridesPottedMapping,
                 blockModelGenerators.modelOutput
         );
-        //blockModelGenerators.createCrossBlockWithDefaultItem(ModBlocks.ELM_SAPLING,BlockModelGenerators
-        //        .PlantType.NOT_TINTED, TextureMapping.cross(ModBlocks.ELM_SAPLING));
-        //TextureMapping elmPottedMapping = TextureMapping.pottedAzalea(ModBlocks.POTTED_ELM_SAPLING);
-        //Identifier elmPottedModel = ModelTemplates.POTTED_FLOWERING_AZALEA.create(
-        //        ModBlocks.POTTED_ELM_SAPLING,
-        //        elmPottedMapping,
-        //        blockModelGenerators.modelOutput
-        //);
-        blockModelGenerators.createPlantWithDefaultItem(ModBlocks.ELM_SAPLING, ModBlocks.POTTED_ELM_SAPLING, BlockModelGenerators.PlantType.NOT_TINTED);
+
+        blockModelGenerators.createCrossBlockWithDefaultItem(ModBlocks.ELM_SAPLING,BlockModelGenerators
+                .PlantType.NOT_TINTED, TextureMapping.cross(ModBlocks.ELM_SAPLING));
+        TextureMapping elmPottedMapping = TextureMapping.pottedAzalea(ModBlocks.POTTED_ELM_SAPLING);
+        Identifier elmPottedModel = ModelTemplates.POTTED_FLOWERING_AZALEA.create(
+                ModBlocks.POTTED_ELM_SAPLING,
+                elmPottedMapping,
+                blockModelGenerators.modelOutput
+        );
+        //метод для отрисовки блок=росток
+        //blockModelGenerators.createPlantWithDefaultItem(ModBlocks.ELM_SAPLING, ModBlocks.POTTED_ELM_SAPLING, BlockModelGenerators.PlantType.NOT_TINTED);
 
         blockModelGenerators.blockStateOutput.accept(
                 BlockModelGenerators.createSimpleBlock(
@@ -188,12 +190,12 @@ public class ModModelProvider extends FabricModelProvider {
                         plainVariant(hesperidesPottedModel)
                 )
         );
-        //blockModelGenerators.blockStateOutput.accept(
-        //        BlockModelGenerators.createSimpleBlock(
-        //                ModBlocks.POTTED_ELM_SAPLING,
-        //                plainVariant(elmPottedModel)
-        //        )
-        //);
+        blockModelGenerators.blockStateOutput.accept(
+                BlockModelGenerators.createSimpleBlock(
+                        ModBlocks.POTTED_ELM_SAPLING,
+                        plainVariant(elmPottedModel)
+                )
+        );
 
 //=============================================ГЕСПЕРИДА============================================
         blockModelGenerators.createTrivialBlock(ModBlocks.HESPERIDES_LEAVES, TexturedModel.LEAVES);

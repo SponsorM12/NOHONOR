@@ -13,7 +13,6 @@ public class ModProtocols {
 
     private static final Map<String, ProtocolRegistration> REGISTRY = new LinkedHashMap<>();
 
-
     public static final ProtocolRegistration AMBIDEXTROUS = register(new ProtocolRegistration(
             "ambidextrous", 1, () -> ModItems.PROTOCOL_NEUTRAL,
             "protocol.nohonor.ambidextrous.name", AmbidextrousProtocolEffect::new

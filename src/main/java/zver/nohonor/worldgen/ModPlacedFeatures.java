@@ -1,6 +1,7 @@
 package zver.nohonor.worldgen;
 
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.placement.OrePlacements;
@@ -8,11 +9,15 @@ import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.data.worldgen.placement.VegetationPlacements;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.levelgen.VerticalAnchor;
+import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
-import net.minecraft.world.level.levelgen.placement.HeightRangePlacement;
-import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-import net.minecraft.world.level.levelgen.placement.PlacementModifier;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.configurations.CompositeFeatureConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
+import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
+import net.minecraft.world.level.levelgen.placement.*;
 import zver.nohonor.NOHONOR;
 import zver.nohonor.block.ModBlocks;
 
@@ -29,12 +34,14 @@ public class ModPlacedFeatures {
     public static final ResourceKey<PlacedFeature> NETHER_SHCHERBARUNE_ORE_PLACED_KEY = registerKey("nether_shcherbarune_ore_placed_key");
     public static final ResourceKey<PlacedFeature> END_BISMUTH_ORE_PLACED_KEY = registerKey("end_bismuth_ore_placed_key");
 
+    public static final ResourceKey<PlacedFeature> GREEN_APPLE_BERRY_BUSH_PLACED_KEY= registerKey("apple_bush_placed_key");
+
     public static final ResourceKey<PlacedFeature> HESPERIDES_PLACED_KEY = registerKey("hesperides_placed_key");
     public static final ResourceKey<PlacedFeature> ELM_PLACED_KEY = registerKey("elm_placed_key");
 
     public static void bootstrap(BootstrapContext<PlacedFeature> context) {
         var condiguredFeatures = context.lookup(Registries.CONFIGURED_FEATURE);
-
+//========================ОРЫ
         register(context, OVERWORLD_PYRITE_ORE_PLACED_KEY, condiguredFeatures.getOrThrow(ModConfiguredFeatures.OVERWORLD_PYRITE_ORE_KEY),
                 OrePlacements.commonOrePlacement(16,
                         HeightRangePlacement.triangle(VerticalAnchor.absolute(-16), VerticalAnchor.absolute(0)))); //-8 приоритет
@@ -66,7 +73,11 @@ public class ModPlacedFeatures {
         register(context, END_BISMUTH_ORE_PLACED_KEY, condiguredFeatures.getOrThrow(ModConfiguredFeatures.END_BISMUTH_ORE_KEY),
                 OrePlacements.commonOrePlacement(4,
                         HeightRangePlacement.triangle(VerticalAnchor.absolute(-32), VerticalAnchor.absolute(16)))); //16 (-8) приоритет
+//=================БУШ
+        register(context, GREEN_APPLE_BERRY_BUSH_PLACED_KEY, condiguredFeatures.getOrThrow(ModConfiguredFeatures.GREEN_APPLE_BERRY_BUSH_KEY),
+                List.of(RarityFilter.onAverageOnceEvery(32), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE, BiomeFilter.biome()));
 
+//================ДЕРЕВЬЯ
         register(context, ELM_PLACED_KEY, condiguredFeatures.getOrThrow(ModConfiguredFeatures.ELM_TREE_KEY),
                 VegetationPlacements.treePlacement(PlacementUtils.countExtra(3,0.1f,2), //номер chance всегда должен быть рациональным
                         ModBlocks.ELM_SAPLING));

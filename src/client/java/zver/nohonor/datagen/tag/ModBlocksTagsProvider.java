@@ -331,6 +331,15 @@ public class ModBlocksTagsProvider extends FabricTagsProvider.BlockTagsProvider 
         tag(BlockTags.INSIDE_STEP_SOUND_BLOCKS)
                 .add(ModBlocks.getRK(ModBlocks.GOLDEN_PETALS));
 
+//=============================ВАУЛТ ТЕГИ=========================
+        tag(BlockTags.LAVA_POOL_STONE_CANNOT_REPLACE)
+                .add(ModBlocks.getRK(ModBlocks.GOLDEN_VAULT))
+                .add(ModBlocks.getRK(ModBlocks.VOIDED_VAULT));
+
+        tag(BlockTags.FEATURES_CANNOT_REPLACE)
+                .add(ModBlocks.getRK(ModBlocks.GOLDEN_VAULT))
+                .add(ModBlocks.getRK(ModBlocks.VOIDED_VAULT));
+
 //===============================КРОПС================================
         tag(BlockTags.CROPS)
                 .add(ModBlocks.getRK(ModBlocks.LOTUS_CROP))
@@ -414,8 +423,8 @@ public class ModBlocksTagsProvider extends FabricTagsProvider.BlockTagsProvider 
         tag(ModTags.Blocks.ELM_LOGS)
                 .add(ModBlocks.getRK(ModBlocks.ELM_LOG))
                 .add(ModBlocks.getRK(ModBlocks.ELM_WOOD))
-                .add(ModBlocks.getRK(ModBlocks.ELM_LOG))
-                .add(ModBlocks.getRK(ModBlocks.ELM_WOOD));
+                .add(ModBlocks.getRK(ModBlocks.STRIPPED_ELM_LOG))
+                .add(ModBlocks.getRK(ModBlocks.STRIPPED_ELM_WOOD));
 
 //======================ТЫ ГАРИШЬ ААААААА================================
         //я ебалай, сюда нужно добовлять только Логи бервна

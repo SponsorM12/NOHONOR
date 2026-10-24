@@ -9,9 +9,8 @@ import zver.nohonor.NOHONOR;
 import zver.nohonor.block.ModBlocks;
 import zver.nohonor.block.entity.custom.arc.ArcCrucibleBlockEntity;
 import zver.nohonor.block.entity.custom.arc.ArcPhantamatBlockEntity;
-import zver.nohonor.block.entity.custom.vault.GoldenVaultBlockEntity;
 import zver.nohonor.block.entity.custom.pedestal.PedestalBlockEntity;
-import zver.nohonor.block.entity.custom.vault.VoidedVaultBlockEntity;
+import zver.nohonor.block.entity.custom.vault.ModVaultBlockEntity;
 
 public class ModBlockEntities {
 
@@ -19,13 +18,9 @@ public class ModBlockEntities {
             Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, "pedestal_be"),
                     FabricBlockEntityTypeBuilder.create(PedestalBlockEntity::new, ModBlocks.PEDESTAL).build());
 
-    public static final BlockEntityType<GoldenVaultBlockEntity> GOLDEN_VAULT_BE =
-            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, "golden_vault_be"),
-                    FabricBlockEntityTypeBuilder.create(GoldenVaultBlockEntity::new, ModBlocks.GOLDEN_VAULT).build());
-
-    public static final BlockEntityType<VoidedVaultBlockEntity> VOIDED_VAULT_BE =
-            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, "voided_vault_be"),
-                    FabricBlockEntityTypeBuilder.create(VoidedVaultBlockEntity::new, ModBlocks.VOIDED_VAULT).build());
+    public static final BlockEntityType<ModVaultBlockEntity> VAULT_BE =
+            Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, "vault_be"),
+                    FabricBlockEntityTypeBuilder.create(ModVaultBlockEntity::new, ModBlocks.GOLDEN_VAULT, ModBlocks.VOIDED_VAULT).build());
 
     public static final BlockEntityType<ArcCrucibleBlockEntity> ARC_CRUCIBLE_BE =
             Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, "arc_crucible_be"),

@@ -190,7 +190,7 @@ public class ModLootTableModifiers {
                             .apply(SetItemCountFunction.setCount(UniformGenerator.between(2, 4))).setWeight(1).setQuality(2))
                     .add(LootItem.lootTableItem(Items.CHORUS_FRUIT)
                             .apply(SetItemCountFunction.setCount(UniformGenerator.between(6, 12))).setWeight(3).setQuality(1))
-                    .add(LootItem.lootTableItem(ModItems.BISMUTHIN)
+                    .add(LootItem.lootTableItem(ModItems.BISMUTH)
                             .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 8))).setWeight(3).setQuality(1))
                     .add(LootItem.lootTableItem(ModItems.RAW_BISMUTH)
                             .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 4))).setWeight(3).setQuality(1))

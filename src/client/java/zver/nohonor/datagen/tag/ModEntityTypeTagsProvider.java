@@ -18,9 +18,15 @@ public class ModEntityTypeTagsProvider extends FabricTagsProvider.EntityTypeTags
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+//==========================================ЛОДКИ==============================================
+        tag(EntityTypeTags.BOAT)
+                .add(ModEntityTypes.getRK(ModEntityTypes.HESPERIDES_BOAT))
+                .add(ModEntityTypes.getRK(ModEntityTypes.ELM_BOAT));
+
 //===================================СЛАБОСТЬ К ЖЕМЧУЖНОМУ СЕРЕБРУ===================================
         tag(ModTags.EntityTypes.WEAK_TO_PEARL_SILVER)
                 .addOptionalTag(EntityTypeTags.UNDEAD)
                 .add(ModEntityTypes.getRK(EntityTypes.WARDEN));
+
     }
 }

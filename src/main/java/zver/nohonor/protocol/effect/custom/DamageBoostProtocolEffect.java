@@ -1,14 +1,21 @@
 package zver.nohonor.protocol.effect.custom;
 
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import zver.nohonor.NOHONOR;
+import zver.nohonor.protocol.effect.ProtocolAttributeModifier;
 import zver.nohonor.protocol.effect.ProtocolEffect;
 import zver.nohonor.protocol.effect.ProtocolEffectEntry;
 
 import java.util.List;
 
 public class DamageBoostProtocolEffect implements ProtocolEffect {
+
+    //Тот же id, что был у syncAttackDamage
+    private static final Identifier ATTACK_DAMAGE_ID =
+            Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, "protocol_attack_damage");
 
     @Override
     public String descriptionKey() {
@@ -21,20 +28,16 @@ public class DamageBoostProtocolEffect implements ProtocolEffect {
         return 1.0f;
     }
 
+    //Как зелье Силы: +value к атрибуту ATTACK_DAMAGE.
+    //Все флаги складываются: два протокола +3 и +2 дают +5
     @Override
-    public float modifyDealtDamage(ServerPlayer attacker, LivingEntity victim, DamageSource source,
-                                   float damage, List<ProtocolEffectEntry> entries) {
-        //"Ближний бой" = удар самим игроком, а не снарядом/магией:
-        //прямая причина урона совпадает с атакующим (то же условие, что у Nosferatu)
-        if (source.getDirectEntity() != attacker) {
-            return damage;
-        }
-        //Все флаги складываются: два протокола +3 и +2 дают +5
-        float bonus = 0.0f;
+    public List<ProtocolAttributeModifier> attributeModifiers(ServerPlayer player, List<ProtocolEffectEntry> entries) {
+        double bonus = 0.0;
         for (ProtocolEffectEntry entry : entries) {
             bonus += valueOf(entry);
         }
-        return damage + bonus;
+        return List.of(new ProtocolAttributeModifier(
+                Attributes.ATTACK_DAMAGE, ATTACK_DAMAGE_ID, bonus, AttributeModifier.Operation.ADD_VALUE));
     }
 
 }

@@ -13,7 +13,6 @@ import zver.nohonor.custom_mechanics.avatar_layers.hanahaki.HanahakiVariants;
 import zver.nohonor.custom_mechanics.protocol.ProtocolManager;
 import zver.nohonor.effect.ModEffects;
 import zver.nohonor.entity.ModEntityTypes;
-import zver.nohonor.entity.boat.ModBoats;
 import zver.nohonor.entity.villager.ModVillagers;
 import zver.nohonor.fluid.ModFluids;
 import zver.nohonor.init.*;
@@ -28,6 +27,8 @@ import zver.nohonor.recipe.ModRecipes;
 import zver.nohonor.sound.ModSounds;
 import zver.nohonor.stat.ModStats;
 import zver.nohonor.worldgen.gen.ModWorldGeneration;
+import zver.nohonor.worldgen.tree.ModFoliagePlacerTypes;
+import zver.nohonor.worldgen.tree.ModTrunkPlacerTypes;
 
 public class NOHONOR implements ModInitializer {
 	public static final String MOD_ID = "nohonor";
@@ -69,7 +70,6 @@ public class NOHONOR implements ModInitializer {
 		ModEntityTypes.registerModEntityTypes();
 		ModEntityTypes.registerAttributes();
 		ModVillagers.initialize();
-		ModBoats.initialize();
 
 		ModEffects.initialize();
 
@@ -93,6 +93,8 @@ public class NOHONOR implements ModInitializer {
 		ModRecipes.initialize();
 
 		ModWorldGeneration.initialize();
+		ModTrunkPlacerTypes.initialize();
+		ModFoliagePlacerTypes.initialize();
 
 		//Класс попадает в onInitialize() явным вызовом,
 		// если у него есть либо: 1. собственные static-поля с регистрацией,

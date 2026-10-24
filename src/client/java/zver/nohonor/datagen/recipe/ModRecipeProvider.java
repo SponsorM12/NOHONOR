@@ -401,6 +401,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 woodenBoat(ModItems.HESPERIDES_BOAT, ModBlocks.HESPERIDES_PLANKS);
                 chestBoat(ModItems.HESPERIDES_CHEST_BOAT, ModBlocks.HESPERIDES_PLANKS);
 
+                /**
                 shaped(RecipeCategory.COMBAT, Items.WOODEN_SWORD)
                         .pattern("A")
                         .pattern("A")
@@ -460,7 +461,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ModBlocks.HESPERIDES_PLANKS), has(ModBlocks.HESPERIDES_PLANKS))
                         .group("hesperides")
                         .save(output);
-
+*/
                 planksFromLogs(ModBlocks.ELM_PLANKS, ModTags.Items.ELM_LOGS, 4);
 
                 woodFromLogs(ModBlocks.ELM_WOOD, ModBlocks.ELM_LOG);
@@ -514,7 +515,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 
                 woodenBoat(ModItems.ELM_BOAT, ModBlocks.ELM_PLANKS);
                 chestBoat(ModItems.ELM_CHEST_BOAT, ModBlocks.ELM_PLANKS);
-
+/**
                 shaped(RecipeCategory.COMBAT, Items.WOODEN_SWORD)
                         .pattern("A")
                         .pattern("A")
@@ -549,7 +550,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .group("elm")
                         .save(output, ResourceKey.create(Registries.RECIPE,
                                 Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID,
-                                        "wooden_picaxe_from_elm")));
+                                        "wooden_pickaxe_from_elm")));
 
                 shaped(RecipeCategory.TOOLS, Items.WOODEN_SHOVEL)
                         .pattern("A")
@@ -586,7 +587,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .save(output, ResourceKey.create(Registries.RECIPE,
                                 Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID,
                                         "wooden_hoe_from_elm")));
-
+*/
 //=====================================================ХРАМОВАЯ============================================================
                 //КАМЕНЬ
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.KHRAMOVAYA_STONE, 5)
@@ -599,6 +600,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ModItems.KHRAMOVAYA_STEEL_NUGGET), has(ModItems.KHRAMOVAYA_STEEL_NUGGET))
                         .group("khramovaya_stone")
                         .save(output);
+
                 //ТЕМНЫЙ
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.DARK_POLISHED_KHRAMOVAYA_STONE, 8)
                         .pattern("AAA")
@@ -610,6 +612,18 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(ModItems.KHRAMOVAYA_STEEL_NUGGET), has(ModItems.KHRAMOVAYA_STEEL_NUGGET))
                         .unlockedBy(getHasName(ModBlocks.KHRAMOVAYA_STONE), has(ModBlocks.KHRAMOVAYA_STONE))
                         .unlockedBy(getHasName(ModBlocks.POLISHED_KHRAMOVAYA_STONE), has(ModBlocks.POLISHED_KHRAMOVAYA_STONE))
+                        .group("khramovaya_stone")
+                        .save(output);
+
+                //ПЪЕДИСТАЛ
+                shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.PEDESTAL, 2)
+                        .pattern("AAA")
+                        .pattern(" B ")
+                        .pattern("AAA")
+                        .define('A', ModBlocks.POLISHED_KHRAMOVAYA_STONE_SLAB)
+                        .define('B', ModBlocks.POLISHED_KHRAMOVAYA_STONE)
+                        .unlockedBy(getHasName(ModItems.KHRAMOVAYA_STEEL_INGOT), has(ModItems.KHRAMOVAYA_STEEL_INGOT))
+                        .unlockedBy(getHasName(ModItems.KHRAMOVAYA_STEEL_NUGGET), has(ModItems.KHRAMOVAYA_STEEL_NUGGET))
                         .group("khramovaya_stone")
                         .save(output);
 

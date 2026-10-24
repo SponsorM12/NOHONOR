@@ -14,8 +14,13 @@
 		"custom_mechanics.item_lock.ItemLockMenuMixin",
 		"custom_mechanics.item_lock.PlayerDropUnlockMixin",
 		"custom_mechanics.protocol.PlayerProtocolContainerMixin",
+		"custom_mechanics.protocol.ServerPlayerProtocolMixin",
 
 		"custom_mechanics.protocol.effects.damage_boost.LivingEntityProtocolDamageMixin",
+		"custom_mechanics.protocol.effects.treated_as.EntityTypePredicateMixin",
+		"custom_mechanics.protocol.effects.ambidextrous.LivingEntityAttackTickerMixin",
+		"custom_mechanics.protocol.effects.ambidextrous.PlayerAmbidextrousMixin",
+		"custom_mechanics.protocol.effects.ambidextrous.ServerPlayerGameModeAmbidextrousMixin",
 
 		"tenacity.LivingEntityTenacityMixin",
 		"tenacity.PlayerTenacityMixin",

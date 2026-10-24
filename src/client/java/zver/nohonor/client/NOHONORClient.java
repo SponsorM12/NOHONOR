@@ -46,8 +46,7 @@ public class NOHONORClient implements ClientModInitializer {
 		//         \|/
 		// Эта точка входа подходит для настройки логики, специфичной для клиента, например, для рендеринга.
 		BlockEntityRenderers.register(ModBlockEntities.PEDESTAL_BE, PedestalBlockEntityRenderer::new);
-		BlockEntityRenderers.register(ModBlockEntities.GOLDEN_VAULT_BE, VaultRenderer::new);
-		BlockEntityRenderers.register(ModBlockEntities.VOIDED_VAULT_BE, VaultRenderer::new);
+		BlockEntityRenderers.register(ModBlockEntities.VAULT_BE, VaultRenderer::new);
 
 		ModParticleFactories.initialize();
 

@@ -8,14 +8,16 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.Weapon;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.Equippable;
 import zver.nohonor.NOHONOR;
 import zver.nohonor.block.ModBlocks;
-import zver.nohonor.entity.boat.ModBoats;
+import zver.nohonor.entity.ModEntityTypes;
 import zver.nohonor.fluid.ModFluids;
 import zver.nohonor.item.custom.pearl_silver.PearlSilverAxeItem;
 import zver.nohonor.item.custom.pearl_silver.PearlSilverSwordItem;
@@ -670,29 +672,21 @@ public class ModItems {
     );
 
 //============================================ИНОЕ-ДРУГОЕ==============================================
-    public static final Item HESPERIDES_BOAT = registerItem(
-            "hesperides_boat",
-            properties -> new net.minecraft.world.item.BoatItem(ModBoats.HESPERIDES_BOAT, properties),
-            new Item.Properties().stacksTo(1)
-    );
+    public static final Item HESPERIDES_BOAT = registerBoatItem(
+            "hesperides_boat", ModEntityTypes.HESPERIDES_BOAT);
 
-    public static final Item HESPERIDES_CHEST_BOAT = registerItem(
-            "hesperides_chest_boat",
-            properties -> new net.minecraft.world.item.BoatItem(ModBoats.HESPERIDES_CHEST_BOAT, properties),
-            new Item.Properties().stacksTo(1)
-    );
+    public static final Item HESPERIDES_CHEST_BOAT = registerBoatItem(
+            "hesperides_chest_boat", ModEntityTypes.HESPERIDES_CHEST_BOAT);
 
-    public static final Item ELM_BOAT = registerItem(
-            "elm_boat",
-            properties -> new net.minecraft.world.item.BoatItem(ModBoats.ELM_BOAT, properties),
-            new Item.Properties().stacksTo(1)
-    );
+    public static final Item ELM_BOAT = registerBoatItem(
+            "elm_boat", ModEntityTypes.ELM_BOAT);
 
-    public static final Item ELM_CHEST_BOAT = registerItem(
-            "elm_chest_boat",
-            properties -> new net.minecraft.world.item.BoatItem(ModBoats.ELM_CHEST_BOAT, properties),
-            new Item.Properties().stacksTo(1)
-    );
+    public static final Item ELM_CHEST_BOAT = registerBoatItem(
+            "elm_chest_boat", ModEntityTypes.ELM_CHEST_BOAT);
+
+    private static Item registerBoatItem(String name, EntityType<? extends AbstractBoat> boatType) {
+        return registerItem(name, properties -> new BoatItem(boatType, properties), new Item.Properties().stacksTo(1));
+    }
 
     public static final Item ARROW_RED = registerItem(
             "arrow_red", Item::new, new Item.Properties());
