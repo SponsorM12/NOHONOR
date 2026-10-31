@@ -16,6 +16,7 @@ import zver.nohonor.entity.villager.ModVillagerTrades;
 import zver.nohonor.sound.ModJukeboxSongs;
 import zver.nohonor.worldgen.ModConfiguredFeatures;
 import zver.nohonor.worldgen.ModPlacedFeatures;
+import zver.nohonor.worldgen.dimension.ModDimensions;
 
 public class NOHONORDataGenerator implements DataGeneratorEntrypoint {
     @Override
@@ -48,6 +49,8 @@ public class NOHONORDataGenerator implements DataGeneratorEntrypoint {
         registryBuilder.add(Registries.DAMAGE_TYPE, ModDamageTypes::bootstrap);
         registryBuilder.add(Registries.VILLAGER_TRADE, ModVillagerTrades::bootstrap);
         registryBuilder.add(Registries.TRADE_SET, ModTradeSets::bootstrap);
+        registryBuilder.add(Registries.LEVEL_STEM, ModDimensions::bootstrapStem);
+        registryBuilder.add(Registries.DIMENSION_TYPE, ModDimensions::bootstrapType);
 
     }
 }

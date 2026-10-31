@@ -13,16 +13,15 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import zver.nohonor.client.title_screen.TitleBackgrounds;
 
 @Mixin(TitleScreen.class)
 public abstract class TitleScreenRenderMixin extends Screen {
 
     private static final String EXTRACT = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V";
-    private static final Identifier BACKGROUND = Identifier.fromNamespaceAndPath("nohonor", "textures/gui/title/background.png");
+    //private static final Identifier BACKGROUND = Identifier.fromNamespaceAndPath("nohonor", "textures/gui/title/background_0.png");
     private static final Identifier LOGO       = Identifier.fromNamespaceAndPath("nohonor", "textures/gui/title/logo.png");
     private static final Identifier CORNER     = Identifier.fromNamespaceAndPath("nohonor", "textures/gui/title/corner.png");
-    private static final int BACKGROUND_NATIVE_WIDTH = 3840;
-    private static final int BACKGROUND_NATIVE_HEIGHT = 1080;
     private static final int LOGO_NATIVE_WIDTH = 1024;
     private static final int LOGO_NATIVE_HEIGHT = 256;
 
@@ -35,19 +34,21 @@ public abstract class TitleScreenRenderMixin extends Screen {
     @Redirect(method = EXTRACT, at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/gui/screens/TitleScreen;extractPanorama(Lnet/minecraft/client/gui/GuiGraphicsExtractor;F)V"))
     private void nohonor$background(TitleScreen self, GuiGraphicsExtractor graphics, float a) {
+        TitleBackgrounds.Background bg = TitleBackgrounds.session();
+
         float scale = Math.max(
-                (float) this.width / BACKGROUND_NATIVE_WIDTH,
-                (float) this.height / BACKGROUND_NATIVE_HEIGHT
+                (float) this.width / bg.width(),
+                (float) this.height / bg.height()
         );
-        int drawW = Math.round(BACKGROUND_NATIVE_WIDTH * scale);
-        int drawH = Math.round(BACKGROUND_NATIVE_HEIGHT * scale);
+        int drawW = Math.round(bg.width() * scale);
+        int drawH = Math.round(bg.height() * scale);
         int x = (this.width - drawW) / 2;
         int y = (this.height - drawH) / 2;
 
-        // textureWidth/textureHeight = drawW/drawH (не screen width/height!) — тот же трюк с UV 0..1,
-        // но теперь квад имеет пропорции самой картинки, а не пропорции окна
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, x, y, 0.0f, 0.0f, drawW, drawH, drawW, drawH);
+        graphics.blit(RenderPipelines.GUI_TEXTURED, bg.texture(), x, y, 0.0f, 0.0f, drawW, drawH, drawW, drawH);
     }
+
+
 
     @Redirect(method = EXTRACT, at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/gui/components/LogoRenderer;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IF)V"))

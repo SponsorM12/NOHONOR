@@ -26,6 +26,7 @@ import zver.nohonor.protocol.ModProtocols;
 import zver.nohonor.recipe.ModRecipes;
 import zver.nohonor.sound.ModSounds;
 import zver.nohonor.stat.ModStats;
+import zver.nohonor.worldgen.dimension.ModDimensions;
 import zver.nohonor.worldgen.gen.ModWorldGeneration;
 import zver.nohonor.worldgen.tree.ModFoliagePlacerTypes;
 import zver.nohonor.worldgen.tree.ModTrunkPlacerTypes;
