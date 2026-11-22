@@ -452,6 +452,10 @@ public class ModModelProvider extends FabricModelProvider {
 //======================================================БАКЕТ================================================
         itemModelGenerators.generateFlatItem(ModItems.ACID_BUCKET, ModelTemplates.FLAT_ITEM);
 
+//==================================================ЯЙЦА ПРИЗЫВА===============================================
+        itemModelGenerators.generateFlatItem(ModItems.GNOME_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.CAPYBARA_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
+
 //=========================================ПРОТОКОЛЫ===========================================
         itemModelGenerators.generateFlatItem(ModItems.PROTOCOL_FORM, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.PROTOCOL_NEUTRAL, ModelTemplates.FLAT_ITEM);

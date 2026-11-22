@@ -633,8 +633,50 @@ public class ModPotions {
                     true
             )));
 
-//============================================================================================================
-//===========================================ИНИЦИАЛИЗАЦИЯ РЕГИСТРАЦИЯ========================================
+    //======================================КРОВОТЕЧЕНИЕ=============================================
+    public static final Holder<Potion> BLEEDING_POTION = registerPotion("bleeding",
+            new Potion("bleeding", new MobEffectInstance(ModEffects.BLEEDING,
+                    1200,
+                    0,
+                    true,
+                    true
+            )));
+
+    public static final Holder<Potion> LONG_BLEEDING_POTION = registerPotion("long_bleeding",
+            new Potion("long_bleeding_fire", new MobEffectInstance(ModEffects.BLEEDING,
+                    2400,
+                    0,
+                    true,
+                    true
+            )));
+
+    public static final Holder<Potion> STRONG_BLEEDING_POTION = registerPotion("strong_bleeding",
+            new Potion("strong_bleeding_fire", new MobEffectInstance(ModEffects.BLEEDING,
+                    600,
+                    1,
+                    true,
+                    true
+            )));
+
+    //==========================================ИХОР=============================================
+    public static final Holder<Potion> ICHOR_POTION = registerPotion("ichor",
+            new Potion("ichor", new MobEffectInstance(ModEffects.ICHOR,
+                    1600,
+                    0,
+                    true,
+                    true
+            )));
+
+    public static final Holder<Potion> LONG_ICHOR_POTION = registerPotion("long_ichor",
+            new Potion("long_ichor", new MobEffectInstance(ModEffects.ICHOR,
+                    3600,
+                    0,
+                    true,
+                    true
+            )));
+
+//===============================================================================================================
+//===========================================ИНИЦИАЛИЗАЦИЯ РЕГИСТРАЦИЯ===========================================
     private static Holder<Potion> registerPotion(String name, Potion potion) {
         return Registry.registerForHolder(BuiltInRegistries.POTION, Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, name), potion);
     };

@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.item.ItemDisplayContext;
-import zver.nohonor.entity.custom.flying_loot.FlyingLootEntity;
+import zver.nohonor.entity.custom.FlyingLootEntity;
 
 //По образцу PedestalBlockEntityRenderer - ItemModelResolver напрямую,
 //без полноценного ItemEntity/ItemEntityRenderer (см. комментарий в FlyingLootEntity)

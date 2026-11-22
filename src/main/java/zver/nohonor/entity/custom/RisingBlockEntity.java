@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import zver.nohonor.entity.ModEntityTypes;
+import zver.nohonor.entity.ModEntities;
 
 public class RisingBlockEntity extends Entity {
 
@@ -43,7 +43,7 @@ public class RisingBlockEntity extends Entity {
     }
 
     public static RisingBlockEntity rise(Level level, BlockPos pos, BlockState state) {
-        RisingBlockEntity entity = new RisingBlockEntity(ModEntityTypes.RISING_BLOCK, level);
+        RisingBlockEntity entity = new RisingBlockEntity(ModEntities.RISING_BLOCK, level);
         entity.blockState = state;
         entity.blocksBuilding = true;
         entity.setPos(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);

@@ -67,10 +67,16 @@ public class ModEffects extends MobEffects {
             new GreekFireEffect(MobEffectCategory.HARMFUL, 0xFFFC4F));//Paris Daisy
 
     public static final Holder<MobEffect> NO_JUMP = registerMobEffect("no_jump",
-            new NoJump(MobEffectCategory.HARMFUL, 0x1AAAA7));//Light Sea Green
+            new NoJumpEffect(MobEffectCategory.HARMFUL, 0x1AAAA7));//Light Sea Green
 
     public static final Holder<MobEffect> NO_TELEPORT = registerMobEffect("no_teleport",
             new NoTeleportEffect(MobEffectCategory.HARMFUL, 0x00776B));//Pine Green
+
+    public static final Holder<MobEffect> BLEEDING = registerMobEffect("bleeding",
+            new BleedingEffect(MobEffectCategory.HARMFUL, 0xFF3F4C));//Radical Red
+
+    public static final Holder<MobEffect> ICHOR = registerMobEffect("ichor",
+            new IchorEffect(MobEffectCategory.HARMFUL, 0xFFE568));//Corn
 
     private static Holder<MobEffect> registerMobEffect(String name, MobEffect effect) {
         return Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, name), effect);

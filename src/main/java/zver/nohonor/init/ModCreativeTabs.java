@@ -325,6 +325,10 @@ public class ModCreativeTabs {
                 //==========================БАКЕТ================================
                 output.accept(ModItems.ACID_BUCKET);
 
+                //=======================ЯЙЦА ПРИЗЫВА===============================
+                output.accept(ModItems.GNOME_SPAWN_EGG);
+                output.accept(ModItems.CAPYBARA_SPAWN_EGG);
+
                 //=======================ПРОТОКОЛЫ===============================
                 output.accept(ModItems.PROTOCOL_FORM);
                 output.accept(ModItems.PROTOCOL_NEUTRAL);

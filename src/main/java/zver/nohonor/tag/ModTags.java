@@ -6,6 +6,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.trading.VillagerTrade;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluid;
 import zver.nohonor.NOHONOR;
@@ -92,6 +93,17 @@ public class ModTags {
         private static TagKey<EntityType<?>> createTag(String name) {
             return TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, name));
         };
+    }
+
+    public static class Biomes {
+
+        //Группы биомов для протоколов Forest/Desert Biome Bonus (состав - data/nohonor/tags/worldgen/biome/*.json)
+        public static final TagKey<Biome> FOREST_BIOMES = createTag("forest_biomes");
+        public static final TagKey<Biome> DESERT_BIOMES = createTag("desert_biomes");
+
+        private static TagKey<Biome> createTag(String name) {
+            return TagKey.create(Registries.BIOME, Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, name));
+        }
     }
 
     public static class Trades {

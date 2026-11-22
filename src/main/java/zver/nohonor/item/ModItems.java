@@ -17,7 +17,7 @@ import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.Equippable;
 import zver.nohonor.NOHONOR;
 import zver.nohonor.block.ModBlocks;
-import zver.nohonor.entity.ModEntityTypes;
+import zver.nohonor.entity.ModEntities;
 import zver.nohonor.fluid.ModFluids;
 import zver.nohonor.item.custom.pearl_silver.PearlSilverAxeItem;
 import zver.nohonor.item.custom.pearl_silver.PearlSilverSwordItem;
@@ -673,16 +673,16 @@ public class ModItems {
 
 //============================================ИНОЕ-ДРУГОЕ==============================================
     public static final Item HESPERIDES_BOAT = registerBoatItem(
-            "hesperides_boat", ModEntityTypes.HESPERIDES_BOAT);
+            "hesperides_boat", ModEntities.HESPERIDES_BOAT);
 
     public static final Item HESPERIDES_CHEST_BOAT = registerBoatItem(
-            "hesperides_chest_boat", ModEntityTypes.HESPERIDES_CHEST_BOAT);
+            "hesperides_chest_boat", ModEntities.HESPERIDES_CHEST_BOAT);
 
     public static final Item ELM_BOAT = registerBoatItem(
-            "elm_boat", ModEntityTypes.ELM_BOAT);
+            "elm_boat", ModEntities.ELM_BOAT);
 
     public static final Item ELM_CHEST_BOAT = registerBoatItem(
-            "elm_chest_boat", ModEntityTypes.ELM_CHEST_BOAT);
+            "elm_chest_boat", ModEntities.ELM_CHEST_BOAT);
 
     private static Item registerBoatItem(String name, EntityType<? extends AbstractBoat> boatType) {
         return registerItem(name, properties -> new BoatItem(boatType, properties), new Item.Properties().stacksTo(1));
@@ -941,15 +941,26 @@ public class ModItems {
 //================================================БАКЕТ===================================================
     public static final Item ACID_BUCKET = registerItem(
             "acid_bucket",
-            props -> new BucketItem(ModFluids.ACID_STILL, props),
+        properties -> new BucketItem(ModFluids.ACID_STILL, properties),
             new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)
 );
 
 //============================================ЯЙЦА ПРИЗЫВА================================================
     //public static final Item MINI_GOLEM_SPAWN_EGG = registerItem(
      //       SpawnEggItem::new,
-    //        new Item.Properties().spawnEgg(ModEntityTypes.GNOME)
+    //        new Item.Properties().spawnEgg(ModEntities.GNOME)
     //);
+    public static final Item GNOME_SPAWN_EGG = registerItem(
+            "gnome_spawn_egg",
+        properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.GNOME)),
+        new Item.Properties()
+    );
+
+    public static final Item CAPYBARA_SPAWN_EGG = registerItem(
+            "capybara_spawn_egg",
+            properties -> new SpawnEggItem(properties.spawnEgg(ModEntities.CAPYBARA)),
+            new Item.Properties()
+    );
 
 //=========================================ПРОТОКОЛЫ===========================================
     public static final Item PROTOCOL_FORM = registerItem(

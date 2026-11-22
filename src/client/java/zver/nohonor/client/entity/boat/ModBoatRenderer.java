@@ -10,14 +10,14 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.entity.vehicle.boat.ChestBoat;
 import zver.nohonor.NOHONOR;
-import zver.nohonor.entity.ModEntityTypes;
+import zver.nohonor.entity.ModEntities;
 
 public class ModBoatRenderer {
 
     public static void initialize() {
-        registerBoats("hesperides", ModEntityTypes.HESPERIDES_BOAT, ModEntityTypes.HESPERIDES_CHEST_BOAT);
-        registerBoats("elm", ModEntityTypes.ELM_BOAT, ModEntityTypes.ELM_CHEST_BOAT);
-        //Новая порода: 2 строки в ModEntityTypes, 2 в ModItems, 1 в initialize() рендерера.
+        registerBoats("hesperides", ModEntities.HESPERIDES_BOAT, ModEntities.HESPERIDES_CHEST_BOAT);
+        registerBoats("elm", ModEntities.ELM_BOAT, ModEntities.ELM_CHEST_BOAT);
+        //Новая порода: 2 строки в ModEntities, 2 в ModItems, 1 в initialize() рендерера.
     }
 
     private static void registerBoats(String wood, EntityType<Boat> boat, EntityType<ChestBoat> chestBoat) {

@@ -15,10 +15,13 @@ import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.network.chat.Component;
 import zver.nohonor.block.entity.ModBlockEntities;
 import zver.nohonor.client.block.entity.custom.renderer.PedestalBlockEntityRenderer;
-import zver.nohonor.client.entity.ModEntityModelLayers;
+import zver.nohonor.client.entity.ModModelLayerLocations;
 import zver.nohonor.client.entity.boat.ModBoatRenderer;
+import zver.nohonor.client.entity.custom.capybara.CapybaraModel;
+import zver.nohonor.client.entity.custom.capybara.CapybaraRenderer;
 import zver.nohonor.client.entity.custom.flying_loot.FlyingLootRenderer;
-import zver.nohonor.client.entity.custom.gnome.GnomeEntityRenderer;
+import zver.nohonor.client.entity.custom.gnome.GnomeModel;
+import zver.nohonor.client.entity.custom.gnome.GnomeRenderer;
 import zver.nohonor.client.avatar_layers.hanahaki.HanahakiModelLayers;
 import zver.nohonor.client.avatar_layers.hanahaki.model.HanahakiModel;
 import zver.nohonor.client.entity.custom.rising_block.RisingBlockRenderer;
@@ -30,8 +33,8 @@ import zver.nohonor.client.keymapping.ModKeyMappings;
 import zver.nohonor.client.menu.custom.arc_crucible.ArcCrucibleScreen;
 import zver.nohonor.client.menu.custom.arc_phantamat.ArcPhantamatScreen;
 import zver.nohonor.client.menu.custom.protocol.ProtocolScreen;
+import zver.nohonor.entity.ModEntities;
 import zver.nohonor.menu.ModMenuTypes;
-import zver.nohonor.entity.ModEntityTypes;
 import zver.nohonor.networking.packet.ModPayloadC2S;
 import zver.nohonor.networking.packet.OpenProtocolMenuC2S;
 import zver.nohonor.networking.packet.QuickStackRequestC2S;
@@ -50,18 +53,24 @@ public class NOHONORClient implements ClientModInitializer {
 
 		ModParticleFactories.initialize();
 
-		ModEntityModelLayers.initialize();
+		ModModelLayerLocations.initialize();
 		ModBoatRenderer.initialize();
-		EntityRendererRegistry.register(ModEntityTypes.RISING_BLOCK, RisingBlockRenderer::new);
+
+		EntityRendererRegistry.register(ModEntities.RISING_BLOCK, RisingBlockRenderer::new);
+		EntityRendererRegistry.register(ModEntities.FLYING_LOOT, FlyingLootRenderer::new);
+
 		ModelLayerRegistry.registerModelLayer(HanahakiModelLayers.BASE, HanahakiModel::createBaseLayer);//я не уверен что так должно быть
 		ModelLayerRegistry.registerModelLayer(ReflectionModelLayers.SHROUD, ReflectionModel::createBodyLayer);
-				EntityRenderers.register(ModEntityTypes.GNOME, GnomeEntityRenderer::new);// 			и здесь я тоже не уверен что верно сделал
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((entityType, entityRenderer, registrationHelper, context) -> {
 			if (entityRenderer instanceof AvatarRenderer playerRenderer) {
 				registrationHelper.register(new ReflectionArmorLayer<>(playerRenderer, context));
 			}
 		});
-		EntityRendererRegistry.register(ModEntityTypes.FLYING_LOOT, FlyingLootRenderer::new);
+
+		//ModelLayerRegistry.registerModelLayer находится в ModModelLayerLocations.initialize();
+		EntityRenderers.register(ModEntities.GNOME, GnomeRenderer::new);
+		EntityRenderers.register(ModEntities.CAPYBARA, CapybaraRenderer::new);
+
 
 		ModFluidRendering.initialize();
 

@@ -22,8 +22,8 @@ import java.util.Set;
 //  - Небесная кара: treatedAsTags -> #minecraft:undead (чару нужен #sensitive_to_smite = #undead);
 //  - иммунитет к утоплению (onTick: воздух всегда полный);
 //  - иммунитет к Голоду, Яду и Регенерации (allowEffect + onTick снимает уже висящие);
-//  - Мгновенное исцеление вредит, Мгновенный урон лечит: см. nohonor$undeadInvertedHealing
-//    в LivingEntityProtocolDamageMixin;
+//  - Мгновенное исцеление вредит, Мгновенный урон лечит: invertsHealAndHarm (его спрашивает миксин
+//    LivingEntityProtocolDamageMixin через ProtocolManager.invertsHealAndHarm);
 //  - горение на солнце без шлема (шлем изнашивается, как у зомби): burnInSunlight ниже.
 //
 //Каждую часть можно включить и выключить в /give через params флага (см. PARAM_* ниже).
@@ -31,6 +31,9 @@ import java.util.Set;
 //Пример (всё, кроме горения на солнце):
 //  /give @s nohonor:protocol_silence[nohonor:protocol_data={effects:[{effect:"undead",params:{sunburn:false}}]}]
 //Несколько надетых Undead складываются по ИЛИ: часть работает, если она включена хотя бы у одного из них
+//
+//Класс - основа и для Undead Lich Transformation: тот же набор "черт", но с другими значениями по умолчанию
+//(см. defaultOn) и своим снижением урона и лечения.
 public class UndeadProtocolEffect implements ProtocolEffect {
 
     public static final String PARAM_SMITE = "smite";                        //игра считает игрока нежитью (Небесная кара)
@@ -46,13 +49,18 @@ public class UndeadProtocolEffect implements ProtocolEffect {
         return "protocol.nohonor.undead.desc";
     }
 
-    //Включена ли часть у надетых Undead (по умолчанию - да)
-    private static boolean on(List<ProtocolEffectEntry> entries, String param) {
-        return ProtocolEffectEntry.anyToggle(entries, param, true);
+    //Включена ли часть, если во флаге она не задана. У Undead - все части. Undead Lich Transformation переопределяет
+    protected boolean defaultOn(String param) {
+        return true;
     }
 
-    //Для миксина isInvertedHealAndHarm: entries - флаги Undead у игрока (пусто = протокола нет -> false)
-    public static boolean invertsHealAndHarm(List<ProtocolEffectEntry> entries) {
+    //Включена ли часть у надетых флагов (хотя бы у одного)
+    protected final boolean on(List<ProtocolEffectEntry> entries, String param) {
+        return ProtocolEffectEntry.anyToggle(entries, param, defaultOn(param));
+    }
+
+    @Override
+    public boolean invertsHealAndHarm(List<ProtocolEffectEntry> entries) {
         return on(entries, PARAM_INVERTED_HEALING);
     }
 
@@ -62,7 +70,7 @@ public class UndeadProtocolEffect implements ProtocolEffect {
     }
 
     //Яд и Регенерация - как у ванильной нежити (#ignores_poison_and_regen), Голод - наше дополнение
-    private static boolean blocks(MobEffectInstance effect, List<ProtocolEffectEntry> entries) {
+    private boolean blocks(MobEffectInstance effect, List<ProtocolEffectEntry> entries) {
         return (effect.is(MobEffects.HUNGER) && on(entries, PARAM_HUNGER))
                 || (effect.is(MobEffects.POISON) && on(entries, PARAM_POISON))
                 || (effect.is(MobEffects.REGENERATION) && on(entries, PARAM_REGENERATION));

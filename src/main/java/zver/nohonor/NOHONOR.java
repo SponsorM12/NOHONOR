@@ -12,7 +12,7 @@ import zver.nohonor.block.entity.ModBlockEntities;
 import zver.nohonor.custom_mechanics.avatar_layers.hanahaki.HanahakiVariants;
 import zver.nohonor.custom_mechanics.protocol.ProtocolManager;
 import zver.nohonor.effect.ModEffects;
-import zver.nohonor.entity.ModEntityTypes;
+import zver.nohonor.entity.ModEntities;
 import zver.nohonor.entity.villager.ModVillagers;
 import zver.nohonor.fluid.ModFluids;
 import zver.nohonor.init.*;
@@ -26,7 +26,6 @@ import zver.nohonor.protocol.ModProtocols;
 import zver.nohonor.recipe.ModRecipes;
 import zver.nohonor.sound.ModSounds;
 import zver.nohonor.stat.ModStats;
-import zver.nohonor.worldgen.dimension.ModDimensions;
 import zver.nohonor.worldgen.gen.ModWorldGeneration;
 import zver.nohonor.worldgen.tree.ModFoliagePlacerTypes;
 import zver.nohonor.worldgen.tree.ModTrunkPlacerTypes;
@@ -68,8 +67,8 @@ public class NOHONOR implements ModInitializer {
 
 		ModDataComponents.initialize();
 
-		ModEntityTypes.registerModEntityTypes();
-		ModEntityTypes.registerAttributes();
+		ModEntities.registerModEntityTypes();
+		ModEntities.registerAttributes();
 		ModVillagers.initialize();
 
 		ModEffects.initialize();

@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.EnderChestBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.phys.Vec3;
-import zver.nohonor.entity.custom.flying_loot.FlyingLootEntity;
+import zver.nohonor.entity.custom.FlyingLootEntity;
 import zver.nohonor.item.ModDataComponents;
 import zver.nohonor.tag.ModTags;
 
