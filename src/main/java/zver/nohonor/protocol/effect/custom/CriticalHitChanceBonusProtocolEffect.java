@@ -1,11 +1,12 @@
 package zver.nohonor.protocol.effect.custom;
 
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
-import zver.nohonor.protocol.effect.CritVote;
-import zver.nohonor.protocol.effect.ParamSpec;
-import zver.nohonor.protocol.effect.ProtocolEffect;
-import zver.nohonor.protocol.effect.ProtocolEffectEntry;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import zver.nohonor.NOHONOR;
+import zver.nohonor.attribute.ModAttributes;
+import zver.nohonor.protocol.effect.*;
 import zver.nohonor.protocol.effect.util.CritRules;
 
 import java.util.List;
@@ -39,16 +40,15 @@ public class CriticalHitChanceBonusProtocolEffect implements ProtocolEffect {
     }
 
     @Override
-    public CritVote criticalVote(ServerPlayer attacker, Entity target, List<ProtocolEffectEntry> entries) {
-        if (!CritRules.allowedWithoutJump(attacker, target)) {
-            return CritVote.NONE;
-        }
+    public List<ProtocolAttributeModifier> attributeModifiers(ServerPlayer player, List<ProtocolEffectEntry> entries) {
+        double chance = 0.0;
         for (ProtocolEffectEntry entry : entries) {
-            if (attacker.getRandom().nextFloat() * 100.0f < entry.number(CHANCE_PERCENT)) {
-                return CritVote.FORCE;
-            }
+            chance += entry.number(CHANCE_PERCENT) / 100.0;
         }
-        return CritVote.NONE;
+        return List.of(new ProtocolAttributeModifier(
+                ModAttributes.CRITICAL_HIT_CHANCE,
+                Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, "protocol_critical_hit_chance_bonus_crit_chance"),
+                chance, AttributeModifier.Operation.ADD_VALUE));
     }
 
     @Override

@@ -25,7 +25,7 @@ import java.util.List;
 //  - всё забранное становится здоровьем владельца (не больше его максимума). Забрать нечего - эффект не спасает, дальше работают тотемы.
 //Здоровье отнимается напрямую (не уроном): броня, поглощение и иммунитеты донора не участвуют, получение лечения владельцем не множится
 //(Healing Effectiveness Bonus и Undead Lich Transformation тут не действуют - это не лечение, а перенос).
-//При спасении игрок видит анимацию тотема (пустую руку ваниль заменяет значком тотема).
+//Спасение тихое: ни анимации, ни звука тотема (своя анимация появится позже).
 //Не спасает от ударов, пробивающих неуязвимость (/kill, Пустота), и под Блоком воскрешения (NO_REVIVE) - как обычный тотем.
 //С Блоком воскрешения: immune_to_resurrection_block = да (по умолчанию) делает владельца невосприимчивым к нему вообще.
 //Это спасение тотемом не считается: Auto Totem Equip, Nearby Totem Theft, Resurrection Block On Kill / Aura,
@@ -76,7 +76,7 @@ public class TrueImmortalityProtocolEffect implements ProtocolEffect {
         }
         player.setHealth(Math.min(maxHealth, gained));
         //Анимация и звук тотема (событие 35): клиент рисует значок тотема, даже если в руках его нет
-        level.broadcastEntityEvent(player, (byte) 35);
+        //level.broadcastEntityEvent(player, (byte) 35);
         return true;
     }
 

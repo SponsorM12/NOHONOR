@@ -115,6 +115,9 @@ public class ModModelProvider extends FabricModelProvider {
         //ВАУЛТ
         createModVault(blockModelGenerators, ModBlocks.GOLDEN_VAULT);
         createModVault(blockModelGenerators, ModBlocks.VOIDED_VAULT);
+        createModVault(blockModelGenerators, ModBlocks.WEAPON_CASE_VAULT);
+        createModVault(blockModelGenerators, ModBlocks.BONE_CASE_VAULT);
+        createModVault(blockModelGenerators, ModBlocks.STAR_CASE_VAULT);
 
         //АРК
         blockModelGenerators.createFurnace(ModBlocks.ARC_CRUCIBLE, TexturedModel.ORIENTABLE);
@@ -383,6 +386,13 @@ public class ModModelProvider extends FabricModelProvider {
 //==========================================СОКРОВИЩА и ТД=====================================================
         itemModelGenerators.generateFlatItem(ModItems.GOLDEN_KEY, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.PURPLE_KEY, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.WEAPON_KEY, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.FURY_KEY, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.CALM_KEY, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.FREEDOM_KEY, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.SILENCE_KEY, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.VOICE_KEY, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.BONE_KEY, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.STAR_KEY, ModelTemplates.FLAT_ITEM);
         CustomItemModelGenerator.registerScaled2x(ModItems.SYMBOL_OF_THE_UNIVERSE, itemModelGenerators);
 

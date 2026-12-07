@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/template_vault",
+  "textures": {
+    "bottom": "nohonor:block/bone_case_vault_bottom",
+    "front": "nohonor:block/bone_case_vault_front_on",
+    "side": "nohonor:block/bone_case_vault_side_on",
+    "top": "nohonor:block/bone_case_vault_top"
+  }
+}

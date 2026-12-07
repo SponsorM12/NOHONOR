@@ -11,6 +11,8 @@
 
 		"effect.disarm.MinecraftDisarmMixin",
 
+		"hud.HudIchorHeartsMixin",
+
 		"title_screen.TitleScreenLayoutMixin",
 		"title_screen.TitleScreenRenderMixin",
 
@@ -19,6 +21,8 @@
 		"avatar_layers.AvatarCustomLayersMixin",
 		"avatar_layers.custom.reflection.ReflectionAvatarRendererMixin",
 		"avatar_layers.custom.reflection.ReflectionRenderStateMixin",
+		"avatar_layers.custom.bomb.BombAvatarRendererMixin",
+		"avatar_layers.custom.bomb.BombRenderStateMixin",
 		"avatar_layers.custom.hanahaki.AvatarRendererMixin",
 		"avatar_layers.custom.hanahaki.AvatarRenderStateMixin"
 

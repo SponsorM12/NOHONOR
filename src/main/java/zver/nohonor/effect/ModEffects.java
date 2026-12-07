@@ -8,6 +8,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffects;
 import zver.nohonor.NOHONOR;
+import zver.nohonor.custom_mechanics.avatar_layers.bomb.BombSync;
 import zver.nohonor.effect.custom.*;
 
 public class ModEffects extends MobEffects {
@@ -40,7 +41,7 @@ public class ModEffects extends MobEffects {
             new CurseEffect(MobEffectCategory.HARMFUL, 0x393939));//Eclipse
 
     public static final Holder<MobEffect> NO_FLY_WEATHER = registerMobEffect("no_fly_weather",
-            new NoFlyWeatherEffect(MobEffectCategory.HARMFUL, 0xC29A9B));//Careys Pink
+            new NoFlyWeatherEffect(MobEffectCategory.HARMFUL, 0xC29A9B));//Chris Pine
 
     public static final Holder<MobEffect> DISARM = registerMobEffect("disarm",
             new DisarmEffect(MobEffectCategory.HARMFUL, 0x444444));//Charcoal
@@ -78,12 +79,21 @@ public class ModEffects extends MobEffects {
     public static final Holder<MobEffect> ICHOR = registerMobEffect("ichor",
             new IchorEffect(MobEffectCategory.HARMFUL, 0xFFE568));//Corn
 
+    public static final Holder<MobEffect> OBLIVION = registerMobEffect("oblivion",
+            new OblivionEffect(MobEffectCategory.HARMFUL, 0x9211F9));//Blue Violet
+
+    public static final Holder<MobEffect> BOMB = registerMobEffect("bomb",
+            new BombEffect(MobEffectCategory.HARMFUL, 0x14141C));//Black Russian
+
     private static Holder<MobEffect> registerMobEffect(String name, MobEffect effect) {
         return Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, name), effect);
     }
 
     public static void initialize() {
         NOHONOR.LOGGER.info("Registering Effects for " + NOHONOR.MOD_ID);
+
+        BombSync.initialize();
+
     }
 
 }

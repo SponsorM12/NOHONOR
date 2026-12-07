@@ -85,9 +85,9 @@ public class ModProtocols {
             "protocol.nohonor.fragility_on_critical_hit.name", FragilityOnCriticalHitProtocolEffect::new
     ));
 
-    public static final ProtocolRegistration OGRE = register(new ProtocolRegistration(
-            "ogre", 1, () -> ModItems.PROTOCOL_FURY,
-            "protocol.nohonor.ogre.name", OgreProtocolEffect::new
+    public static final ProtocolRegistration SIZR_AND_REACH_INCREASE = register(new ProtocolRegistration(
+            "size_and_reach_increase", 1, () -> ModItems.PROTOCOL_FURY,
+            "protocol.nohonor.size_and_reach_increase.name", SizeAndReachIncreaseProtocolEffect::new
     ));
 
     public static final ProtocolRegistration PERMANENT_STRENGTH = register(new ProtocolRegistration(
@@ -288,11 +288,6 @@ public class ModProtocols {
             "protocol.nohonor.step_height_bonus.name", StepHeightBonusProtocolEffect::new
     ));
 
-    public static final ProtocolRegistration AIRBORNE_CRITICAL_HITS = register(new ProtocolRegistration(
-            "airborne_critical_hits", 2, () -> ModItems.PROTOCOL_FREEDOM,
-            "protocol.nohonor.airborne_critical_hits.name", AirborneCriticalHitsProtocolEffect::new
-    ));
-
     public static final ProtocolRegistration AMBIDEXTROUS = register(new ProtocolRegistration(
             "ambidextrous", 2, () -> ModItems.PROTOCOL_FREEDOM,
             "protocol.nohonor.ambidextrous.name", AmbidextrousProtocolEffect::new
@@ -311,6 +306,11 @@ public class ModProtocols {
     public static final ProtocolRegistration SMALL_BODY_BONUS = register(new ProtocolRegistration(
             "small_body_bonus", 2, () -> ModItems.PROTOCOL_FREEDOM,
             "protocol.nohonor.small_body_bonus.name", SmallBodyBonusProtocolEffect::new
+    ));
+
+    public static final ProtocolRegistration AIRBORNE_CRITICAL_HITS = register(new ProtocolRegistration(
+            "airborne_critical_hits", 3, () -> ModItems.PROTOCOL_FREEDOM,
+            "protocol.nohonor.airborne_critical_hits.name", AirborneCriticalHitsProtocolEffect::new
     ));
 
 //==============================================ГОЛОС===================================================
@@ -418,6 +418,21 @@ public class ModProtocols {
     public static final ProtocolRegistration TRUE_IMMORTALITY = register(new ProtocolRegistration(
             "true_immortality", 3, () -> ModItems.PROTOCOL_SILENCE,
             "protocol.nohonor.true_immortality.name", TrueImmortalityProtocolEffect::new
+    ));
+
+    public static final ProtocolRegistration GUARANTEED_CRITICAL_HIT = register(new ProtocolRegistration(
+            "guaranteed_critical_hit", 1, () -> ModItems.PROTOCOL_NEUTRAL,
+            "protocol.nohonor.guaranteed_critical_hit.name", GuaranteedCriticalHitProtocolEffect::new
+    ));
+
+    public static final ProtocolRegistration CRITICAL_OVERFLOW_TO_DAMAGE = register(new ProtocolRegistration(
+            "critical_overflow_to_damage", 1, () -> ModItems.PROTOCOL_NEUTRAL,
+            "protocol.nohonor.critical_overflow_to_damage.name", CriticalOverflowToDamageProtocolEffect::new
+    ));
+
+    public static final ProtocolRegistration DOUBLED_CRIT_CHANCE_REDUCED_CRIT_DAMAGE = register(new ProtocolRegistration(
+            "doubled_crit_chance_reduced_crit_damage", 1, () -> ModItems.PROTOCOL_NEUTRAL,
+            "protocol.nohonor.doubled_crit_chance_reduced_crit_damage.name", DoubledCritChanceReducedCritDamageProtocolEffect::new
     ));
 
     private static ProtocolRegistration register(ProtocolRegistration registration) {

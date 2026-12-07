@@ -11,6 +11,7 @@ import zver.nohonor.protocol.ModProtocols;
 import zver.nohonor.protocol.ProtocolData;
 import zver.nohonor.protocol.ProtocolRegistration;
 import zver.nohonor.protocol.effect.ProtocolEffectEntry;
+import zver.nohonor.utilit.TooltipHelper;
 
 import java.util.function.Consumer;
 
@@ -52,7 +53,7 @@ public class ProtocolItem extends Item {
             if (registration == null) {
                 continue; //неизвестный/устаревший id - молча пропускаем, не валим тултип целиком
             }
-            tooltip.accept(Component.translatable(registration.effect().get().descriptionKey()));
+            TooltipHelper.appendLines(registration.effect().get().descriptionKey(), tooltip);
         }
     }
 

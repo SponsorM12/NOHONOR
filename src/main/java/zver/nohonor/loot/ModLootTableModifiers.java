@@ -170,6 +170,8 @@ public class ModLootTableModifiers {
 
             LootPool.Builder rarePool = LootPool.lootPool()
                     .setRolls(ConstantValue.exactly(1))
+                    .add(LootItem.lootTableItem(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE)
+                            .when(LootItemRandomChanceCondition.randomChance(0.1f)))
                     .add(LootItem.lootTableItem(ModItems.PEARL_TITAN)
                             .when(LootItemRandomChanceCondition.randomChance(0.04f)));
 
@@ -254,5 +256,35 @@ public class ModLootTableModifiers {
             builder.pool(poolBuilder.build());
         }
     }
+/*
+как не добавлять, а убирать лут
 
+Способ А — переопределить таблицу JSON-файлом (так сделано в пакете)
+
+1. **Найди ванильный файл.** Таблицы лежат в `data/minecraft/loot_table/...` внутри ванильного jar (в IntelliJ: External Libraries → `minecraft-...-merged...jar`) или на GitHub в репозитории `misode/mcmeta`, ветка `data`, путь вида `data/minecraft/loot_table/entities/iron_golem.json`.
+            2. **Скопируй файл в мод по тому же пути:** `src/main/resources/data/minecraft/loot_table/<тот же путь>.json`. Папка называется `loot_table` (в единственном числе — так с 1.21; `loot_tables` не сработает).
+            3. **Убери нужное.** Файл мода **заменяет** ванильную таблицу целиком (данные мода идут поверх ванили), поэтому файл должен быть полным, не «куском». Внутри:
+            - предмет, который лежит один в своём пуле (`pools` → `{ "rolls": ..., "entries": [...] }`), убирается удалением всего пула;
+   - предмет в пуле, где есть и другие, убирается удалением только его записи из `entries`;
+   - пул вида `[{"type": "minecraft:empty", "weight": 9}, {предмет}]` — это «шанс 1 из 10»: если убираешь предмет, убирай пул целиком;
+   - нельзя оставлять пул с пустым `entries` и запятую после последнего элемента.
+4. **Проверь:** `Ctrl+Shift+F` по имени предмета в папке `loot_table` — не должно быть; в игре — `/loot give @s loot <таблица>` несколько раз.
+
+    Применяется без пересоздания мира: лут бросается в момент смерти моба или вскрытия сундука.
+
+Способ Б — в коде (событие Fabric)
+
+- `LootTableEvents.MODIFY` (Fabric Loot API v3) умеет только **добавлять** (новые пулы, записи, условия, функции) — убрать пул или запись им нельзя; `LootTableEvents.REPLACE` подменяет таблицу целиком (в коде её пришлось бы собирать заново).
+            - Для «этот предмет не выпадает нигде» есть `LootTableEvents.MODIFY_DROPS`: вызывается после броска таблицы со списком выпавшего. Пример (**в сборке не проверял**, сигнатура сверена с исходниками Fabric API в твоём репозитории):
+
+            ```java
+LootTableEvents.MODIFY_DROPS.register((holder, context, drops) -> drops.removeIf(stack -> stack.is(Items.ELYTRA)));
+```
+
+    Он режет предмет **во всех** таблицах сразу (таблица доступна через `holder` — можно фильтровать). Для точечных случаев вроде твоих четырёх удобнее способ А.
+
+Особый случай: Элитра в рамке Корабля Энда
+
+    Это не таблица лута: рамку создаёт код генерации по метке `Elytra` в файле `data/minecraft/structure/end_city/ship_without_elytra.nbt`. Файл бинарный (сжатый NBT), в JSON его не правишь — в пакете лежит копия без этой метки (рамки нет вообще). Если захочешь рамку, но с другим предметом, — скажи: метка и код переопределяются отдельно.
+*/
 }

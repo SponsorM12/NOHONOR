@@ -17,6 +17,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import zver.nohonor.NOHONOR;
+import zver.nohonor.attribute.ModAttributes;
+import zver.nohonor.effect.ModEffects;
 import zver.nohonor.item.ModDataComponents;
 import zver.nohonor.protocol.ModProtocols;
 import zver.nohonor.protocol.ProtocolData;
@@ -92,7 +94,15 @@ public final class ProtocolManager {
     //Неизвестные id (удалённый эффект) и пустые слоты молча пропускаются
     private static Map<String, List<ProtocolEffectEntry>> collectActive(Player player) {
         Map<String, List<ProtocolEffectEntry>> result = new LinkedHashMap<>();
-        for (ItemStack stack : ((ProtocolContainerAccess) player).getItems()) {
+        //Забвение (ModEffects.OBLIVION): пассивные протоколы выключены, работает только Core. Протоколы читаются только здесь,
+        //поэтому ни хук, ни атрибут, ни иммунитет, ни покадровая логика забытого протокола уже не видят. Снимется эффект - всё вернётся само
+        boolean oblivion = player.hasEffect(ModEffects.OBLIVION);
+        NonNullList<ItemStack> slots = ((ProtocolContainerAccess) player).getItems();
+        for (int slot = 0; slot < slots.size(); slot++) {
+            if (oblivion && slot != ProtocolContainerAccess.CORE_SLOT_INDEX) {
+                continue;
+            }
+            ItemStack stack = slots.get(slot);
             if (stack.isEmpty()) {
                 continue;
             }
@@ -422,7 +432,13 @@ public static float modifyDealtDamage(ServerPlayer attacker, LivingEntity victim
         if (deny) {
             return false;
         }
-        return vanilla || force;
+        if (vanilla || force) {
+            return true;
+        }
+        //АТРИБУТ: критический шанс. Бросается только если ни ваниль, ни протоколы крит не дали
+        //(и запрет крита выше уже отработал). Значение - доля вероятности: 1.0 = 100%.
+        double chance = attacker.getAttributeValue(ModAttributes.CRITICAL_HIT_CHANCE);
+        return chance > 0.0 && attacker.getRandom().nextDouble() < chance;
     }
 
     //Вызывается из PlayerAttackChargeMixin, когда ваниль умножает урон критического удара на 1.5:

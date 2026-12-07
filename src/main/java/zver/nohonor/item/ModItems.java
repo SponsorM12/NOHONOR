@@ -543,6 +543,48 @@ public class ModItems {
             new Item.Properties()
     );
 
+    public static final Item WEAPON_KEY = registerItem("weapon_key",
+            props -> new ModTooltipItems(PICASSO, props),
+            new Item.Properties()
+                    .fireResistant()
+    );
+
+    public static final Item FURY_KEY = registerItem("fury_key",
+            props -> new ModTooltipItems(MANDY, props),
+            new Item.Properties()
+                    .fireResistant()
+    );
+
+    public static final Item CALM_KEY = registerItem("calm_key",
+            props -> new ModTooltipItems(PICTON_BLUE, props),
+            new Item.Properties()
+                    .fireResistant()
+    );
+
+    public static final Item FREEDOM_KEY = registerItem("freedom_key",
+            props -> new ModTooltipItems(TUMBLEWEED, props),
+            new Item.Properties()
+                    .fireResistant()
+    );
+
+    public static final Item SILENCE_KEY = registerItem("silence_key",
+            props -> new ModTooltipItems(MEDIUM_ORCHID, props),
+            new Item.Properties()
+                    .fireResistant()
+    );
+
+    public static final Item VOICE_KEY = registerItem("voice_key",
+            props -> new ModTooltipItems(CLASSIC_ROSE, props),
+            new Item.Properties()
+                    .fireResistant()
+    );
+
+    public static final Item BONE_KEY = registerItem("bone_key",
+            props -> new ModTooltipItems(HAVELOCK_BLUE, props),
+            new Item.Properties()
+                    .fireResistant()
+    );
+
     public static final Item STAR_KEY = registerItem("star_key",
             props -> new ModTooltipItems(PERANO, props),
             new Item.Properties()

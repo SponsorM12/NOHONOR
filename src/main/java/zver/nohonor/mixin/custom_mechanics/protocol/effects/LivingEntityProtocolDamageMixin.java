@@ -13,6 +13,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import zver.nohonor.custom_mechanics.protocol.ProtocolManager;
+import zver.nohonor.effect.custom.BleedingEffect;
 import zver.nohonor.protocol.ModProtocols;
 import zver.nohonor.protocol.effect.util.AttackContext;
 
@@ -149,9 +150,10 @@ public abstract class LivingEntityProtocolDamageMixin {
     @ModifyVariable(method = "heal", at = @At("HEAD"), argsOnly = true)
     private float nohonor$protocolHealing(float amount) {
         if (amount > 0.0f && (Object) this instanceof ServerPlayer player) {
-            return ProtocolManager.modifyHealing(player, amount);
+            amount = ProtocolManager.modifyHealing(player, amount);
         }
-        return amount;
+        //Кровотечение (ModEffects.BLEEDING) режет лечение у ЛЮБОГО существа и всегда ПОСЛЕ множителей протоколов
+        return BleedingEffect.reduceHealing((LivingEntity) (Object) this, amount);
     }
 
     //ПРОТОКОЛЫ: добавка к отбрасыванию критического удара (ProtocolEffect.criticalKnockback). getKnockback - то, что ваниль

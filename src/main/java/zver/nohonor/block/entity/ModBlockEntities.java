@@ -20,7 +20,7 @@ public class ModBlockEntities {
 
     public static final BlockEntityType<ModVaultBlockEntity> VAULT_BE =
             Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, "vault_be"),
-                    FabricBlockEntityTypeBuilder.create(ModVaultBlockEntity::new, ModBlocks.GOLDEN_VAULT, ModBlocks.VOIDED_VAULT).build());
+                    FabricBlockEntityTypeBuilder.create(ModVaultBlockEntity::new, ModBlocks.GOLDEN_VAULT, ModBlocks.VOIDED_VAULT, ModBlocks.WEAPON_CASE_VAULT, ModBlocks.BONE_CASE_VAULT, ModBlocks.STAR_CASE_VAULT).build());
 
     public static final BlockEntityType<ArcCrucibleBlockEntity> ARC_CRUCIBLE_BE =
             Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, "arc_crucible_be"),

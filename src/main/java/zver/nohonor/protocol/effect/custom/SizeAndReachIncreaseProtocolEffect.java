@@ -22,7 +22,7 @@ import java.util.List;
 //  reach_bonus_percent      - дальность ударов и блоков, %. По умолчанию 12.5
 //Сила флага (value, по умолчанию 1.0) по-прежнему умножает ВСЕ три бонуса сразу: value 2 = вдвое больше всего.
 //Пример: /give @s nohonor:protocol_calm[nohonor:protocol_data={effects:[{effect:"ogre",params:{scale_bonus_percent:50f,reach_bonus_percent:0f}}]}]
-public class OgreProtocolEffect implements ProtocolEffect {
+public class SizeAndReachIncreaseProtocolEffect implements ProtocolEffect {
 
     public static final ParamSpec SCALE_BONUS_PERCENT = ParamSpec.number("scale_bonus_percent", 25.0f, -90.0f, 1500.0f);
     public static final ParamSpec MAX_HEALTH_BONUS_PERCENT = ParamSpec.number("max_health_bonus_percent", 10.0f, -99.0f, 10000.0f);
@@ -35,7 +35,7 @@ public class OgreProtocolEffect implements ProtocolEffect {
 
     @Override
     public String descriptionKey() {
-        return "protocol.nohonor.ogre.desc";
+        return "protocol.nohonor.size_and_reach_increase.desc";
     }
 
     @Override

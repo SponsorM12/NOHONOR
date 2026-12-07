@@ -29,7 +29,7 @@ public abstract class TitleScreenLayoutMixin extends Screen {
 
     @Shadow
     private @Nullable FriendsButton friends;
-    @Shadow private @Nullable RealmsNotificationsScreen realmsNotificationsScreen;
+    //@Shadow private @Nullable RealmsNotificationsScreen realmsNotificationsScreen;
 
     private TitleScreenLayoutMixin(Component title) { super(title); }
 
@@ -115,8 +115,11 @@ public abstract class TitleScreenLayoutMixin extends Screen {
         // left + 44 - X третьей иконки. 44 = 22 * 2 (тот же шаг между иконками, что и у второй).
         access.setPosition(left - 111 + 44 + 30, iconY);
 
-        this.realmsNotificationsScreen = new RealmsNotificationsScreen();
-        this.realmsNotificationsScreen.init(this.width, this.height);
+        //Уведомления Realms (зелёный значок «пробная версия», газета «новости», конверт «приглашения») не показываем:
+        //поле realmsNotificationsScreen остаётся пустым (null), а ванильный TitleScreen с пустым полем эти значки просто не рисует.
+        //Сама кнопка Realms («menu.online») выше работает как раньше
+        //this.realmsNotificationsScreen = new RealmsNotificationsScreen();
+        //this.realmsNotificationsScreen.init(this.width, this.height);
 
         ci.cancel();
     }

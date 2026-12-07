@@ -9,6 +9,9 @@
 		"vanilla_mechanics.vault.VaultServerDataMixin",
 		"vanilla_mechanics.vault.VaultBlockEntityMixin",
 		"vanilla_mechanics.vault.VaultBlockServerMixin",
+		"vanilla_mechanics.end_city.EndCityPieceBookMixin",
+
+		"attribute.LivingEntityCriticalChanceMixin",
 
 		"custom_mechanics.item_lock.AbstractContainerMenuMoveStackLockMixin",
 		"custom_mechanics.item_lock.ItemLockMenuMixin",
@@ -44,6 +47,7 @@
 		"effect.reflection.EntityReflectionDeflectMixin",
 		"effect.reflection.LivingEntityReflectionMixin",
 		"effect.reflection.PlayerReflectionMixin",
+		"effect.bomb.PlayerBombMixin",
 		"effect.greekfire.GreekFireExtinguishMixin",
 		"effect.greekfire.GreekFireDamageMixin",
 		"effect.no_jump.LivingEntityNoJumpMixin",

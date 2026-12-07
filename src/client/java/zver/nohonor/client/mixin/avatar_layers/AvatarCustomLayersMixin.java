@@ -6,6 +6,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import zver.nohonor.client.avatar_layers.bomb.BombLayer;
 import zver.nohonor.client.avatar_layers.hanahaki.HanahakiFeatureRenderer;
 import zver.nohonor.client.mixin.LivingEntityRendererAccessor;
 import zver.nohonor.client.avatar_layers.reflection.ReflectionArmorLayer;
@@ -23,6 +24,7 @@ public abstract class AvatarCustomLayersMixin {
 
         accessor.nohonor$addLayer(new HanahakiFeatureRenderer(self, context));
         accessor.nohonor$addLayer(new ReflectionArmorLayer<>(self, context));
+        accessor.nohonor$addLayer(new BombLayer(self, context));
         //Новый слой — одна строка здесь
     }
 

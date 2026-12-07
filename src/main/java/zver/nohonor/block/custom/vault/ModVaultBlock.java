@@ -4,8 +4,11 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.VaultBlock;
@@ -17,6 +20,7 @@ import net.minecraft.world.level.block.entity.vault.VaultConfig;
 import net.minecraft.world.level.block.entity.vault.VaultServerData;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
+import zver.nohonor.NOHONOR;
 import zver.nohonor.block.entity.ModBlockEntities;
 import zver.nohonor.block.entity.custom.vault.ModVaultBlockEntity;
 import zver.nohonor.item.ModItems;
@@ -75,14 +79,30 @@ public class ModVaultBlock extends VaultBlock {
         }
     }
 
-    /** Тип вольта: всё, чем golden отличается от voided, живёт здесь. */
+    /** Ключ вольта по id предмета (nohonor:<path>): имя поля в ModItems знать не нужно. Нет такого предмета - понятная ошибка, а не молчаливый «не тот» ключ. */
+    private static ItemStack keyByRegistryId(String path) {
+        Identifier id = Identifier.fromNamespaceAndPath(NOHONOR.MOD_ID, path);
+        Item item = BuiltInRegistries.ITEM.getOptional(id)
+                .orElseThrow(() -> new IllegalStateException("Ключ вольта " + id + " не найден в реестре предметов"));
+        return new ItemStack(item);
+    }
+
     public enum Type implements StringRepresentable {
         GOLDEN("golden", () -> new VaultConfig(
                 ModLootTables.GOLDEN_VAULT_REWARD, 4.0, 4.5,
                 new ItemStack(ModItems.GOLDEN_KEY), Optional.empty())),
         VOIDED("voided", () -> new VaultConfig(
                 ModLootTables.VOIDED_VAULT_REWARD, 4.0, 4.5,
-                new ItemStack(ModItems.PURPLE_KEY), Optional.empty()));
+                new ItemStack(ModItems.PURPLE_KEY), Optional.empty())),
+        WEAPON_CASE("weapon_case", () -> new VaultConfig(
+                ModLootTables.WEAPON_CASE_VAULT_REWARD, 4.0, 4.5,
+                keyByRegistryId("weapon_key"), Optional.empty())),
+        BONE_CASE("bone_case", () -> new VaultConfig(
+                ModLootTables.BONE_CASE_VAULT_REWARD, 4.0, 4.5,
+                keyByRegistryId("bone_key"), Optional.empty())),
+        STAR_CASE("star_case", () -> new VaultConfig(
+                ModLootTables.STAR_CASE_VAULT_REWARD, 4.0, 4.5,
+                keyByRegistryId("star_key"), Optional.empty()));
 
         public static final Codec<Type> CODEC = StringRepresentable.fromEnum(Type::values);
 

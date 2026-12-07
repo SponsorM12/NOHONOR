@@ -675,6 +675,48 @@ public class ModPotions {
                     true
             )));
 
+    //====================================ЗАБВЕНИЕ ОБЛИВИОН===========================================
+    public static final Holder<Potion> OBLIVION_POTION = registerPotion("oblivion",
+            new Potion("oblivion", new MobEffectInstance(ModEffects.OBLIVION,
+                    1000,
+                    0,
+                    true,
+                    true
+            )));
+
+    public static final Holder<Potion> LONG_OBLIVION_POTION = registerPotion("long_oblivion",
+            new Potion("long_oblivion", new MobEffectInstance(ModEffects.OBLIVION,
+                    2000,
+                    0,
+                    true,
+                    true
+            )));
+
+    //========================================БОМБА============================================
+    public static final Holder<Potion> BOMB_POTION = registerPotion("bomb",
+            new Potion("bomb", new MobEffectInstance(ModEffects.BOMB,
+                    800,
+                    0,
+                    true,
+                    true
+            )));
+
+    public static final Holder<Potion> SHORT_BOMB_POTION = registerPotion("long_bomb",
+            new Potion("short_bomb", new MobEffectInstance(ModEffects.BOMB,
+                    400,
+                    0,
+                    true,
+                    true
+            )));
+
+    public static final Holder<Potion> STRONG_BOMB_POTION = registerPotion("strong_bomb",
+            new Potion("strong_bomb", new MobEffectInstance(ModEffects.BOMB,
+                    1600,
+                    1,
+                    true,
+                    true
+            )));
+
 //===============================================================================================================
 //===========================================ИНИЦИАЛИЗАЦИЯ РЕГИСТРАЦИЯ===========================================
     private static Holder<Potion> registerPotion(String name, Potion potion) {

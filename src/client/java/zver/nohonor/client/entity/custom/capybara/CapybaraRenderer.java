@@ -25,7 +25,8 @@ public class CapybaraRenderer extends MobRenderer<CapybaraEntity, CapybaraRender
 
     @Override
     public Identifier getTextureLocation(CapybaraRenderState state) {
-        return VARIANT_TO_TEXTURE.get(state.variant); // Identifier.fromNamespaceAndPath(TutorialMod.MOD_ID, "textures/entity/capybara/capybara.png");
+        //return VARIANT_TO_TEXTURE.get(state.variant); // Identifier.fromNamespaceAndPath(TutorialMod.MOD_ID, "textures/entity/capybara/capybara.png");
+        return VARIANT_TO_TEXTURE.getOrDefault(state.variant, VARIANT_TO_TEXTURE.get(CapybaraVariant.BROWN));
     }
 
     @Override

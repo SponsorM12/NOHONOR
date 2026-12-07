@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:vault",
+  "pools": [
+    {
+      "rolls": 3,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "nohonor:protocol_neutral",
+          "weight": 246,
+          "functions": [
+            {
+              "function": "nohonor:random_protocol",
+              "stars": 2,
+              "elements": ["nohonor:protocol_fury", "nohonor:protocol_calm", "nohonor:protocol_freedom", "nohonor:protocol_silence", "nohonor:protocol_voice"]
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "nohonor:protocol_neutral",
+          "weight": 28,
+          "functions": [
+            {
+              "function": "nohonor:random_protocol",
+              "stars": 3,
+              "elements": ["nohonor:protocol_fury", "nohonor:protocol_calm", "nohonor:protocol_freedom", "nohonor:protocol_silence", "nohonor:protocol_voice"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

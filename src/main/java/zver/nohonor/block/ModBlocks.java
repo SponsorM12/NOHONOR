@@ -1319,6 +1319,27 @@ public static final Block ELM_LEAVES = register(
             true
     );
 
+    public static final Block WEAPON_CASE_VAULT = register(
+            "weapon_case_vault",
+            properties -> new ModVaultBlock(ModVaultBlock.Type.WEAPON_CASE, properties),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.VAULT),
+            true
+    );
+
+    public static final Block BONE_CASE_VAULT = register(
+            "bone_case_vault",
+            properties -> new ModVaultBlock(ModVaultBlock.Type.BONE_CASE, properties),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.VAULT),
+            true
+    );
+
+    public static final Block STAR_CASE_VAULT = register(
+            "star_case_vault",
+            properties -> new ModVaultBlock(ModVaultBlock.Type.STAR_CASE, properties),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.VAULT),
+            true
+    );
+
 //==============================================================================================================
 //========================================КАСТОМНЫЕ СТАНКИ======================================================
 //=============================================================================================================
@@ -1675,6 +1696,9 @@ public static final Block ELM_LEAVES = register(
         BlockEntityTypes.SHELF.addValidBlock(ELM_SHELF);
         BlockEntityTypes.VAULT.addValidBlock(GOLDEN_VAULT);
         BlockEntityTypes.VAULT.addValidBlock(VOIDED_VAULT);
+        BlockEntityTypes.VAULT.addValidBlock(WEAPON_CASE_VAULT);
+        BlockEntityTypes.VAULT.addValidBlock(BONE_CASE_VAULT);
+        BlockEntityTypes.VAULT.addValidBlock(STAR_CASE_VAULT);
 
 
         NOHONOR.LOGGER.info("Registering Mod Blocks for " + NOHONOR.MOD_ID);

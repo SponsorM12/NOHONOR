@@ -334,11 +334,17 @@ public class ModBlocksTagsProvider extends FabricTagsProvider.BlockTagsProvider 
 //=============================ВАУЛТ ТЕГИ=========================
         tag(BlockTags.LAVA_POOL_STONE_CANNOT_REPLACE)
                 .add(ModBlocks.getRK(ModBlocks.GOLDEN_VAULT))
-                .add(ModBlocks.getRK(ModBlocks.VOIDED_VAULT));
+                .add(ModBlocks.getRK(ModBlocks.VOIDED_VAULT))
+                .add(ModBlocks.getRK(ModBlocks.WEAPON_CASE_VAULT))
+                .add(ModBlocks.getRK(ModBlocks.BONE_CASE_VAULT))
+                .add(ModBlocks.getRK(ModBlocks.STAR_CASE_VAULT));
 
         tag(BlockTags.FEATURES_CANNOT_REPLACE)
                 .add(ModBlocks.getRK(ModBlocks.GOLDEN_VAULT))
-                .add(ModBlocks.getRK(ModBlocks.VOIDED_VAULT));
+                .add(ModBlocks.getRK(ModBlocks.VOIDED_VAULT))
+                .add(ModBlocks.getRK(ModBlocks.WEAPON_CASE_VAULT))
+                .add(ModBlocks.getRK(ModBlocks.BONE_CASE_VAULT))
+                .add(ModBlocks.getRK(ModBlocks.STAR_CASE_VAULT));
 
 //===============================КРОПС================================
         tag(BlockTags.CROPS)

@@ -4,6 +4,7 @@ import net.fabricmc.api.ModInitializer;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import zver.nohonor.attribute.ModAttributes;
 import zver.nohonor.block.ModBlocks;
 import zver.nohonor.block.ModFlammableBlocks;
 import zver.nohonor.block.ModStroppableBlocks;
@@ -18,6 +19,7 @@ import zver.nohonor.fluid.ModFluids;
 import zver.nohonor.init.*;
 import zver.nohonor.item.ModDataComponents;
 import zver.nohonor.item.ModItems;
+import zver.nohonor.loot.ModLootFunctions;
 import zver.nohonor.loot.ModLootTableModifiers;
 import zver.nohonor.networking.ModPackets;
 import zver.nohonor.particle.ModParticles;
@@ -67,6 +69,8 @@ public class NOHONOR implements ModInitializer {
 
 		ModDataComponents.initialize();
 
+		ModAttributes.initialize();
+
 		ModEntities.registerModEntityTypes();
 		ModEntities.registerAttributes();
 		ModVillagers.initialize();
@@ -82,6 +86,7 @@ public class NOHONOR implements ModInitializer {
 		ModCompostables.initialize();
 		ModStats.initialize();
 		ModLootTableModifiers.initialize();
+		ModLootFunctions.initialize();
 
 		ModPackets.initialize();
 

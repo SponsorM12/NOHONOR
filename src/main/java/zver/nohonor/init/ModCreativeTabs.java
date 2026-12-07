@@ -143,6 +143,13 @@ public class ModCreativeTabs {
                 //============СОКРОВИЩА И ИНОЕ===============
                 output.accept(ModItems.GOLDEN_KEY);
                 output.accept(ModItems.PURPLE_KEY);
+                output.accept(ModItems.WEAPON_KEY);
+                output.accept(ModItems.FURY_KEY);
+                output.accept(ModItems.CALM_KEY);
+                output.accept(ModItems.FREEDOM_KEY);
+                output.accept(ModItems.SILENCE_KEY);
+                output.accept(ModItems.VOICE_KEY);
+                output.accept(ModItems.BONE_KEY);
                 output.accept(ModItems.STAR_KEY);
                 output.accept(ModItems.SYMBOL_OF_THE_UNIVERSE);
 
@@ -227,6 +234,9 @@ public class ModCreativeTabs {
 
                 output.accept(ModBlocks.GOLDEN_VAULT.asItem());
                 output.accept(ModBlocks.VOIDED_VAULT.asItem());
+                output.accept(ModBlocks.WEAPON_CASE_VAULT.asItem());
+                output.accept(ModBlocks.BONE_CASE_VAULT.asItem());
+                output.accept(ModBlocks.STAR_CASE_VAULT.asItem());
 
                 //==================СТАНКИ=========================
                 output.accept(ModBlocks.ARC_CRUCIBLE.asItem());

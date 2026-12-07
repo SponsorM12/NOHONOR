@@ -29,6 +29,8 @@ import zver.nohonor.client.hud.tenacity.ModHudElements;
 import zver.nohonor.client.avatar_layers.reflection.ReflectionArmorLayer;
 import zver.nohonor.client.avatar_layers.reflection.ReflectionModelLayers;
 import zver.nohonor.client.avatar_layers.reflection.model.ReflectionModel;
+import zver.nohonor.client.avatar_layers.bomb.BombModelLayers;
+import zver.nohonor.client.avatar_layers.bomb.model.BombModel;
 import zver.nohonor.client.keymapping.ModKeyMappings;
 import zver.nohonor.client.menu.custom.arc_crucible.ArcCrucibleScreen;
 import zver.nohonor.client.menu.custom.arc_phantamat.ArcPhantamatScreen;
@@ -61,11 +63,7 @@ public class NOHONORClient implements ClientModInitializer {
 
 		ModelLayerRegistry.registerModelLayer(HanahakiModelLayers.BASE, HanahakiModel::createBaseLayer);//я не уверен что так должно быть
 		ModelLayerRegistry.registerModelLayer(ReflectionModelLayers.SHROUD, ReflectionModel::createBodyLayer);
-		LivingEntityRenderLayerRegistrationCallback.EVENT.register((entityType, entityRenderer, registrationHelper, context) -> {
-			if (entityRenderer instanceof AvatarRenderer playerRenderer) {
-				registrationHelper.register(new ReflectionArmorLayer<>(playerRenderer, context));
-			}
-		});
+		ModelLayerRegistry.registerModelLayer(BombModelLayers.BOMB, BombModel::createBodyLayer);
 
 		//ModelLayerRegistry.registerModelLayer находится в ModModelLayerLocations.initialize();
 		EntityRenderers.register(ModEntities.GNOME, GnomeRenderer::new);
