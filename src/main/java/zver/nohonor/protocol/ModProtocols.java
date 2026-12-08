@@ -308,9 +308,24 @@ public class ModProtocols {
             "protocol.nohonor.small_body_bonus.name", SmallBodyBonusProtocolEffect::new
     ));
 
+    public static final ProtocolRegistration CRITICAL_OVERFLOW_TO_DAMAGE = register(new ProtocolRegistration(
+            "critical_overflow_to_damage", 2, () -> ModItems.PROTOCOL_FREEDOM,
+            "protocol.nohonor.critical_overflow_to_damage.name", CriticalOverflowToDamageProtocolEffect::new
+    ));
+
     public static final ProtocolRegistration AIRBORNE_CRITICAL_HITS = register(new ProtocolRegistration(
             "airborne_critical_hits", 3, () -> ModItems.PROTOCOL_FREEDOM,
             "protocol.nohonor.airborne_critical_hits.name", AirborneCriticalHitsProtocolEffect::new
+    ));
+
+    public static final ProtocolRegistration GUARANTEED_CRITICAL_HIT = register(new ProtocolRegistration(
+            "guaranteed_critical_hit", 3, () -> ModItems.PROTOCOL_FREEDOM,
+            "protocol.nohonor.guaranteed_critical_hit.name", GuaranteedCriticalHitProtocolEffect::new
+    ));
+
+    public static final ProtocolRegistration DOUBLED_CRIT_CHANCE_REDUCED_CRIT_DAMAGE = register(new ProtocolRegistration(
+            "doubled_crit_chance_reduced_crit_damage", 3, () -> ModItems.PROTOCOL_FREEDOM,
+            "protocol.nohonor.doubled_crit_chance_reduced_crit_damage.name", DoubledCritChanceReducedCritDamageProtocolEffect::new
     ));
 
 //==============================================ГОЛОС===================================================
@@ -420,20 +435,68 @@ public class ModProtocols {
             "protocol.nohonor.true_immortality.name", TrueImmortalityProtocolEffect::new
     ));
 
-    public static final ProtocolRegistration GUARANTEED_CRITICAL_HIT = register(new ProtocolRegistration(
-            "guaranteed_critical_hit", 1, () -> ModItems.PROTOCOL_NEUTRAL,
-            "protocol.nohonor.guaranteed_critical_hit.name", GuaranteedCriticalHitProtocolEffect::new
+
+    public static final ProtocolRegistration PERMANENT_NIGHT_VISION = register(new ProtocolRegistration(
+            "permanent_night_vision", 1, () -> ModItems.PROTOCOL_NEUTRAL,
+            "protocol.nohonor.permanent_night_vision.name", PermanentNightVisionProtocolEffect::new
     ));
 
-    public static final ProtocolRegistration CRITICAL_OVERFLOW_TO_DAMAGE = register(new ProtocolRegistration(
-            "critical_overflow_to_damage", 1, () -> ModItems.PROTOCOL_NEUTRAL,
-            "protocol.nohonor.critical_overflow_to_damage.name", CriticalOverflowToDamageProtocolEffect::new
+    public static final ProtocolRegistration BLINDNESS_AND_DARKNESS_IMMUNITY = register(new ProtocolRegistration(
+            "blindness_and_darkness_immunity", 1, () -> ModItems.PROTOCOL_NEUTRAL,
+            "protocol.nohonor.blindness_and_darkness_immunity.name", BlindnessAndDarknessImmunityProtocolEffect::new
     ));
 
-    public static final ProtocolRegistration DOUBLED_CRIT_CHANCE_REDUCED_CRIT_DAMAGE = register(new ProtocolRegistration(
-            "doubled_crit_chance_reduced_crit_damage", 1, () -> ModItems.PROTOCOL_NEUTRAL,
-            "protocol.nohonor.doubled_crit_chance_reduced_crit_damage.name", DoubledCritChanceReducedCritDamageProtocolEffect::new
+    public static final ProtocolRegistration OBLIVION_IMMUNITY = register(new ProtocolRegistration(
+            "oblivion_immunity", 1, () -> ModItems.PROTOCOL_NEUTRAL,
+            "protocol.nohonor.oblivion_immunity.name", OblivionImmunityProtocolEffect::new
     ));
+
+    public static final ProtocolRegistration PERMANENT_RESISTANCE = register(new ProtocolRegistration(
+            "permanent_resistance", 1, () -> ModItems.PROTOCOL_NEUTRAL,
+            "protocol.nohonor.permanent_resistance.name", PermanentResistanceProtocolEffect::new
+    ));
+
+    public static final ProtocolRegistration TENACITY_REGENERATION = register(new ProtocolRegistration(
+            "tenacity_regeneration", 1, () -> ModItems.PROTOCOL_NEUTRAL,
+            "protocol.nohonor.tenacity_regeneration.name", TenacityRegenerationProtocolEffect::new
+    ));
+
+
+    public static final ProtocolRegistration OBLIVION_DURATION_EXTEND_ON_HIT = register(new ProtocolRegistration(
+            "oblivion_duration_extend_on_hit", 1, () -> ModItems.PROTOCOL_NEUTRAL,
+            "protocol.nohonor.oblivion_duration_extend_on_hit.name", OblivionDurationExtendOnHitProtocolEffect::new
+    ));
+
+    public static final ProtocolRegistration POISON_DURATION_EXTEND_ON_HIT = register(new ProtocolRegistration(
+            "poison_duration_extend_on_hit", 1, () -> ModItems.PROTOCOL_NEUTRAL,
+            "protocol.nohonor.poison_duration_extend_on_hit.name", PoisonDurationExtendOnHitProtocolEffect::new
+    ));
+
+    public static final ProtocolRegistration CURSE_DURATION_EXTEND_ON_HIT = register(new ProtocolRegistration(
+            "curse_duration_extend_on_hit", 1, () -> ModItems.PROTOCOL_NEUTRAL,
+            "protocol.nohonor.curse_duration_extend_on_hit.name", CurseDurationExtendOnHitProtocolEffect::new
+    ));
+
+    public static final ProtocolRegistration SHATTER_DURATION_EXTEND_ON_HIT = register(new ProtocolRegistration(
+            "shatter_duration_extend_on_hit", 1, () -> ModItems.PROTOCOL_NEUTRAL,
+            "protocol.nohonor.shatter_duration_extend_on_hit.name", ShatterDurationExtendOnHitProtocolEffect::new
+    ));
+
+    public static final ProtocolRegistration ICHOR_DURATION_EXTEND_ON_HIT = register(new ProtocolRegistration(
+            "ichor_duration_extend_on_hit", 1, () -> ModItems.PROTOCOL_NEUTRAL,
+            "protocol.nohonor.ichor_duration_extend_on_hit.name", IchorDurationExtendOnHitProtocolEffect::new
+    ));
+
+    public static final ProtocolRegistration WEAKNESS_DURATION_EXTEND_ON_HIT = register(new ProtocolRegistration(
+            "weakness_duration_extend_on_hit", 1, () -> ModItems.PROTOCOL_NEUTRAL,
+            "protocol.nohonor.weakness_duration_extend_on_hit.name", WeaknessDurationExtendOnHitProtocolEffect::new
+    ));
+
+    public static final ProtocolRegistration WITHER_DURATION_EXTEND_ON_HIT = register(new ProtocolRegistration(
+            "wither_duration_extend_on_hit", 1, () -> ModItems.PROTOCOL_NEUTRAL,
+            "protocol.nohonor.wither_duration_extend_on_hit.name", WitherDurationExtendOnHitProtocolEffect::new
+    ));
+
 
     private static ProtocolRegistration register(ProtocolRegistration registration) {
         if (REGISTRY.putIfAbsent(registration.id(), registration) != null) {

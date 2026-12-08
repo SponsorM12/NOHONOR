@@ -23,7 +23,7 @@ public class MultiplierArmorProtocolEffect extends AttributeProtocolEffect {
     public static final ParamSpec ARMOR_MULTIPLIER = ParamSpec.number("armor_multiplier", 2.0f, 0.0f, 100.0f);
 
     //Постоянная часть множителя: итог = armor_multiplier x ARMOR_FACTOR
-    private static final double ARMOR_FACTOR = 4.0;
+    private static final double ARMOR_FACTOR = 1.0;
 
     private static final Slot ARMOR = slot(Attributes.ARMOR, "protocol_multiplier_armor",
             AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
